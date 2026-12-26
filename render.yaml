@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: siet-lms
+    env: node
+    buildCommand: npm install && npm run init-db
+    startCommand: npm start
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /opt/render/project/src/data/siet.db
