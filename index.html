@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
+<meta chaNPet="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>SIET LMS · Student Portal</title>
-<meta name="description" content="Sri Institute of Engineering & Technology — personalized multi-student academic portal."/>
+<meta name="description" content="Sri Institute of Engineering & Technology — student learning management portal: timetable, attendance, results, materials, assignments, notices and fees."/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23dc9a34'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%232a1a04' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -25,16 +25,16 @@
       <div class="crest-mark">S</div>
       <div class="crest-text">
         <strong>SIET LMS</strong>
-        <span>Sri INSTITUTE OF ENGG. &amp; TECHNOLOGY</span>
+        <span>SRI INSTITUTE OF ENGG. &amp; TECHNOLOGY</span>
       </div>
     </div>
     <div class="login-brand-mid">
-      <h1>Your academic journey, your portal.</h1>
-      <p>Personal dashboard, projects, achievements, skills and academics — one secure place for every student.</p>
+      <h1>The academic record, kept properly.</h1>
+      <p>One ledger for timetables, attendance, results, assignments and fees — built for the way students actually check them.</p>
       <div class="brand-stats">
-        <div><strong>Multi-user</strong><span>Secure accounts</span></div>
-        <div><strong>API-backed</strong><span>Real data persistence</span></div>
-        <div><strong>SIET</strong><span>Sri Institute of Engg. &amp; Tech.</span></div>
+        <div><strong>6,200+</strong><span>Students Enrolled</span></div>
+        <div><strong>18</strong><span>Departments</span></div>
+        <div><strong>Est. 1998</strong><span>Founded</span></div>
       </div>
     </div>
     <p class="brand-foot">© 2026 Sri Institute of Engineering &amp; Technology. All rights reserved.</p>
@@ -44,12 +44,12 @@
     <form class="login-box" id="login-form" novalidate>
       <p class="step-eyebrow">Student Login</p>
       <h2>Welcome back</h2>
-      <p class="sub">Sign in with your administrator-assigned Student ID.</p>
+      <p class="sub">Sign in with your register number to open your dashboard.</p>
 
-      <div class="login-err" id="login-err" role="alert"><i class="fa fa-circle-exclamation"></i> <span>Invalid register number or password.</span></div>
+      <div class="login-err" id="login-err" role="alert"><i class="fa fa-circle-exclamation"></i> <span>Invalid register number or password. Please try again.</span></div>
 
       <div class="field">
-        <label for="login-user">Student ID / Register Number</label>
+        <label for="login-user">Register Number</label>
         <div class="field-input">
           <i class="fa fa-id-card"></i>
           <input type="text" id="login-user" autocomplete="username" placeholder="e.g. 24ECE001" value="24ECE001"/>
@@ -65,46 +65,7 @@
       </div>
 
       <button type="submit" class="login-btn">Log In to Portal <i class="fa fa-arrow-right"></i></button>
-      <p class="login-hint">Demo — Student ID <strong>24ECE001</strong> · Password <strong>naren123</strong><br>
-      Admin — ID <strong>ADMIN001</strong> · Password <strong>Admin@SIET2026</strong></p>
-    </form>
-  </div>
-</div>
-
-<!-- ============================= FIRST-LOGIN PASSWORD CHANGE ============================= -->
-<div id="change-pw-screen" style="display:none">
-  <button class="login-theme-toggle" id="theme-toggle-login-cpw" aria-label="Toggle dark mode" title="Toggle dark mode">
-    <i class="fa fa-moon"></i>
-  </button>
-
-  <section class="login-brand" aria-hidden="true">
-    <div class="crest">
-      <div class="crest-mark">S</div>
-      <div class="crest-text">
-        <strong>SIET LMS</strong>
-        <span>Sri INSTITUTE OF ENGG. &amp; TECHNOLOGY</span>
-      </div>
-    </div>
-    <div class="login-brand-mid">
-      <h1>Set your password</h1>
-      <p>This is your first login. Choose a strong new password to access your dashboard.</p>
-    </div>
-  </section>
-
-  <div class="login-panel">
-    <form class="login-box" id="change-pw-form" novalidate>
-      <p class="step-eyebrow">Change Password</p>
-      <h2>New password</h2>
-      <div class="login-err" id="cpw-err" role="alert"><i class="fa fa-circle-exclamation"></i> <span></span></div>
-      <div class="field">
-        <label for="new-pw">New password</label>
-        <div class="field-input"><i class="fa fa-lock"></i><input type="password" id="new-pw" placeholder="Min 8 characters"/></div>
-      </div>
-      <div class="field">
-        <label for="confirm-pw">Confirm password</label>
-        <div class="field-input"><i class="fa fa-lock"></i><input type="password" id="confirm-pw" placeholder="Repeat password"/></div>
-      </div>
-      <button type="submit" class="login-btn">Set Password <i class="fa fa-check"></i></button>
+      <p class="login-hint">Demo credentials — Register No. <strong>24ECE001</strong> · Password <strong>naren123</strong></p>
     </form>
   </div>
 </div>
@@ -112,7 +73,7 @@
 <!-- ============================= TOP BAR ============================= -->
 <header class="top-bar" id="main-ui" style="display:none">
   <div style="display:flex;align-items:center">
-    <button class="hamburger icon-btn" id="hamburger-btn" aria-label="Toggle menu"><i class="fa fa-bars"></i></button>
+    <button class="hamburger icon-btn" id="hamburger-btn" aria-label="Toggle menu"><i class="fa fa-baNP"></i></button>
     <div class="logo">
       <div class="logo-icon-sm">S</div>
       <div><strong>SIET LMS</strong><span>Sri Institute of Engg. &amp; Technology</span></div>
@@ -125,25 +86,34 @@
     </button>
     <div style="position:relative">
       <button class="user-pill" id="user-pill-btn" aria-haspopup="true">
-        <div class="avatar" id="user-avatar">S</div>
-        <div class="user-meta"><strong id="pill-name">Student</strong><span id="pill-dept">—</span></div>
+        <div class="avatar">NP</div>
+        <div class="user-meta"><strong>Narendhira Prasath</strong><span>ECE · Sem 6</span></div>
         <i class="fa fa-chevron-down" style="font-size:9px;opacity:.6"></i>
       </button>
       <div class="user-dropdown" id="user-dropdown">
         <button data-page="profile"><i class="fa fa-user"></i> My Profile</button>
-        <button data-page="projects"><i class="fa fa-project-diagram"></i> My Projects</button>
-        <button data-page="achievements"><i class="fa fa-medal"></i> Achievements</button>
-        <button data-page="skills"><i class="fa fa-layer-group"></i> Skills</button>
-        <button data-page="activities"><i class="fa fa-calendar-alt"></i> Activities</button>
-        <button data-page="students"><i class="fa fa-users"></i> Student Directory</button>
-        <button data-page="admin" id="nav-admin" style="display:none"><i class="fa fa-shield-alt"></i> Admin Dashboard</button>
+        <button data-page="fees"><i class="fa fa-credit-card"></i> Fee Status</button>
         <button id="logout-btn"><i class="fa fa-arrow-right-from-bracket"></i> Logout</button>
       </div>
     </div>
   </div>
 </header>
 
-<!-- ============================= MODAL ============================= -->
+<!-- Notification panel -->
+<aside class="notif-panel" id="notif-panel" aria-label="Notifications">
+  <h3><i class="fa fa-bell" style="color:var(--gold-600)"></i>Notifications</h3>
+  <div id="notif-list">
+    <div class="notif-item unread"><h4>Exam schedule released</h4><p>Mid Semester exams: 15–22 June 2026</p></div>
+    <div class="notif-item unread"><h4>Assignment due in 2 days</h4><p>ML: Linear Regression – 5 June 2026</p></div>
+    <div class="notif-item unread"><h4>Low attendance warning</h4><p>FLAT attendance: 64% – below 75% threshold</p></div>
+    <div class="notif-item"><h4>Fee payment reminder</h4><p>Exam fee pending – ₹2,500</p></div>
+    <div class="notif-item"><h4>New material uploaded</h4><p>OS Unit 3 notes uploaded by Prof. Mishra</p></div>
+    <div class="notif-item"><h4>Guest lecture tomorrow</h4><p>AI in Healthcare – Seminar Hall, 11 AM</p></div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<!-- Modal -->
 <div class="modal-overlay" id="modal">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <span class="modal-close" id="modal-close-btn"><i class="fa fa-times"></i></span>
@@ -152,235 +122,96 @@
   </div>
 </div>
 
-<!-- ============================= PROJECT / ACHIEVEMENT MODAL FORMS ============================= -->
-<div id="project-modal-body" style="display:none">
-  <form id="project-form">
-  <input type="hidden" id="pid"/>
-  <div class="field"><label>Project Title</label><input id="p-title" class="edit-field" placeholder="e.g. STM32 Wireless Programmer"/></div>
-  <div class="field"><label>Description</label><textarea id="p-desc" class="edit-field" rows="2"></textarea></div>
-  <div class="field"><label>Category</label><input id="p-category" class="edit-field" placeholder="e.g. Embedded"/></div>
-  <div class="field"><label>Technologies</label><input id="p-tech" class="edit-field" placeholder="e.g. STM32, ESP32, UART, C"/></div>
-  <div class="field"><label>Status</label><input id="p-status" class="edit-field" placeholder="e.g. Working prototype"/></div>
-  <div class="field"><label>Start Date</label><input id="p-start" type="date" class="edit-field"/></div>
-  <div class="field"><label>Completion Date</label><input id="p-complete" type="date" class="edit-field"/></div>
-  <div class="field"><label>GitHub URL</label><input id="p-github" class="edit-field" placeholder="https://github.com/..."/></div>
-  <div class="field"><label>Live Demo URL</label><input id="p-live" class="edit-field" placeholder="https://..."/></div>
-  <div class="field"><label>Documentation URL</label><input id="p-docs" class="edit-field" placeholder="https://..."/></div>
-  <div class="field"><label>Team Members</label><input id="p-team" class="edit-field" placeholder="e.g. Narendhira Prasath"/></div>
-  <div class="field"><label>Milestones</label><textarea id="p-milestones" class="edit-field" rows="2"></textarea></div>
-  <div class="field"><label>Image URL</label><input id="p-image" class="edit-field" placeholder="https://..."/></div>
-  </form>
-</div>
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<div id="achievement-modal-body" style="display:none">
-  <form id="achievement-form">
-  <input type="hidden" id="aid"/>
-  <div class="field"><label>Competition Name</label><input id="a-competition" class="edit-field" placeholder="e.g. CATACLYSM 2026"/></div>
-  <div class="field"><label>Rank</label><input id="a-rank" class="edit-field" placeholder="e.g. 3rd place"/></div>
-  <div class="field"><label>Score</label><input id="a-score" class="edit-field" placeholder="e.g. 37,785"/></div>
-  <div class="field"><label>Team</label><input id="a-team" class="edit-field" placeholder="e.g. BitBr34kers"/></div>
-  <div class="field"><label>Event Date</label><input id="a-date" type="date" class="edit-field"/></div>
-  <div class="field"><label>Description</label><textarea id="a-desc" class="edit-field" rows="2"></textarea></div>
-  <div class="field"><label>Category</label><input id="a-category" class="edit-field" placeholder="e.g. CTF"/></div>
-  <div class="field"><label>Certificate / Proof URL</label><input id="a-proof" class="edit-field" placeholder="https://..."/></div>
-  </form>
-</div>
-
-<!-- ============================= APP LAYOUT ============================= -->
+<!-- ============================= APP ============================= -->
 <div class="layout" id="app-layout" style="display:none">
   <nav class="sidebar" id="sidebar" aria-label="Primary">
     <div class="sidebar-section">Main</div>
     <button class="nav-item active" data-page="dashboard"><i class="fa fa-house"></i> Dashboard</button>
-    <button class="nav-item" data-page="projects"><i class="fa fa-project-diagram"></i> My Projects</button>
-    <button class="nav-item" data-page="achievements"><i class="fa fa-medal"></i> Achievements</button>
-    <button class="nav-item" data-page="skills"><i class="fa fa-layer-group"></i> Technical Skills</button>
-    <button class="nav-item" data-page="activities"><i class="fa fa-calendar-alt"></i> Activities</button>
-    <div class="sidebar-section">Academics</div>
     <button class="nav-item" data-page="timetable"><i class="fa fa-calendar-days"></i> Timetable</button>
     <button class="nav-item" data-page="attendance"><i class="fa fa-circle-check"></i> Attendance</button>
     <button class="nav-item" data-page="results"><i class="fa fa-chart-simple"></i> Results</button>
-    <button class="nav-item" data-page="assignments"><i class="fa fa-list-check"></i> Assignments</button>
+    <div class="sidebar-section">Academics</div>
     <button class="nav-item" data-page="materials"><i class="fa fa-book"></i> Study Materials</button>
-    <button class="nav-item" data-page="notices"><i class="fa fa-bullhorn"></i> Notices</button>
-    <div class="sidebar-section">Directory</div>
-    <button class="nav-item" data-page="students"><i class="fa fa-users"></i> Student Directory</button>
+    <button class="nav-item" data-page="assignments"><i class="fa fa-list-check"></i> Assignments <span class="nav-badge" id="asgn-badge">3</span></button>
+    <button class="nav-item" data-page="notices"><i class="fa fa-bullhorn"></i> Notices <span class="nav-badge">5</span></button>
     <div class="sidebar-section">Account</div>
+    <button class="nav-item" data-page="fees"><i class="fa fa-credit-card"></i> Fee Status</button>
     <button class="nav-item" data-page="profile"><i class="fa fa-user"></i> My Profile</button>
-    <button class="nav-item" id="nav-admin-side" data-page="admin" style="display:none"><i class="fa fa-shield-alt"></i> Admin Dashboard</button>
     <button class="nav-item logout" id="logout-btn-side"><i class="fa fa-arrow-right-from-bracket"></i> Logout</button>
-    <div class="sidebar-foot" id="sidebar-foot">SIET LMS · role: —</div>
+    <div class="sidebar-foot">SIET LMS v2.0 · © 2026</div>
   </nav>
 
   <main class="main">
 
     <!-- DASHBOARD -->
     <section id="page-dashboard" class="page active">
-      <div class="page-hdr"><h2>Dashboard</h2><span class="badge b-blue" id="dash-role-badge">Student</span></div>
-      <div class="welcome-banner grad-purple">
-        <div><h2>Welcome back, <span id="dash-name">Student</span></h2><p id="dash-dept">—</p></div>
-        <span class="sem-badge">Personal Portal</span>
+      <div class="welcome-banner">
+        <div><h2>Welcome back, Narendhira 👋</h2><p>B.Tech Electronics &amp; Communication Engineering &nbsp;·&nbsp; 2024–2026 Batch</p></div>
+        <span class="sem-badge">Semester 6 · 2025–26</span>
       </div>
+
       <div class="stat-grid">
-        <button class="stat-card grad-teal" data-goto="projects"><div class="stat-icon"><i class="fa fa-project-diagram"></i></div><div class="stat-info"><label>My Projects</label><strong id="dash-projects">0</strong></div></button>
-        <button class="stat-card grad-pink" data-goto="achievements"><div class="stat-icon"><i class="fa fa-medal"></i></div><div class="stat-info"><label>Achievements</label><strong id="dash-achievements">0</strong></div></button>
-        <button class="stat-card grad-blue" data-goto="skills"><div class="stat-icon"><i class="fa fa-layer-group"></i></div><div class="stat-info"><label>Technical Skills</label><strong id="dash-skills">—</strong></div></button>
-        <button class="stat-card grad-orange" data-goto="activities"><div class="stat-icon"><i class="fa fa-calendar-alt"></i></div><div class="stat-info"><label>Activities</label><strong id="dash-activities">0</strong></div></button>
+        <button class="stat-card" data-goto="materials"><div class="stat-icon si-blue"><i class="fa fa-book-open"></i></div><div class="stat-info"><label>Enrolled Subjects</label><strong>6</strong></div></button>
+        <button class="stat-card" data-goto="attendance"><div class="stat-icon si-green"><i class="fa fa-percent"></i></div><div class="stat-info"><label>Avg Attendance</label><strong>81%</strong></div></button>
+        <button class="stat-card" data-goto="assignments"><div class="stat-icon si-gold"><i class="fa fa-list-check"></i></div><div class="stat-info"><label>Pending Assignments</label><strong id="pending-count">3</strong></div></button>
+        <button class="stat-card" data-goto="notices"><div class="stat-icon si-red"><i class="fa fa-bell"></i></div><div class="stat-info"><label>New Notices</label><strong>5</strong></div></button>
       </div>
+
       <div class="two-col">
         <div class="card">
-          <div class="card-hdr"><h3>My Projects</h3></div>
-          <div id="dash-projects-list"></div>
+          <div class="card-hdr"><h3>My Subjects</h3><button class="link" data-goto="materials">View All →</button></div>
+          <button class="subj-item" data-subject="OS"><div class="subj-icon" style="background:#25508f">OS</div><div class="subj-info"><div class="nm">Operating Systems</div><div class="pr"><span class="mono">CS601</span> · Prof. A.K. Mishra</div><div class="prog-bar"><div class="prog-fill" style="width:72%;background:#25508f"></div></div></div></button>
+          <button class="subj-item" data-subject="DBMS"><div class="subj-icon" style="background:#1c7f52">DBMS</div><div class="subj-info"><div class="nm">Database Management</div><div class="pr"><span class="mono">CS602</span> · Prof. Sunita Verma</div><div class="prog-bar"><div class="prog-fill" style="width:65%;background:#1c7f52"></div></div></div></button>
+          <button class="subj-item" data-subject="CN"><div class="subj-icon" style="background:#6a3fa0">CN</div><div class="subj-info"><div class="nm">Computer Networks</div><div class="pr"><span class="mono">CS603</span> · Prof. R.P. Singh</div><div class="prog-bar"><div class="prog-fill" style="width:58%;background:#6a3fa0"></div></div></div></button>
+          <button class="subj-item" data-subject="SE"><div class="subj-icon" style="background:#c23b2c">SE</div><div class="subj-info"><div class="nm">Software Engineering</div><div class="pr"><span class="mono">CS604</span> · Prof. Meena Gupta</div><div class="prog-bar"><div class="prog-fill" style="width:80%;background:#c23b2c"></div></div></div></button>
         </div>
-        <div class="card">
-          <div class="card-hdr"><h3>Recent Achievements</h3></div>
-          <div id="dash-achievements-list"></div>
+        <div>
+          <div class="card">
+            <div class="card-hdr"><h3>Recent Notices</h3><button class="link" data-goto="notices">View All →</button></div>
+            <button class="notice-item urg" data-goto="notices"><h4>🚨 Mid Sem Exam Schedule Released</h4><p>28 May 2026 · Exam Section</p></button>
+            <button class="notice-item" data-goto="notices"><h4>Guest Lecture: AI in Healthcare – 12 May</h4><p>25 May 2026 · CS Department</p></button>
+            <button class="notice-item" data-goto="notices"><h4>Fee Payment Last Date: 15 June 2026</h4><p>24 May 2026 · Accounts Dept</p></button>
+            <button class="notice-item" data-goto="notices"><h4>Sports Day Registration Open</h4><p>22 May 2026 · Student AffaiNP</p></button>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><h3 id="cal-title">May 2026</h3></div>
+            <div id="mini-cal"></div>
+          </div>
         </div>
       </div>
+
       <div class="card">
-        <div class="card-hdr"><h3>Activities &amp; Workshops</h3></div>
-        <div id="dash-activities-list"></div>
+        <div class="card-hdr"><h3><i class="fa fa-clock" style="color:var(--gold-600);margin-right:6px"></i>Today's Schedule — ThuNPday, 7 May 2026</h3></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Time</th><th>Subject</th><th>Faculty</th><th>Room</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td>8:00 – 9:00</td><td>Operating Systems</td><td>Prof. A.K. Mishra</td><td>A-201</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
+              <tr><td>9:00 – 10:00</td><td>DBMS</td><td>Prof. Sunita Verma</td><td>A-202</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
+              <tr><td>10:15 – 11:15</td><td>Computer Networks</td><td>Prof. R.P. Singh</td><td>A-201</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
+              <tr><td>11:15 – 1:15</td><td>DBMS Lab</td><td>Prof. Sunita Verma</td><td>Lab-3</td><td><span class="period-badge" style="background:var(--green-100);color:var(--green-600)">Lab</span></td></tr>
+              <tr><td>2:00 – 3:00</td><td>Software Engineering</td><td>Prof. Meena Gupta</td><td>A-203</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="page-projects" class="page">
-      <div class="page-hdr"><h2>My Projects</h2><button class="save-btn" onclick="openModal('Add Project', document.getElementById('project-modal-body').innerHTML); document.getElementById('pid').value=''; document.getElementById('project-form').reset();"><i class="fa fa-plus"></i> Add Project</button></div>
-      <div id="projects-list"></div>
-    </section>
-
-    <!-- ACHIEVEMENTS -->
-    <section id="page-achievements" class="page">
-      <div class="page-hdr"><h2>Achievements</h2><button class="save-btn" onclick="openModal('Add Achievement', document.getElementById('achievement-modal-body').innerHTML); document.getElementById('aid').value=''; document.getElementById('achievement-form').reset();"><i class="fa fa-plus"></i> Add Achievement</button></div>
-      <div id="achievements-list"></div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="page-skills" class="page">
-      <div class="page-hdr"><h2>Technical Skills</h2></div>
-      <form id="skill-form" class="search-bar" style="max-width:460px;margin:0 auto 24px">
-        <input id="skill-name" class="edit-field" placeholder="Add a skill (e.g. STM32)" style="flex:1"/>
-        <input id="skill-cat" class="edit-field" placeholder="Category" style="flex:1"/>
-        <button type="submit" class="login-btn">Add</button>
-      </form>
-      <div id="skills-list"></div>
-    </section>
-
-    <!-- ACTIVITIES -->
-    <section id="page-activities" class="page">
-      <div class="page-hdr"><h2>Activities &amp; Workshops</h2><button class="save-btn" onclick="document.getElementById('activity-form').reset(); openModal('Add Activity', document.getElementById('activity-modal-body').innerHTML);"><i class="fa fa-plus"></i> Add Activity</button></div>
-      <div id="activities-list"></div>
-    </section>
-<div id="activity-modal-body" style="display:none">
-  <form id="activity-form">
-  <div class="field"><label>Title</label><input id="act-title" class="edit-field" placeholder="e.g. PCB Design Workshop"/></div>
-      <div class="field"><label>Description</label><textarea id="act-desc" class="edit-field" rows="2"></textarea></div>
-      <div class="field"><label>Date</label><input id="act-date" type="date" class="edit-field"/></div>
-      <div class="field"><label>Image URL</label><input id="act-image" class="edit-field" placeholder="https://..."/></div>
-  <div class="field"><label>Document URL</label><input id="act-docs" class="edit-field" placeholder="https://..."/></div>
-  </form>
-</div>
-
-    <!-- PROFILE -->
-    <section id="page-profile" class="page">
-      <div class="page-hdr"><h2>My Profile</h2><button class="save-btn" id="save-profile-btn">Save Changes</button></div>
-      <form id="profile-form">
-        <div class="profile-hdr">
-          <div class="profile-av" id="pf-avatar">S</div>
-          <div>
-            <h2 id="pf-name" style="font-family:var(--font-display);font-size:20px;font-weight:600">—</h2>
-            <p style="font-size:12.5px;opacity:.85;margin-top:4px">ID: <span id="pf-reg">—</span> · <span id="pf-role">student</span></p>
-            <p style="font-size:12.5px;opacity:.7" id="pf-email">—</p>
-          </div>
-        </div>
-        <div class="profile-grid">
-          <div class="card">
-            <div class="card-hdr"><h3>Personal Details</h3></div>
-            <div class="info-row"><label>Department</label><input class="edit-field" id="pf-dept"/></div>
-            <div class="info-row"><label>Batch</label><input class="edit-field" id="pf-batch"/></div>
-            <div class="info-row"><label>Semester</label><input class="edit-field" id="pf-sem"/></div>
-            <div class="info-row"><label>Section</label><input class="edit-field" id="pf-section"/></div>
-            <div class="info-row"><label>Email</label><input class="edit-field" id="pf-email2"/></div>
-            <div class="info-row"><label>Phone</label><input class="edit-field" id="pf-phone"/></div>
-            <div class="info-row"><label>Date of Birth</label><input class="edit-field" id="pf-dob"/></div>
-            <div class="info-row"><label>Gender</label><input class="edit-field" id="pf-gender"/></div>
-            <div class="info-row"><label>Address</label><input class="edit-field" id="pf-address"/></div>
-          </div>
-          <div class="card">
-            <div class="card-hdr"><h3>Academic Details</h3></div>
-            <div class="info-row"><label>Father's Name</label><input class="edit-field" id="pf-father"/></div>
-            <div class="info-row"><label>Mother's Name</label><input class="edit-field" id="pf-mother"/></div>
-            <div class="info-row"><label>Faculty Advisor</label><input class="edit-field" id="pf-advisor"/></div>
-            <div class="info-row"><label>CGPA</label><input class="edit-field" id="pf-cgpa"/></div>
-          </div>
-        </div>
-      </form>
-    </section>
-
-    <!-- STUDENT DIRECTORY -->
-    <section id="page-students" class="page">
-      <div class="page-hdr"><h2>Student Directory</h2><p style="opacity:.8">View other students' public profiles.</p></div>
-      <div id="students-list"></div>
-    </section>
-
-    <!-- ADMIN -->
-    <section id="page-admin" class="page">
-      <div class="page-hdr"><h2>Admin Dashboard</h2><p style="opacity:.8">Administrator-controlled student accounts.</p></div>
-      <form id="admin-form" class="search-bar" style="max-width:700px;margin:0 auto 24px">
-        <input id="admin-reg" class="edit-field" placeholder="Student ID (e.g. 24ECE002)" style="flex:1"/>
-        <input id="admin-name" class="edit-field" placeholder="Full name" style="flex:1"/>
-        <input id="admin-dept" class="edit-field" placeholder="Department" style="flex:1"/>
-        <input id="admin-batch" class="edit-field" placeholder="Batch" style="flex:1"/>
-        <input id="admin-sem" class="edit-field" placeholder="Semester" style="flex:1"/>
-        <input id="admin-sec" class="edit-field" placeholder="Section" style="flex:1"/>
-        <input id="admin-email" class="edit-field" placeholder="Email" style="flex:1"/>
-        <button type="submit" class="login-btn">Create Student</button>
-      </form>
-      <div id="admin-students-list"></div>
-    </section>
-
-    <!-- ACADEMICS (placeholders — no fictional data) -->
-    <section id="page-timetable" class="page">
-      <div class="page-hdr"><h2>Timetable</h2><span class="badge b-blue">Placeholder</span></div>
-      <div class="card"><p style="opacity:.7">Timetable data is managed per student. Add via admin or academic module.</p></div>
-    </section>
-    <section id="page-attendance" class="page">
-      <div class="page-hdr"><h2>Attendance</h2><span class="badge b-blue">Placeholder</span></div>
-      <div class="card"><p style="opacity:.7">Attendance records are managed per student.</p></div>
-    </section>
-    <section id="page-results" class="page">
-      <div class="page-hdr"><h2>Results</h2><span class="badge b-blue">Placeholder</span></div>
-      <div class="card"><p style="opacity:.7">Examination results are managed per student.</p></div>
-    </section>
-    <section id="page-assignments" class="page">
-      <div class="page-hdr"><h2>Assignments</h2><span class="badge b-blue">Placeholder</span></div>
-      <div class="card"><p style="opacity:.7">Assignments are managed per student.</p></div>
-    </section>
-    <section id="page-materials" class="page">
-      <div class="page-hdr"><h2>Study Materials</h2><span class="badge b-blue">Placeholder</span></div>
-      <div class="card"><p style="opacity:.7">Study materials are managed per student.</p></div>
-    </section>
-    <section id="page-notices" class="page">
-      <div class="page-hdr"><h2>Notices</h2><span class="badge b-blue">Placeholder</span></div>
-      <div class="card"><p style="opacity:.7">Academic notices are managed per student.</p></div>
-    </section>
-
-  </main>
-</div>
-
-<script src="js/app.js?v=2"></script>
-</body>
-</html>    <!-- TIMETABLE -->
+    <!-- TIMETABLE -->
     <section id="page-timetable" class="page">
       <div class="page-hdr"><h2>Weekly Timetable</h2><span class="badge b-blue">Semester 6 · Section B · Room A-Block</span></div>
       <div class="card">
         <div class="tbl-wrap">
           <table class="ttbl">
-            <thead><tr><th>Period / Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr></thead>
+            <thead><tr><th>Period / Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>ThuNPday</th><th>Friday</th><th>Saturday</th></tr></thead>
             <tbody>
               <tr><td>8:00 – 9:00</td><td><div class="tt-cell">OS (A201)</div></td><td><div class="tt-cell">CN (A201)</div></td><td><div class="tt-cell">DBMS (A202)</div></td><td><div class="tt-cell">OS (A201)</div></td><td><div class="tt-cell">SE (A203)</div></td><td><div class="tt-cell">FLAT (A204)</div></td></tr>
               <tr><td>9:00 – 10:00</td><td><div class="tt-cell">DBMS (A202)</div></td><td><div class="tt-cell">SE (A203)</div></td><td><div class="tt-cell">OS (A201)</div></td><td><div class="tt-cell">DBMS (A202)</div></td><td><div class="tt-cell">CN (A201)</div></td><td><div class="tt-cell">ML (A204)</div></td></tr>
               <tr><td>10:15 – 11:15</td><td><div class="tt-cell">SE (A203)</div></td><td><div class="tt-cell">DBMS (A202)</div></td><td><div class="tt-cell">CN (A201)</div></td><td><div class="tt-cell">CN (A201)</div></td><td><div class="tt-cell">FLAT (A204)</div></td><td><div class="tt-cell free">—</div></td></tr>
-              <tr><td>11:15 – 1:15<br><span style="font-size:10px;color:var(--text-faint)">(2 hrs)</span></td><td><div class="tt-cell lab">OS Lab (L1)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell lab">CN Lab (L2)</div></td><td><div class="tt-cell lab">DBMS Lab (L3)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell free">—</div></td></tr>
+              <tr><td>11:15 – 1:15<br><span style="font-size:10px;color:var(--text-faint)">(2 hNP)</span></td><td><div class="tt-cell lab">OS Lab (L1)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell lab">CN Lab (L2)</div></td><td><div class="tt-cell lab">DBMS Lab (L3)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell free">—</div></td></tr>
               <tr><td>1:15 – 2:00</td><td colspan="6" style="text-align:center;color:var(--text-faint);font-style:italic;background:var(--surface-sunken)">Lunch Break</td></tr>
               <tr><td>2:00 – 3:00</td><td><div class="tt-cell">FLAT (A204)</div></td><td><div class="tt-cell">ML (A204)</div></td><td><div class="tt-cell">SE (A203)</div></td><td><div class="tt-cell">SE (A203)</div></td><td><div class="tt-cell">DBMS (A202)</div></td><td><div class="tt-cell free">—</div></td></tr>
               <tr><td>3:00 – 4:00</td><td><div class="tt-cell">ML (A204)</div></td><td><div class="tt-cell">FLAT (A204)</div></td><td><div class="tt-cell">ML (A204)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell">OS (A201)</div></td><td><div class="tt-cell free">—</div></td></tr>
@@ -491,7 +322,7 @@
               <tr><td>Discrete Mathematics</td><td class="mono">CS401</td><td>35</td><td>50</td><td>85</td><td><span class="badge b-green">A</span></td><td>4</td></tr>
               <tr><td>Operating Systems</td><td class="mono">CS402</td><td>32</td><td>46</td><td>78</td><td><span class="badge b-blue">B+</span></td><td>4</td></tr>
               <tr><td>OOP with Java</td><td class="mono">CS403</td><td>38</td><td>54</td><td>92</td><td><span class="badge b-green">A+</span></td><td>3</td></tr>
-              <tr><td>Microprocessors</td><td class="mono">CS404</td><td>26</td><td>38</td><td>64</td><td><span class="badge b-blue">B</span></td><td>3</td></tr>
+              <tr><td>MicroprocessoNP</td><td class="mono">CS404</td><td>26</td><td>38</td><td>64</td><td><span class="badge b-blue">B</span></td><td>3</td></tr>
             </tbody>
           </table>
         </div>
@@ -522,7 +353,7 @@
         <button class="mat-card" data-subj="SE" data-name="SE – SDLC Presentation"><div class="mat-ico">📊</div><div class="mat-nm">SE – SDLC Presentation</div><div class="mat-meta">Prof. Meena Gupta · PPT · 3.4 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
         <button class="mat-card" data-subj="ML" data-name="ML – Regression Notes"><div class="mat-ico">📄</div><div class="mat-nm">ML – Regression Notes</div><div class="mat-meta">Prof. J.P. Yadav · PDF · 1.2 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
         <button class="mat-card" data-subj="FLAT" data-name="FLAT – Automata Theory"><div class="mat-ico">📄</div><div class="mat-nm">FLAT – Automata Theory</div><div class="mat-meta">Prof. D.K. Tiwari · PDF · 1.5 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
-        <button class="mat-card" data-subj="all" data-name="Previous Year Papers – 2024"><div class="mat-ico">📝</div><div class="mat-nm">Previous Year Papers – 2024</div><div class="mat-meta">Exam Cell · PDF · 5.6 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="all" data-name="Previous Year PapeNP – 2024"><div class="mat-ico">📝</div><div class="mat-nm">Previous Year PapeNP – 2024</div><div class="mat-meta">Exam Cell · PDF · 5.6 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
         <button class="mat-card" data-subj="all" data-name="Question Bank – Semester 6"><div class="mat-ico">📄</div><div class="mat-nm">Question Bank – Semester 6</div><div class="mat-meta">HOD Office · PDF · 3.1 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
       </div>
       <p class="mat-empty" id="mat-empty" style="display:none">No materials match your search.</p>
@@ -549,7 +380,7 @@
         </article>
         <article class="asgn-card done">
           <div class="asgn-top"><div><div class="asgn-title">SE: Use Case Diagram — E-Commerce</div><div class="asgn-sub">Prof. Meena Gupta &nbsp;·&nbsp; Submitted 20 May 2026</div></div><span class="badge b-green">Submitted</span></div>
-          <p class="asgn-body">Draw a use case diagram for an e-commerce platform, including all actors (Customer, Admin, Delivery Partner) and system boundaries.</p>
+          <p class="asgn-body">Draw a use case diagram for an e-commerce platform, including all actoNP (Customer, Admin, Delivery Partner) and system boundaries.</p>
           <div class="asgn-footer"><span class="grade-line"><i class="fa fa-circle-check"></i> Graded 18 / 20</span></div>
         </article>
         <article class="asgn-card done">
@@ -580,8 +411,8 @@
       </button>
       <button class="notice-full" data-notice>
         <h3>Annual Sports Day 2026 — Registration Open <span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>
-        <div class="notice-body">Annual Sports Day will be held on 30 May 2026. Register for Cricket, Badminton, Table Tennis, Athletics (100m, 200m, Long Jump), Volleyball, and Football. Registration closes 25 May 2026. Contact your class representative or visit the Student Affairs Office (Room 201, Student Centre).</div>
-        <div class="notice-meta">📅 22 May 2026 &nbsp;|&nbsp; 📌 Student Affairs &nbsp;|&nbsp; <span class="badge b-green">Sports</span></div>
+        <div class="notice-body">Annual Sports Day will be held on 30 May 2026. Register for Cricket, Badminton, Table Tennis, Athletics (100m, 200m, Long Jump), Volleyball, and Football. Registration closes 25 May 2026. Contact your class representative or visit the Student AffaiNP Office (Room 201, Student Centre).</div>
+        <div class="notice-meta">📅 22 May 2026 &nbsp;|&nbsp; 📌 Student AffaiNP &nbsp;|&nbsp; <span class="badge b-green">Sports</span></div>
       </button>
       <button class="notice-full" data-notice>
         <h3>Library Book Return Reminder <span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>
@@ -618,90 +449,43 @@
     <!-- PROFILE -->
     <section id="page-profile" class="page">
       <div class="page-hdr"><h2>My Profile</h2><button class="save-btn" id="save-profile-btn">Save Changes</button></div>
-      <form id="profile-form">
-        <div class="profile-hdr">
-          <div class="profile-av" id="pf-avatar">S</div>
-          <div>
-            <h2 id="pf-name" style="font-family:var(--font-display);font-size:20px;font-weight:600">—</h2>
-            <p style="font-size:12.5px;opacity:.85;margin-top:4px">ID: <span id="pf-reg">—</span> · <span id="pf-role">student</span></p>
-            <p style="font-size:12.5px;opacity:.7" id="pf-email">—</p>
-          </div>
+      <div class="profile-hdr">
+        <div class="profile-av">NP</div>
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:20px;font-weight:600">Narendhira Prasath</h2>
+          <p style="font-size:12.5px;opacity:.85;margin-top:4px">Register No. 24ECE001 &nbsp;·&nbsp; B.Tech ECE — Section B</p>
+          <p style="font-size:12.5px;opacity:.7">narendhira.prasath@siet.ac.in</p>
         </div>
-        <div class="profile-grid">
-          <div class="card">
-            <div class="card-hdr"><h3>Personal Details</h3></div>
-            <div class="info-row"><label>Department</label><input class="edit-field" id="pf-dept"/></div>
-            <div class="info-row"><label>Batch</label><input class="edit-field" id="pf-batch"/></div>
-            <div class="info-row"><label>Semester</label><input class="edit-field" id="pf-sem"/></div>
-            <div class="info-row"><label>Section</label><input class="edit-field" id="pf-section"/></div>
-            <div class="info-row"><label>Email</label><input class="edit-field" id="pf-email2"/></div>
-            <div class="info-row"><label>Phone</label><input class="edit-field" id="pf-phone"/></div>
-            <div class="info-row"><label>Date of Birth</label><input class="edit-field" id="pf-dob"/></div>
-            <div class="info-row"><label>Gender</label><input class="edit-field" id="pf-gender"/></div>
-            <div class="info-row"><label>Address</label><input class="edit-field" id="pf-address"/></div>
-          </div>
-          <div class="card">
-            <div class="card-hdr"><h3>Academic Details</h3></div>
-            <div class="info-row"><label>Father's Name</label><input class="edit-field" id="pf-father"/></div>
-            <div class="info-row"><label>Mother's Name</label><input class="edit-field" id="pf-mother"/></div>
-            <div class="info-row"><label>Faculty Advisor</label><input class="edit-field" id="pf-advisor"/></div>
-            <div class="info-row"><label>CGPA</label><input class="edit-field" id="pf-cgpa"/></div>
-          </div>
+      </div>
+      <div class="profile-grid">
+        <div class="card">
+          <div class="card-hdr"><h3>PeNPonal Details</h3></div>
+          <div class="info-row"><label for="pf-father">Father's Name</label><input class="edit-field" id="pf-father" value=""/></div>
+          <div class="info-row"><label for="pf-mother">Mother's Name</label><input class="edit-field" id="pf-mother" value=""/></div>
+          <div class="info-row"><label for="pf-dob">Date of Birth</label><input class="edit-field" id="pf-dob" value=""/></div>
+          <div class="info-row"><label>Gender</label><span>Male</span></div>
+          <div class="info-row"><label for="pf-mobile">Mobile</label><input class="edit-field" id="pf-mobile" value=""/></div>
+          <div class="info-row"><label for="pf-addr">Address</label><input class="edit-field" id="pf-addr" value=""/></div>
+          <div class="info-row"><label for="pf-email">Email</label><input class="edit-field" id="pf-email" value="narendhira.prasath@siet.ac.in"/></div>
         </div>
-      </form>
-    </section>
-
-    <!-- STUDENT DIRECTORY -->
-    <section id="page-students" class="page">
-      <div class="page-hdr"><h2>Student Directory</h2><p style="opacity:.8">View other students' public profiles.</p></div>
-      <div id="students-list"></div>
-    </section>
-
-    <!-- ADMIN -->
-    <section id="page-admin" class="page">
-      <div class="page-hdr"><h2>Admin Dashboard</h2><p style="opacity:.8">Administrator-controlled student accounts.</p></div>
-      <form id="admin-form" class="search-bar" style="max-width:700px;margin:0 auto 24px">
-        <input id="admin-reg" class="edit-field" placeholder="Student ID (e.g. 24ECE002)" style="flex:1"/>
-        <input id="admin-name" class="edit-field" placeholder="Full name" style="flex:1"/>
-        <input id="admin-dept" class="edit-field" placeholder="Department" style="flex:1"/>
-        <input id="admin-batch" class="edit-field" placeholder="Batch" style="flex:1"/>
-        <input id="admin-sem" class="edit-field" placeholder="Semester" style="flex:1"/>
-        <input id="admin-sec" class="edit-field" placeholder="Section" style="flex:1"/>
-        <input id="admin-email" class="edit-field" placeholder="Email" style="flex:1"/>
-        <button type="submit" class="login-btn">Create Student</button>
-      </form>
-      <div id="admin-students-list"></div>
-    </section>
-
-    <!-- ACADEMICS (placeholders — no fictional data) -->
-    <section id="page-timetable" class="page">
-      <div class="page-hdr"><h2>Timetable</h2><span class="badge b-blue">Placeholder</span></div>
-      <div class="card"><p style="opacity:.7">Timetable data is managed per student. Add via admin or academic module.</p></div>
-    </section>
-    <section id="page-attendance" class="page">
-      <div class="page-hdr"><h2>Attendance</h2><span class="badge b-blue">Placeholder</span></div>
-      <div class="card"><p style="opacity:.7">Attendance records are managed per student.</p></div>
-    </section>
-    <section id="page-results" class="page">
-      <div class="page-hdr"><h2>Results</h2><span class="badge b-blue">Placeholder</span></div>
-      <div class="card"><p style="opacity:.7">Examination results are managed per student.</p></div>
-    </section>
-    <section id="page-assignments" class="page">
-      <div class="page-hdr"><h2>Assignments</h2><span class="badge b-blue">Placeholder</span></div>
-      <div class="card"><p style="opacity:.7">Assignments are managed per student.</p></div>
-    </section>
-    <section id="page-materials" class="page">
-      <div class="page-hdr"><h2>Study Materials</h2><span class="badge b-blue">Placeholder</span></div>
-      <div class="card"><p style="opacity:.7">Study materials are managed per student.</p></div>
-    </section>
-    <section id="page-notices" class="page">
-      <div class="page-hdr"><h2>Notices</h2><span class="badge b-blue">Placeholder</span></div>
-      <div class="card"><p style="opacity:.7">Academic notices are managed per student.</p></div>
+        <div class="card">
+          <div class="card-hdr"><h3>Academic Details</h3></div>
+          <div class="info-row"><label>Programme</label><span>B.Tech</span></div>
+          <div class="info-row"><label>Branch</label><span>Electronics &amp; Communication Engineering</span></div>
+          <div class="info-row"><label>Batch</label><span>2024 – 2026</span></div>
+          <div class="info-row"><label>Current Semester</label><span>6</span></div>
+          <div class="info-row"><label>Section</label><span>B</span></div>
+          <div class="info-row"><label>CGPA</label><span>8.2 / 10</span></div>
+          <div class="info-row"><label>Faculty Advisor</label><span>Prof. A.K. Mishra</span></div>
+          <div class="info-row"><label>Enrollment Status</label><span class="badge b-green">Active</span></div>
+        </div>
+      </div>
     </section>
 
   </main>
 </div>
 
-<script src="js/app.js?v=2"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
+

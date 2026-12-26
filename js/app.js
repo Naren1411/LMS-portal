@@ -1,37 +1,42 @@
 /* =========================================================================
-   SIET LMS — API-driven multi-student portal
+   SIET LMS — Student Portal
+   Vanilla JS, no build step. Organised by feature; a single delegated click
+   handler drives most interactions so markup and behaviour stay in sync.
    ========================================================================= */
 (function () {
   'use strict';
 
-  const API = '';
-  const TOKEN_KEY = 'siet_token';
-  const USER_KEY = 'siet_user';
-
+  /* ---------------- Shorthand ---------------- */
   const $ = (sel, ctx) => (ctx || document).querySelector(sel);
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
 
-  let state = { user: null, token: null };
+  /* ---------------- Demo data ---------------- */
+  const VALID_USER = '714024104034';
+  const VALID_PASS = 'rahul123';
 
-  /* ================= Auth helpers ================= */
-  function getToken() { return localStorage.getItem(TOKEN_KEY); }
-  function setToken(t) { localStorage.setItem(TOKEN_KEY, t); }
-  function clearToken() { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY); state = {}; }
+  // Course codes follow the department's own numbering series (CS4xx = Sem 4,
+  // CS5xx = Sem 5, CS6xx = Sem 6) — the same convention carried through the
+  // Results tables, so a code alone tells you both the department and level.
+  const SUBJECT_INFO = {
+    OS:   { code: 'CS601', dept: 'CSE', name: 'Operating Systems',           prof: 'Prof. A.K. Mishra',   units: 'Process Management, Memory Management, File Systems, I/O Systems, Deadlocks', ref: 'Silberschatz — Operating System Concepts', att: '85%' },
+    DBMS: { code: 'CS602', dept: 'CSE', name: 'Database Management Systems', prof: 'Prof. Sunita Verma',  units: 'ER Model, Relational Algebra, SQL, Normalization, Transactions', ref: 'Ramakrishnan — Database Management Systems', att: '72%' },
+    CN:   { code: 'CS603', dept: 'CSE', name: 'Computer Networks',           prof: 'Prof. R.P. Singh',    units: 'OSI Model, TCP/IP, Data Link Layer, Network Layer, Transport Layer', ref: 'Forouzan — Data Communications and Networking', att: '90%' },
+    SE:   { code: 'CS604', dept: 'CSE', name: 'Software Engineering',        prof: 'Prof. Meena Gupta',   units: 'SDLC, Agile, UML, Testing, Maintenance', ref: "Pressman — Software Engineering: A Practitioner's Approach", att: '88%' }
+  };
 
-  function headers() { return { 'Authorization': 'Bearer ' + getToken(), 'Content-Type': 'application/json' }; }
+  const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const TODAY = { year: 2026, month: 4, day: 7 };           // 7 May 2026 (month is 0-based)
+  const EVENT_DAYS = { '2026-4': [5, 10, 12, 15, 20, 22, 28, 30] };
 
-  async function api(path, opts = {}) {
-    const res = await fetch(API + path, { headers: headers(), ...opts });
-    if (res.status === 401) { doLogout(); return null; }
-    if (!res.ok) {
-      let msg = 'Request failed';
-      try { msg = (await res.json()).error || msg; } catch (e) {}
-      throw new Error(msg);
-    }
-    if (res.status === 204) return null;
-    return res.json();
-  }
+  const state = {
+    pendingAssignments: 3,
+    calendar: { year: TODAY.year, month: TODAY.month },
+    materialsFilter: 'all'
+  };
 
+  /* =========================================================================
+     Toast
+     ========================================================================= */
   function showToast(html) {
     const t = $('#toast');
     t.innerHTML = html;
@@ -40,83 +45,53 @@
     showToast._timer = setTimeout(() => t.classList.remove('show'), 3000);
   }
 
-  /* ================= Theme ================= */
+  /* =========================================================================
+     Theme (light / dark)
+     ========================================================================= */
   function setTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    try { localStorage.setItem('siet-theme', theme); } catch (e) {}
+    try { localStorage.setItem('siet-theme', theme); } catch (err) { /* storage unavailable */ }
     const icon = theme === 'dark' ? 'fa-sun' : 'fa-moon';
-    $$('#theme-toggle i, #theme-toggle-login i').forEach(i => i.className = 'fa ' + icon);
+    $$('#theme-toggle i, #theme-toggle-login i').forEach(i => { i.className = 'fa ' + icon; });
   }
   function toggleTheme() {
-    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-    setTheme(cur === 'dark' ? 'light' : 'dark');
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    setTheme(current === 'dark' ? 'light' : 'dark');
   }
   function initTheme() {
-    let saved = null; try { saved = localStorage.getItem('siet-theme'); } catch (e) {}
-    const prefDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    setTheme(saved || (prefDark ? 'dark' : 'light'));
+    let saved = null;
+    try { saved = localStorage.getItem('siet-theme'); } catch (err) { /* storage unavailable */ }
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(saved || (prefersDark ? 'dark' : 'light'));
   }
 
-  /* ================= Login ================= */
+  /* =========================================================================
+     Login
+     ========================================================================= */
   function initLogin() {
     const form = $('#login-form');
-    if (!form) return;
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       const user = $('#login-user').value.trim();
       const pass = $('#login-pass').value.trim();
       const err = $('#login-err');
-      const btn = form.querySelector('button[type="submit"]');
-      err.classList.remove('show');
-      btn.disabled = true; btn.textContent = 'Signing in…';
-      try {
-        const data = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ regNo: user, password: pass }) });
-        if (!data) return;
-        setToken(data.token);
-        state.user = data.user;
-        if (data.user.mustChangePassword) {
-          $('#login-screen').style.display = 'none';
-          $('#change-pw-screen').style.display = 'grid';
-          $('#new-pw').focus();
-          showToast('<i class="fa fa-lock"></i> Set a new password to continue');
-        } else {
-          enterApp();
-        }
-      } catch (err2) {
-        err.textContent = err2.message || 'Invalid register number or password';
+
+      if (user === VALID_USER && pass === VALID_PASS) {
+        err.classList.remove('show');
+        $('#login-screen').style.display = 'none';
+        $('#main-ui').style.display = 'flex';
+        $('#app-layout').style.display = 'flex';
+        buildCalendar();
+      } else {
         err.classList.add('show');
-      } finally {
-        btn.disabled = false; btn.textContent = 'Log In to Portal';
       }
     });
 
     const pwToggle = $('#pw-toggle');
-    if (pwToggle) {
-      pwToggle.addEventListener('click', togglePasswordVisibility);
-      pwToggle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePasswordVisibility(); } });
-    }
-
-    // first-login change password form
-    const cpwForm = $('#change-pw-form');
-    if (cpwForm) {
-      cpwForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const npw = $('#new-pw').value;
-        const cpw = $('#confirm-pw').value;
-        const err = $('#cpw-err');
-        err.classList.remove('show');
-        if (npw !== cpw) { err.textContent = 'Passwords do not match'; err.classList.add('show'); return; }
-        if (npw.length < 8) { err.textContent = 'Password must be at least 8 characters'; err.classList.add('show'); return; }
-        try {
-          await api('/api/auth/change-password', { method: 'POST', body: JSON.stringify({ newPassword: npw }) });
-          $('#change-pw-screen').style.display = 'none';
-          enterApp();
-          showToast('<i class="fa fa-circle-check"></i> Password changed');
-        } catch (err2) {
-          err.textContent = err2.message || 'Failed to change password'; err.classList.add('show');
-        }
-      });
-    }
+    pwToggle.addEventListener('click', togglePasswordVisibility);
+    pwToggle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePasswordVisibility(); }
+    });
   }
 
   function togglePasswordVisibility() {
@@ -128,458 +103,301 @@
     $('#pw-toggle').setAttribute('aria-label', willShow ? 'Hide password' : 'Show password');
   }
 
-  /* ================= App entry ================= */
-  async function enterApp() {
-    const prof = await api('/api/profile');
-    if (!prof) return;
-    state.user = { ...state.user, ...prof };
-    renderUserMeta();
-    $('#login-screen').style.display = 'none';
-    $('#change-pw-screen').style.display = 'none';
-    $('#main-ui').style.display = 'flex';
-    $('#app-layout').style.display = 'flex';
-    renderDashboard();
-    renderProjects();
-    renderAchievements();
-    renderSkills();
-    renderActivities();
-  }
-
-  function renderUserMeta() {
-    const u = state.user || {};
-    const el = $('#user-meta-name'); if (el) el.textContent = u.name || 'Student';
-    const el2 = $('#user-meta-dept'); if (el2) el2.textContent = (u.department || '—') + ' · Sem ' + (u.semester || '—');
-    const pillName = $('#pill-name'); if (pillName) pillName.textContent = u.name || 'Student';
-    const pillDept = $('#pill-dept'); if (pillDept) pillDept.textContent = (u.department || '—') + ' · ' + (u.batch || '');
-    const avatar = $('#user-avatar'); if (avatar) avatar.textContent = ((u.name || 'S').split(' ').map(n => n[0]).join('')).toUpperCase();
-    const regEl = $('#reg-display'); if (regEl) regEl.textContent = u.regNo || '—';
-  }
-
   function doLogout() {
-    clearToken(); state = {};
     $('#main-ui').style.display = 'none';
     $('#app-layout').style.display = 'none';
     $('#login-screen').style.display = 'grid';
-    $('#change-pw-screen').style.display = 'none';
-    $('#login-user').value = '24ECE001';
-    $('#login-pass').value = 'naren123';
+    $('#login-pass').value = '';
     $('#login-err').classList.remove('show');
-    closeSidebar(); closeNotif(); closeUserDropdown();
+    closeSidebar();
+    closeNotif();
+    closeUserDropdown();
   }
 
-  /* ================= Navigation ================= */
+  /* =========================================================================
+     Page navigation
+     ========================================================================= */
   function showPage(name) {
     const target = $('#page-' + name);
     if (!target) return;
     $$('.page').forEach(p => p.classList.remove('active'));
     target.classList.add('active');
     $$('.nav-item[data-page]').forEach(n => n.classList.toggle('active', n.dataset.page === name));
-    closeNotif(); closeUserDropdown(); closeSidebar();
+    closeNotif();
+    closeUserDropdown();
+    closeSidebar();
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (name === 'dashboard') renderDashboard();
-    if (name === 'projects') renderProjects();
-    if (name === 'achievements') renderAchievements();
-    if (name === 'skills') renderSkills();
-    if (name === 'activities') renderActivities();
-    if (name === 'profile') renderProfile();
-    if (name === 'students') renderStudents();
-    if (name === 'admin') renderAdmin();
   }
 
-  function toggleNotif() { const p = $('#notif-panel'); p.classList.toggle('open'); closeUserDropdown(); }
+  /* =========================================================================
+     Notifications panel
+     ========================================================================= */
+  function toggleNotif() {
+    const panel = $('#notif-panel');
+    const opening = !panel.classList.contains('open');
+    panel.classList.toggle('open');
+    closeUserDropdown();
+    if (opening) markNotificationsRead();
+  }
   function closeNotif() { $('#notif-panel').classList.remove('open'); }
-  function toggleUserDropdown() { $('#user-dropdown').classList.toggle('open'); closeNotif(); }
-  function closeUserDropdown() { $('#user-dropdown').classList.remove('open'); }
-  function toggleSidebar() { $('#sidebar').classList.toggle('open'); $('#scrim').classList.toggle('show'); }
-  function closeSidebar() { $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); }
+  function markNotificationsRead() {
+    $$('.notif-item.unread').forEach(n => n.classList.remove('unread'));
+    const dot = $('#notif-dot');
+    if (dot) dot.style.display = 'none';
+  }
 
+  /* =========================================================================
+     User dropdown
+     ========================================================================= */
+  function toggleUserDropdown() {
+    $('#user-dropdown').classList.toggle('open');
+    closeNotif();
+  }
+  function closeUserDropdown() { $('#user-dropdown').classList.remove('open'); }
+
+  /* =========================================================================
+     Mobile sidebar
+     ========================================================================= */
+  function toggleSidebar() {
+    $('#sidebar').classList.toggle('open');
+    $('#scrim').classList.toggle('show');
+  }
+  function closeSidebar() {
+    $('#sidebar').classList.remove('open');
+    $('#scrim').classList.remove('show');
+  }
+
+  /* =========================================================================
+     Modal
+     ========================================================================= */
   function openModal(title, bodyHtml) {
     $('#modal-title').textContent = title;
     $('#modal-body').innerHTML = bodyHtml;
     $('#modal').classList.add('open');
     document.body.style.overflow = 'hidden';
+    $('#modal-close-btn').focus();
   }
-  function closeModal() { $('#modal').classList.remove('open'); document.body.style.overflow = ''; }
+  function closeModal() {
+    $('#modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
 
-  /* ================= Dashboard ================= */
-  async function renderDashboard() {
-    const u = state.user;
-    const [projects, achievements, activities] = await Promise.all([
-      api('/api/projects'), api('/api/achievements'), api('/api/activities')
-    ]);
-    $('#dash-name').textContent = u.name || 'Student';
-    $('#dash-dept').textContent = (u.department || '—') + ' · ' + (u.batch || '');
-    $('#dash-projects').textContent = projects ? projects.length : 0;
-    $('#dash-achievements').textContent = achievements ? achievements.length : 0;
+  function openSubjectModal(subjectKey) {
+    const s = SUBJECT_INFO[subjectKey];
+    if (!s) return;
+    const body =
+      '<p><strong>Course Code:</strong> <span class="mono">' + s.code + '</span> &nbsp;·&nbsp; <strong>Department:</strong> ' + s.dept + '</p>' +
+      '<p><strong>Faculty:</strong> ' + s.prof + '</p>' +
+      '<p><strong>Units Covered:</strong> ' + s.units + '</p>' +
+      '<p><strong>Reference Book:</strong> ' + s.ref + '</p>' +
+      '<p><strong>Your Attendance:</strong> <span style="color:var(--green-600);font-weight:700">' + s.att + '</span></p>' +
+      '<button type="button" class="modal-cta" data-goto="materials" data-close-modal>View Study Materials →</button>';
+    openModal(s.name, body);
+  }
 
-    const projList = $('#dash-projects-list');
-    if (projList) {
-      projList.innerHTML = (projects || []).slice(0, 4).map(p => `
-        <div class="dash-item grad-${p.category ? p.category.toLowerCase().replace(/[^a-z]/g,'') : 'purple'}">
-          <div style="font-size:12px;opacity:.8">${p.status}</div>
-          <div style="font-weight:600">${escapeHtml(p.title)}</div>
-        </div>
-      `).join('') || '<div style="opacity:.7">No projects yet</div>';
+  /* =========================================================================
+     Study materials
+     ========================================================================= */
+  function setMaterialsTab(el) {
+    $$('.subj-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    state.materialsFilter = el.dataset.subj;
+    filterMaterials();
+  }
+
+  function filterMaterials() {
+    const q = ($('#mat-search').value || '').trim().toLowerCase();
+    const subj = state.materialsFilter;
+    let visibleCount = 0;
+
+    $$('.mat-card').forEach(card => {
+      const matchesSubj = subj === 'all' || card.dataset.subj === subj || card.dataset.subj === 'all';
+      const matchesSearch = !q || card.innerText.toLowerCase().includes(q);
+      const visible = matchesSubj && matchesSearch;
+      card.style.display = visible ? '' : 'none';
+      if (visible) visibleCount++;
+    });
+
+    $('#mat-empty').style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+
+  function downloadMaterial(name) {
+    showToast('<i class="fa fa-download"></i> Downloading: ' + name);
+  }
+
+  /* =========================================================================
+     Assignments
+     ========================================================================= */
+  function submitAssignment(id) {
+    const card = $('#asgn-' + id);
+    if (!card) return;
+    const btn = card.querySelector('.submit-btn');
+    const confirmEl = card.querySelector('.submit-confirm');
+    const badge = card.querySelector('.badge');
+    if (!btn || btn.disabled) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+
+    setTimeout(() => {
+      btn.style.display = 'none';
+      if (confirmEl) confirmEl.classList.add('show');
+      if (badge) { badge.className = 'badge b-green'; badge.textContent = 'Submitted'; }
+      card.classList.add('done');
+
+      state.pendingAssignments = Math.max(0, state.pendingAssignments - 1);
+      $('#pending-count').textContent = state.pendingAssignments;
+      const navBadge = $('#asgn-badge');
+      navBadge.textContent = state.pendingAssignments;
+      if (state.pendingAssignments === 0) navBadge.style.display = 'none';
+      $('#asgn-status-badge').textContent = state.pendingAssignments + ' Pending';
+
+      showToast('<i class="fa fa-circle-check"></i> Assignment submitted successfully');
+    }, 1100);
+  }
+
+  /* =========================================================================
+     Notices
+     ========================================================================= */
+  function toggleNotice(el) { el.classList.toggle('expanded'); }
+
+  /* =========================================================================
+     Fees
+     ========================================================================= */
+  function payFee(btn) {
+    const label = btn.dataset.fee || 'Fee';
+    if (btn.disabled) return;
+    btn.textContent = 'Processing…';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fa fa-check"></i> Paid';
+      btn.className = 'pay-btn paid';
+      showToast('<i class="fa fa-circle-check"></i> Payment successful: ' + label);
+    }, 1400);
+  }
+
+  /* =========================================================================
+     Profile
+     ========================================================================= */
+  function saveProfile() {
+    showToast('<i class="fa fa-circle-check"></i> Profile updated successfully');
+  }
+
+  /* =========================================================================
+     Dashboard calendar — built from real Date math so weekdays always line up
+     ========================================================================= */
+  function buildCalendar() {
+    const { year, month } = state.calendar;
+    const firstWeekday = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const daysInPrevMonth = new Date(year, month, 0).getDate();
+    const events = EVENT_DAYS[year + '-' + month] || [];
+
+    let html = '<div class="cal-month-nav">' +
+      '<button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month"><i class="fa fa-chevron-left"></i></button>' +
+      '<span>' + MONTH_NAMES[month] + ' ' + year + '</span>' +
+      '<button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month"><i class="fa fa-chevron-right"></i></button>' +
+      '</div><div class="cal-grid">';
+
+    ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d => { html += '<div class="cal-day-hdr">' + d + '</div>'; });
+
+    for (let i = firstWeekday - 1; i >= 0; i--) {
+      html += '<div class="cal-day other-month">' + (daysInPrevMonth - i) + '</div>';
     }
-
-    const achList = $('#dash-achievements-list');
-    if (achList) {
-      achList.innerHTML = (achievements || []).slice(0, 4).map(a => `
-        <div class="dash-item grad-pink">
-          <div style="font-size:12px;opacity:.8">${escapeHtml(a.competition)}</div>
-          <div style="font-weight:600">${escapeHtml(a.rank)}</div>
-        </div>
-      `).join('') || '<div style="opacity:.7">No achievements yet</div>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      let cls = 'cal-day';
+      if (year === TODAY.year && month === TODAY.month && d === TODAY.day) cls += ' today';
+      if (events.includes(d)) cls += ' has-event';
+      html += '<div class="' + cls + '">' + d + '</div>';
     }
-
-    const actList = $('#dash-activities-list');
-    if (actList) {
-      actList.innerHTML = (activities || []).slice(0, 4).map(a => `
-        <div class="dash-item grad-teal">
-          <div style="font-size:12px;opacity:.8">${a.date || ''}</div>
-          <div style="font-weight:600">${escapeHtml(a.title)}</div>
-        </div>
-      `).join('') || '<div style="opacity:.7">No activities yet</div>';
+    const cellsSoFar = firstWeekday + daysInMonth;
+    const trailing = (7 - (cellsSoFar % 7)) % 7;
+    for (let d = 1; d <= trailing; d++) {
+      html += '<div class="cal-day other-month">' + d + '</div>';
     }
+    html += '</div>';
 
-    $('#dash-skills').textContent = state.user ? (state.user.skillsCount || '—') : '—';
-    $('#dash-activities').textContent = activities ? activities.length : 0;
+    $('#mini-cal').innerHTML = html;
+    $('#cal-title').textContent = MONTH_NAMES[month] + ' ' + year;
+    $('#cal-prev').addEventListener('click', () => shiftCalendar(-1));
+    $('#cal-next').addEventListener('click', () => shiftCalendar(1));
   }
 
-  /* ================= Projects ================= */
-  async function renderProjects() {
-    const list = $('#projects-list');
-    const projects = await api('/api/projects');
-    if (!list || !projects) return;
-    list.innerHTML = projects.map(p => `
-      <article class="project-card">
-        <div class="project-badge">${escapeHtml(p.status)}</div>
-        <div class="project-title">${escapeHtml(p.title)}</div>
-        <div class="project-sub">${escapeHtml(p.category)} · ${escapeHtml(p.technologies || '')}</div>
-        <div class="project-desc">${escapeHtml(p.description)}</div>
-        <div class="project-meta"><span>Started ${p.start_date || '—'}</span>${p.completion_date ? ' · Completed ' + p.completion_date : ''}</div>
-        <div class="project-actions">
-          ${p.github_url ? `<a href="${p.github_url}" target="_blank" class="chip"><i class="fa fa-github"></i> GitHub</a>` : ''}
-          ${p.live_url ? `<a href="${p.live_url}" target="_blank" class="chip"><i class="fa fa-external-link-alt"></i> Live</a>` : ''}
-          <button class="chip" onclick="appEditProject(${p.id})"><i class="fa fa-pen"></i> Edit</button>
-          <button class="chip chip-del" onclick="appDeleteProject(${p.id})"><i class="fa fa-trash"></i> Delete</button>
-        </div>
-      </article>
-    `).join('');
+  function shiftCalendar(delta) {
+    let { year, month } = state.calendar;
+    month += delta;
+    if (month < 0) { month = 11; year -= 1; }
+    if (month > 11) { month = 0; year += 1; }
+    state.calendar = { year, month };
+    buildCalendar();
   }
 
-  window.appEditProject = async function (id) {
-    const p = await api('/api/projects/' + id);
-    if (!p) return;
-    $('#pid').value = p.id;
-    $('#p-title').value = p.title || '';
-    $('#p-desc').value = p.description || '';
-    $('#p-category').value = p.category || '';
-    $('#p-tech').value = p.technologies || '';
-    $('#p-status').value = p.status || '';
-    $('#p-start').value = p.start_date || '';
-    $('#p-complete').value = p.completion_date || '';
-    $('#p-github').value = p.github_url || '';
-    $('#p-live').value = p.live_url || '';
-    $('#p-docs').value = p.docs_url || '';
-    $('#p-team').value = p.team_members || '';
-    $('#p-milestones').value = p.milestones || '';
-    $('#p-image').value = p.image_url || '';
-    openModal('Edit Project', $('#project-modal-body').innerHTML);
-  };
-  window.appDeleteProject = async function (id) {
-    if (!confirm('Delete this project?')) return;
-    await api('/api/projects/' + id, { method: 'DELETE' });
-    renderProjects(); renderDashboard();
-  };
-
-  async function submitProject() {
-    const id = $('#pid').value;
-    const body = {
-      title: $('#p-title').value, description: $('#p-desc').value, category: $('#p-category').value,
-      technologies: $('#p-tech').value, status: $('#p-status').value, start_date: $('#p-start').value,
-      completion_date: $('#p-complete').value, github_url: $('#p-github').value, live_url: $('#p-live').value,
-      docs_url: $('#p-docs').value, team_members: $('#p-team').value, milestones: $('#p-milestones').value,
-      image_url: $('#p-image').value
-    };
-    if (id) await api('/api/projects/' + id, { method: 'PUT', body: JSON.stringify(body) });
-    else await api('/api/projects', { method: 'POST', body: JSON.stringify(body) });
-    closeModal();
-    renderProjects(); renderDashboard();
-    showToast('<i class="fa fa-circle-check"></i> Project saved');
-  }
-
-  /* ================= Achievements ================= */
-  async function renderAchievements() {
-    const list = $('#achievements-list');
-    const achievements = await api('/api/achievements');
-    if (!list || !achievements) return;
-    list.innerHTML = achievements.map(a => `
-      <article class="project-card grad-warm">
-        <div class="project-badge">${escapeHtml(a.category)}</div>
-        <div class="project-title">${escapeHtml(a.competition)}</div>
-        <div class="project-sub">${escapeHtml(a.team || '—')} · ${escapeHtml(a.event_date || '—')}</div>
-        <div class="project-desc">${escapeHtml(a.description)}</div>
-        <div class="project-meta"><strong>Rank:</strong> ${escapeHtml(a.rank)} &nbsp;·&nbsp; <strong>Score:</strong> ${escapeHtml(a.score)}</div>
-        <div class="project-actions">
-          <button class="chip" onclick="appEditAchievement(${a.id})"><i class="fa fa-pen"></i> Edit</button>
-          <button class="chip chip-del" onclick="appDeleteAchievement(${a.id})"><i class="fa fa-trash"></i> Delete</button>
-        </div>
-      </article>
-    `).join('');
-  }
-
-  window.appEditAchievement = async function (id) {
-    const a = await api('/api/achievements/' + id);
-    if (!a) return;
-    $('#aid').value = a.id;
-    $('#a-competition').value = a.competition || '';
-    $('#a-rank').value = a.rank || '';
-    $('#a-score').value = a.score || '';
-    $('#a-team').value = a.team || '';
-    $('#a-date').value = a.event_date || '';
-    $('#a-desc').value = a.description || '';
-    $('#a-category').value = a.category || '';
-    $('#a-proof').value = a.proof_url || '';
-    openModal('Edit Achievement', $('#achievement-modal-body').innerHTML);
-  };
-  window.appDeleteAchievement = async function (id) {
-    if (!confirm('Delete this achievement?')) return;
-    await api('/api/achievements/' + id, { method: 'DELETE' });
-    renderAchievements(); renderDashboard();
-  };
-
-  async function submitAchievement() {
-    const id = $('#aid').value;
-    const body = {
-      competition: $('#a-competition').value, rank: $('#a-rank').value, score: $('#a-score').value,
-      team: $('#a-team').value, event_date: $('#a-date').value, description: $('#a-desc').value,
-      category: $('#a-category').value, proof_url: $('#a-proof').value
-    };
-    if (id) await api('/api/achievements/' + id, { method: 'PUT', body: JSON.stringify(body) });
-    else await api('/api/achievements', { method: 'POST', body: JSON.stringify(body) });
-    closeModal();
-    renderAchievements(); renderDashboard();
-    showToast('<i class="fa fa-circle-check"></i> Achievement saved');
-  }
-
-  /* ================= Skills ================= */
-  async function renderSkills() {
-    const list = $('#skills-list');
-    const skills = await api('/api/skills');
-    if (!list || !skills) return;
-    const byCat = {};
-    skills.forEach(s => { (byCat[s.category || 'General'] = byCat[s.category || 'General'] || []).push(s); });
-    list.innerHTML = Object.entries(byCat).map(([cat, items]) => `
-      <div class="skill-group"><h4>${escapeHtml(cat)}</h4>
-        <div class="skill-tags">${items.map(s => `<span class="skill-tag" onclick="appDeleteSkill(${s.id})">${escapeHtml(s.name)} <i class="fa fa-times"></i></span>`).join('')}</div>
-      </div>
-    `).join('');
-    $('#skill-tags-input').innerHTML = '';
-  }
-
-  window.appDeleteSkill = async function (id) {
-    await api('/api/skills/' + id, { method: 'DELETE' });
-    renderSkills();
-  };
-
-  async function submitSkill() {
-    const name = $('#skill-name').value.trim();
-    const cat = $('#skill-cat').value || 'General';
-    if (!name) return;
-    await api('/api/skills', { method: 'POST', body: JSON.stringify({ name, category: cat }) });
-    $('#skill-name').value = '';
-    renderSkills();
-  }
-
-  /* ================= Activities ================= */
-  async function renderActivities() {
-    const list = $('#activities-list');
-    const activities = await api('/api/activities');
-    if (!list || !activities) return;
-    list.innerHTML = activities.map(a => `
-      <article class="project-card grad-blue">
-        <div class="project-badge">${a.date || '—'}</div>
-        <div class="project-title">${escapeHtml(a.title)}</div>
-        <div class="project-desc">${escapeHtml(a.description)}</div>
-        <div class="project-actions">
-          <button class="chip chip-del" onclick="appDeleteActivity(${a.id})"><i class="fa fa-trash"></i> Delete</button>
-        </div>
-      </article>
-    `).join('');
-  }
-
-  window.appDeleteActivity = async function (id) {
-    if (!confirm('Delete this activity?')) return;
-    await api('/api/activities/' + id, { method: 'DELETE' });
-    renderActivities(); renderDashboard();
-  };
-
-  async function submitActivity() {
-    const body = {
-      title: $('#act-title').value, description: $('#act-desc').value, date: $('#act-date').value,
-      image_url: $('#act-image').value, docs_url: $('#act-docs').value
-    };
-    await api('/api/activities', { method: 'POST', body: JSON.stringify(body) });
-    document.getElementById("activity-form").reset();
-    renderActivities(); renderDashboard();
-    showToast('<i class="fa fa-circle-check"></i> Activity added');
-  }
-
-  /* ================= Profile ================= */
-  async function renderProfile() {
-    const u = state.user;
-    $('#pf-name').value = u.name || '';
-    $('#pf-reg').value = u.regNo || '';
-    $('#pf-dept').value = u.department || '';
-    $('#pf-batch').value = u.batch || '';
-    $('#pf-sem').value = u.semester || '';
-    $('#pf-section').value = u.section || '';
-    $('#pf-email').value = u.email || '';
-    $('#pf-phone').value = u.phone || '';
-    $('#pf-dob').value = u.dob || '';
-    $('#pf-gender').value = u.gender || '';
-    $('#pf-address').value = u.address || '';
-    $('#pf-father').value = u.father_name || '';
-    $('#pf-mother').value = u.mother_name || '';
-    $('#pf-advisor').value = u.faculty_advisor || '';
-    $('#pf-cgpa').value = u.cgpa || '';
-    $('#pf-role').textContent = (u.role || 'student').toUpperCase();
-  }
-
-  async function submitProfile() {
-    const body = {
-      name: $('#pf-name').value, email: $('#pf-email').value, department: $('#pf-dept').value,
-      batch: $('#pf-batch').value, semester: $('#pf-sem').value, section: $('#pf-section').value,
-      phone: $('#pf-phone').value, dob: $('#pf-dob').value, gender: $('#pf-gender').value,
-      address: $('#pf-address').value, father_name: $('#pf-father').value,
-      mother_name: $('#pf-mother').value, faculty_advisor: $('#pf-advisor').value, cgpa: $('#pf-cgpa').value
-    };
-    await api('/api/profile', { method: 'PUT', body: JSON.stringify(body) });
-    const u = await api('/api/profile');
-    state.user = u;
-    renderUserMeta();
-    showToast('<i class="fa fa-circle-check"></i> Profile updated');
-  }
-
-  /* ================= Students directory ================= */
-  async function renderStudents() {
-    const list = $('#students-list');
-    const students = await api('/api/students');
-    if (!list || !students) return;
-    list.innerHTML = students.map(s => `
-      <div class="student-card grad-purple" onclick="appViewStudent(${s.id})">
-        <div class="avatar">${((s.name || 'S').split(' ').map(n => n[0]).join('')).toUpperCase()}</div>
-        <div><div style="font-weight:600">${escapeHtml(s.name)}</div><div style="font-size:12px;opacity:.8">${s.reg_no} · ${s.department}</div></div>
-        <div style="font-size:12px;opacity:.7">Sem ${s.semester} · Sec ${s.section}</div>
-      </div>
-    `).join('');
-  }
-
-  window.appViewStudent = async function (id) {
-    const u = await api('/api/students/' + id);
-    if (!u) return;
-    const projects = (u.projects || []).map(p => `<li>${escapeHtml(p.title)} (${p.status})</li>`).join('');
-    const ach = (u.achievements || []).map(a => `<li>${escapeHtml(a.competition)} — ${escapeHtml(a.rank)}</li>`).join('');
-    const skills = (u.skills || []).map(s => `<span class="skill-tag">${escapeHtml(s.name)}</span>`).join('');
-    openModal(u.name, `
-      <div style="display:flex;gap:16px;align-items:flex-start">
-        <div class="avatar big">${((u.name || 'S').split(' ').map(n => n[0]).join('')).toUpperCase()}</div>
-        <div>
-          <div style="font-weight:700">${escapeHtml(u.name)}</div>
-          <div style="font-size:12px;opacity:.8">${u.reg_no} · ${u.department}</div>
-          <div style="font-size:12px;opacity:.7">Batch ${u.batch} · Sem ${u.semester} · Sec ${u.section}</div>
-        </div>
-      </div>
-      <h4 style="margin-top:14px">Projects</h4><ul style="margin:4px 0">${projects || '<li style="opacity:.6">None</li>'}</ul>
-      <h4 style="margin-top:14px">Achievements</h4><ul style="margin:4px 0">${ach || '<li style="opacity:.6">None</li>'}</ul>
-      <h4 style="margin-top:14px">Skills</h4><div style="margin:4px 0">${skills || '<span style="opacity:.6">None</span>'}</div>
-    `);
-  }
-
-  /* ================= Admin ================= */
-  async function renderAdmin() {
-    const students = await api('/api/admin/students');
-    const list = $('#admin-students-list');
-    if (!list || !students) return;
-    list.innerHTML = students.map(s => `
-      <div class="admin-row grad-navy">
-        <div><div style="font-weight:600">${escapeHtml(s.name)}</div><div style="font-size:12px;opacity:.8">${s.reg_no} · ${s.department}</div></div>
-        <div style="font-size:12px">Sem ${s.semester} · Sec ${s.section}</div>
-        <div class="admin-actions">
-          <span class="chip ${s.is_active ? 'grad-teal' : 'grad-pink'}">${s.is_active ? 'Active' : 'Inactive'}</span>
-          <button class="chip" onclick="appToggleStudent(${s.id}, ${s.is_active})"><i class="fa fa-${s.is_active ? 'fa-user-slash' : 'fa-user-check'}"></i></button>
-          <button class="chip chip-del" onclick="appResetPassword(${s.id})"><i class="fa fa-key"></i> Reset</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  window.appToggleStudent = async function (id, active) {
-    await api('/api/admin/students/' + id + '/toggle', { method: 'POST' });
-    renderAdmin();
-  };
-  window.appResetPassword = async function (id) {
-    const data = await api('/api/admin/students/' + id + '/reset-password', { method: 'POST' });
-    if (data) showToast('<i class="fa fa-key"></i> New temp password: ' + data.tempPassword + ' (shown once)');
-  };
-
-  async function submitAdmin() {
-    const body = {
-      regNo: $('#admin-reg').value, name: $('#admin-name').value, department: $('#admin-dept').value,
-      batch: $('#admin-batch').value, semester: $('#admin-sem').value, section: $('#admin-sec').value,
-      email: $('#admin-email').value
-    };
-    try {
-      const data = await api('/api/admin/students', { method: 'POST', body: JSON.stringify(body) });
-      showToast('<i class="fa fa-key"></i> Created. Temp password: ' + data.tempPassword);
-      document.getElementById("admin-form").reset();
-      renderAdmin();
-    } catch (err2) { showToast('<i class="fa fa-circle-exclamation"></i> ' + (err2.message || 'Failed')); }
-  }
-
-  /* ================= Escape ================= */
-  function escapeHtml(t) {
-    if (t == null) return '';
-    return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-
-  /* ================= Global delegated events ================= */
+  /* =========================================================================
+     Global delegated interactions
+     ========================================================================= */
   function initDelegatedEvents() {
     document.addEventListener('click', (e) => {
       const pageBtn = e.target.closest('[data-page]');
       if (pageBtn) { showPage(pageBtn.dataset.page); return; }
+
+      const gotoBtn = e.target.closest('[data-goto]');
+      if (gotoBtn) {
+        showPage(gotoBtn.dataset.goto);
+        if (gotoBtn.hasAttribute('data-close-modal')) closeModal();
+        return;
+      }
+
+      const subjBtn = e.target.closest('[data-subject]');
+      if (subjBtn) { openSubjectModal(subjBtn.dataset.subject); return; }
+
+      const tabBtn = e.target.closest('.subj-tab');
+      if (tabBtn) { setMaterialsTab(tabBtn); return; }
+
+      const matCard = e.target.closest('.mat-card');
+      if (matCard) { downloadMaterial(matCard.dataset.name); return; }
+
+      const submitBtn = e.target.closest('.submit-btn[data-asgn]');
+      if (submitBtn) { submitAssignment(submitBtn.dataset.asgn); return; }
+
+      const noticeBtn = e.target.closest('[data-notice]');
+      if (noticeBtn) { toggleNotice(noticeBtn); return; }
+
+      const payBtn = e.target.closest('.pay-btn[data-fee]');
+      if (payBtn) { payFee(payBtn); return; }
+
+      if (e.target.closest('#save-profile-btn')) { saveProfile(); return; }
       if (e.target.closest('#logout-btn') || e.target.closest('#logout-btn-side')) { doLogout(); return; }
       if (e.target.closest('#notif-btn')) { toggleNotif(); return; }
       if (e.target.closest('#user-pill-btn')) { toggleUserDropdown(); return; }
       if (e.target.closest('#hamburger-btn')) { toggleSidebar(); return; }
       if (e.target.closest('#scrim')) { closeSidebar(); return; }
-      if (e.target.closest('#theme-toggle') || e.target.closest('#theme-toggle-login') || e.target.closest('#theme-toggle-login-cpw')) { toggleTheme(); return; }
+      if (e.target.closest('#theme-toggle') || e.target.closest('#theme-toggle-login')) { toggleTheme(); return; }
       if (e.target.closest('#modal-close-btn')) { closeModal(); return; }
       if (e.target === $('#modal')) { closeModal(); return; }
+
       if (!e.target.closest('.user-pill') && !e.target.closest('.user-dropdown')) closeUserDropdown();
       if (!e.target.closest('#notif-btn') && !e.target.closest('.notif-panel')) closeNotif();
     });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); closeNotif(); closeUserDropdown(); closeSidebar(); } });
-    document.addEventListener('submit', (e) => {
-      const f = e.target;
-      if (f && f.id === 'project-form') { e.preventDefault(); submitProject(); }
-      if (f && f.id === 'achievement-form') { e.preventDefault(); submitAchievement(); }
-      if (f && f.id === 'activity-form') { e.preventDefault(); submitActivity(); }
-      if (f && f.id === 'skill-form') { e.preventDefault(); submitSkill(); }
-      if (f && f.id === 'admin-form') { e.preventDefault(); submitAdmin(); }
-      if (f && f.id === 'profile-form') { e.preventDefault(); submitProfile(); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeNotif();
+        closeUserDropdown();
+        closeSidebar();
+      }
     });
+
+    const search = $('#mat-search');
+    if (search) search.addEventListener('input', filterMaterials);
   }
 
-  /* ================= Boot ================= */
+  /* =========================================================================
+     Boot
+     ========================================================================= */
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initLogin();
     initDelegatedEvents();
-    const token = getToken();
-    if (token) enterApp();
   });
 })();
-
-
