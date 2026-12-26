@@ -307,7 +307,7 @@
     closeModal();
     renderProjects(); renderDashboard();
     showToast('<i class="fa fa-circle-check"></i> Project saved');
-  });
+  }
 
   /* ================= Achievements ================= */
   async function renderAchievements() {
@@ -361,7 +361,7 @@
     closeModal();
     renderAchievements(); renderDashboard();
     showToast('<i class="fa fa-circle-check"></i> Achievement saved');
-  });
+  }
 
   /* ================= Skills ================= */
   async function renderSkills() {
@@ -390,7 +390,7 @@
     await api('/api/skills', { method: 'POST', body: JSON.stringify({ name, category: cat }) });
     $('#skill-name').value = '';
     renderSkills();
-  });
+  }
 
   /* ================= Activities ================= */
   async function renderActivities() {
@@ -424,7 +424,7 @@
     document.getElementById("activity-form").reset();
     renderActivities(); renderDashboard();
     showToast('<i class="fa fa-circle-check"></i> Activity added');
-  });
+  }
 
   /* ================= Profile ================= */
   async function renderProfile() {
@@ -460,7 +460,7 @@
     state.user = u;
     renderUserMeta();
     showToast('<i class="fa fa-circle-check"></i> Profile updated');
-  });
+  }
 
   /* ================= Students directory ================= */
   async function renderStudents() {
@@ -536,7 +536,7 @@
       document.getElementById("admin-form").reset();
       renderAdmin();
     } catch (err2) { showToast('<i class="fa fa-circle-exclamation"></i> ' + (err2.message || 'Failed')); }
-  });
+  }
 
   /* ================= Escape ================= */
   function escapeHtml(t) {
@@ -554,7 +554,7 @@
       if (e.target.closest('#user-pill-btn')) { toggleUserDropdown(); return; }
       if (e.target.closest('#hamburger-btn')) { toggleSidebar(); return; }
       if (e.target.closest('#scrim')) { closeSidebar(); return; }
-      if (e.target.closest('#theme-toggle') || e.target.closest('#theme-toggle-login')) { toggleTheme(); return; }
+      if (e.target.closest('#theme-toggle') || e.target.closest('#theme-toggle-login') || e.target.closest('#theme-toggle-login-cpw')) { toggleTheme(); return; }
       if (e.target.closest('#modal-close-btn')) { closeModal(); return; }
       if (e.target === $('#modal')) { closeModal(); return; }
       if (!e.target.closest('.user-pill') && !e.target.closest('.user-dropdown')) closeUserDropdown();
