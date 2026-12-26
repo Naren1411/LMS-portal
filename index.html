@@ -1,1046 +1,627 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIET LMS - Student Portal</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            color: #333;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        .login-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-        
-        .login-box {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            width: 100%;
-            max-width: 400px;
-        }
-        
-        .login-box h2 {
-            text-align: center;
-            color: #667eea;
-            margin-bottom: 30px;
-        }
-        
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            color: #333;
-            font-weight: 500;
-        }
-        
-        .form-group input {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 5px;
-            font-size: 14px;
-            transition: border-color 0.3s;
-        }
-        
-        .form-group input:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-        
-        .btn {
-            width: 100%;
-            padding: 12px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        
-        .btn:hover {
-            background: #5568d3;
-        }
-        
-        .error-message {
-            color: #e74c3c;
-            font-size: 14px;
-            margin-top: 10px;
-            text-align: center;
-        }
-        
-        .dashboard {
-            display: none;
-        }
-        
-        .dashboard.active {
-            display: block;
-        }
-        
-        .header {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .header h1 {
-            color: #667eea;
-            font-size: 24px;
-        }
-        
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        
-        .user-info span {
-            color: #666;
-        }
-        
-        .logout-btn {
-            padding: 8px 20px;
-            background: #e74c3c;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        
-        .logout-btn:hover {
-            background: #c0392b;
-        }
-        
-        .nav-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .nav-tab {
-            padding: 12px 24px;
-            background: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.3s;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        
-        .nav-tab:hover {
-            background: #667eea;
-            color: white;
-        }
-        
-        .nav-tab.active {
-            background: #667eea;
-            color: white;
-        }
-        
-        .content-section {
-            display: none;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .content-section.active {
-            display: block;
-        }
-        
-        .profile-card {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        
-        .profile-item {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-        }
-        
-        .profile-item label {
-            display: block;
-            color: #666;
-            font-size: 12px;
-            margin-bottom: 5px;
-            text-transform: uppercase;
-        }
-        
-        .profile-item value {
-            display: block;
-            color: #333;
-            font-size: 16px;
-            font-weight: 600;
-        }
-        
-        .edit-btn {
-            padding: 10px 20px;
-            background: #27ae60;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-            margin-top: 20px;
-        }
-        
-        .edit-btn:hover {
-            background: #229954;
-        }
-        
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        
-        .modal.active {
-            display: flex;
-        }
-        
-        .modal-content {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            width: 90%;
-            max-width: 500px;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-        
-        .modal-content h3 {
-            color: #667eea;
-            margin-bottom: 20px;
-        }
-        
-        .modal-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        
-        .modal-buttons button {
-            flex: 1;
-            padding: 10px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        
-        .save-btn {
-            background: #27ae60;
-            color: white;
-        }
-        
-        .cancel-btn {
-            background: #95a5a6;
-            color: white;
-        }
-        
-        .card {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            border-left: 4px solid #667eea;
-        }
-        
-        .card h4 {
-            color: #667eea;
-            margin-bottom: 10px;
-        }
-        
-        .card p {
-            color: #666;
-            margin-bottom: 5px;
-        }
-        
-        .add-btn {
-            padding: 10px 20px;
-            background: #3498db;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-        
-        .add-btn:hover {
-            background: #2980b9;
-        }
-        
-        .delete-btn {
-            padding: 5px 15px;
-            background: #e74c3c;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 12px;
-            margin-top: 10px;
-        }
-        
-        .delete-btn:hover {
-            background: #c0392b;
-        }
-        
-        .admin-badge {
-            background: #e74c3c;
-            color: white;
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        
-        .student-list {
-            display: grid;
-            gap: 15px;
-        }
-        
-        .student-card {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid #3498db;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .student-card:hover {
-            transform: translateX(5px);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .student-card h4 {
-            color: #3498db;
-            margin-bottom: 5px;
-        }
-        
-        .skill-badge {
-            display: inline-block;
-            background: #667eea;
-            color: white;
-            padding: 5px 10px;
-            border-radius: 15px;
-            font-size: 12px;
-            margin: 5px 5px 5px 0;
-        }
-        
-        .achievement-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-        
-        .achievement-card h4 {
-            margin-bottom: 10px;
-        }
-        
-        .project-card {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-        
-        .project-card h4 {
-            margin-bottom: 10px;
-        }
-        
-        .empty-state {
-            text-align: center;
-            padding: 40px;
-            color: #999;
-        }
-        
-        @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                gap: 15px;
-            }
-            
-            .nav-tabs {
-                flex-direction: column;
-            }
-            
-            .nav-tab {
-                width: 100%;
-            }
-        }
-    </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SIET LMS · Student Portal</title>
+<meta name="description" content="Sri Institute of Engineering & Technology — student learning management portal: timetable, attendance, results, materials, assignments, notices and fees."/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23dc9a34'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%232a1a04' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/style.css"/>
 </head>
 <body>
-    <div class="login-container" id="login-container">
-        <div class="login-box">
-            <h2>SIET LMS Portal</h2>
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" placeholder="Enter username">
-            </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" placeholder="Enter password">
-            </div>
-            <button class="btn" onclick="login()">Login</button>
-            <div class="error-message" id="error-message"></div>
-        </div>
+
+<!-- ============================= LOGIN ============================= -->
+<div id="login-screen">
+  <button class="login-theme-toggle" id="theme-toggle-login" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <i class="fa fa-moon"></i>
+  </button>
+
+  <section class="login-brand" aria-hidden="true">
+    <div class="crest">
+      <div class="crest-mark">S</div>
+      <div class="crest-text">
+        <strong>SIET LMS</strong>
+        <span>SRI INSTITUTE OF ENGG. &amp; TECHNOLOGY</span>
+      </div>
     </div>
-    
-    <div class="dashboard" id="dashboard">
-        <div class="container">
-            <div class="header">
-                <h1>SIET LMS Portal</h1>
-                <div class="user-info">
-                    <span id="user-name"></span>
-                    <span id="admin-badge" class="admin-badge" style="display: none;">ADMIN</span>
-                    <button class="logout-btn" onclick="logout()">Logout</button>
-                </div>
-            </div>
-            
-            <div class="nav-tabs">
-                <button class="nav-tab active" onclick="showSection('profile')">Profile</button>
-                <button class="nav-tab" onclick="showSection('projects')">Projects</button>
-                <button class="nav-tab" onclick="showSection('achievements')">Achievements</button>
-                <button class="nav-tab" onclick="showSection('skills')">Skills</button>
-                <button class="nav-tab" onclick="showSection('activities')">Activities</button>
-                <button class="nav-tab" onclick="showSection('students')" id="students-tab" style="display: none;">Students</button>
-            </div>
-            
-            <div class="content-section active" id="profile-section">
-                <h2>Profile Information</h2>
-                <div class="profile-card" id="profile-card"></div>
-                <button class="edit-btn" onclick="openProfileModal()">Edit Profile</button>
-            </div>
-            
-            <div class="content-section" id="projects-section">
-                <h2>Projects</h2>
-                <button class="add-btn" onclick="openProjectModal()">Add Project</button>
-                <div id="projects-list"></div>
-            </div>
-            
-            <div class="content-section" id="achievements-section">
-                <h2>Achievements</h2>
-                <button class="add-btn" onclick="openAchievementModal()">Add Achievement</button>
-                <div id="achievements-list"></div>
-            </div>
-            
-            <div class="content-section" id="skills-section">
-                <h2>Skills</h2>
-                <button class="add-btn" onclick="openSkillModal()">Add Skill</button>
-                <div id="skills-list"></div>
-            </div>
-            
-            <div class="content-section" id="activities-section">
-                <h2>Activities</h2>
-                <button class="add-btn" onclick="openActivityModal()">Add Activity</button>
-                <div id="activities-list"></div>
-            </div>
-            
-            <div class="content-section" id="students-section">
-                <h2>Students</h2>
-                <div class="student-list" id="students-list"></div>
-            </div>
-        </div>
+    <div class="login-brand-mid">
+      <h1>The academic record, kept properly.</h1>
+      <p>One ledger for timetables, attendance, results, assignments and fees — built for the way students actually check them.</p>
+      <div class="brand-stats">
+        <div><strong>6,200+</strong><span>Students Enrolled</span></div>
+        <div><strong>18</strong><span>Departments</span></div>
+        <div><strong>Est. 1998</strong><span>Founded</span></div>
+      </div>
     </div>
-    
-    <div class="modal" id="profile-modal">
-        <div class="modal-content">
-            <h3>Edit Profile</h3>
-            <div class="form-group">
-                <label>Name</label>
-                <input type="text" id="edit-name">
-            </div>
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" id="edit-email">
-            </div>
-            <div class="form-group">
-                <label>Phone</label>
-                <input type="text" id="edit-phone">
-            </div>
-            <div class="form-group">
-                <label>Department</label>
-                <input type="text" id="edit-department">
-            </div>
-            <div class="form-group">
-                <label>Year</label>
-                <input type="text" id="edit-year">
-            </div>
-            <div class="form-group">
-                <label>Bio</label>
-                <textarea id="edit-bio" rows="3" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 5px;"></textarea>
-            </div>
-            <div class="modal-buttons">
-                <button class="save-btn" onclick="saveProfile()">Save</button>
-                <button class="cancel-btn" onclick="closeModal('profile-modal')">Cancel</button>
-            </div>
+    <p class="brand-foot">© 2026 Sri Institute of Engineering &amp; Technology. All rights reserved.</p>
+  </section>
+
+  <div class="login-panel">
+    <form class="login-box" id="login-form" novalidate>
+      <p class="step-eyebrow">Student Login</p>
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in with your register number to open your dashboard.</p>
+
+      <div class="login-err" id="login-err" role="alert"><i class="fa fa-circle-exclamation"></i> <span>Invalid register number or password. Please try again.</span></div>
+
+      <div class="field">
+        <label for="login-user">Register Number</label>
+        <div class="field-input">
+          <i class="fa fa-id-card"></i>
+          <input type="text" id="login-user" autocomplete="username" placeholder="e.g. 24ECE001" value="24ECE001"/>
         </div>
-    </div>
-    
-    <div class="modal" id="project-modal">
-        <div class="modal-content">
-            <h3>Add Project</h3>
-            <div class="form-group">
-                <label>Title</label>
-                <input type="text" id="project-title">
-            </div>
-            <div class="form-group">
-                <label>Description</label>
-                <textarea id="project-description" rows="3" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 5px;"></textarea>
-            </div>
-            <div class="form-group">
-                <label>Technologies</label>
-                <input type="text" id="project-tech" placeholder="e.g., React, Node.js">
-            </div>
-            <div class="form-group">
-                <label>Link</label>
-                <input type="url" id="project-link">
-            </div>
-            <div class="modal-buttons">
-                <button class="save-btn" onclick="saveProject()">Save</button>
-                <button class="cancel-btn" onclick="closeModal('project-modal')">Cancel</button>
-            </div>
+      </div>
+      <div class="field">
+        <label for="login-pass">Password</label>
+        <div class="field-input">
+          <i class="fa fa-lock"></i>
+          <input type="password" id="login-pass" autocomplete="current-password" placeholder="Enter password" value="naren123"/>
+          <span class="field-toggle" id="pw-toggle" role="button" tabindex="0" aria-label="Show password"><i class="fa fa-eye"></i></span>
         </div>
+      </div>
+
+      <button type="submit" class="login-btn">Log In to Portal <i class="fa fa-arrow-right"></i></button>
+      <p class="login-hint">Demo credentials — Register No. <strong>24ECE001</strong> · Password <strong>naren123</strong></p>
+    </form>
+  </div>
+</div>
+
+<!-- ============================= TOP BAR ============================= -->
+<header class="top-bar" id="main-ui" style="display:none">
+  <div style="display:flex;align-items:center">
+    <button class="hamburger icon-btn" id="hamburger-btn" aria-label="Toggle menu"><i class="fa fa-bars"></i></button>
+    <div class="logo">
+      <div class="logo-icon-sm">S</div>
+      <div><strong>SIET LMS</strong><span>Sri Institute of Engg. &amp; Technology</span></div>
     </div>
-    
-    <div class="modal" id="achievement-modal">
-        <div class="modal-content">
-            <h3>Add Achievement</h3>
-            <div class="form-group">
-                <label>Title</label>
-                <input type="text" id="achievement-title">
-            </div>
-            <div class="form-group">
-                <label>Description</label>
-                <textarea id="achievement-description" rows="3" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 5px;"></textarea>
-            </div>
-            <div class="form-group">
-                <label>Date</label>
-                <input type="date" id="achievement-date">
-            </div>
-            <div class="modal-buttons">
-                <button class="save-btn" onclick="saveAchievement()">Save</button>
-                <button class="cancel-btn" onclick="closeModal('achievement-modal')">Cancel</button>
-            </div>
+  </div>
+  <div class="right">
+    <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fa fa-moon"></i></button>
+    <button class="icon-btn" id="notif-btn" aria-label="Notifications" aria-haspopup="true">
+      <i class="fa fa-bell"></i><span class="notif-dot" id="notif-dot"></span>
+    </button>
+    <div style="position:relative">
+      <button class="user-pill" id="user-pill-btn" aria-haspopup="true">
+        <div class="avatar">NP</div>
+        <div class="user-meta"><strong>Narendhira Prasath</strong><span>ECE · Sem 6</span></div>
+        <i class="fa fa-chevron-down" style="font-size:9px;opacity:.6"></i>
+      </button>
+      <div class="user-dropdown" id="user-dropdown">
+        <button data-page="profile"><i class="fa fa-user"></i> My Profile</button>
+        <button data-page="fees"><i class="fa fa-credit-card"></i> Fee Status</button>
+        <button id="logout-btn"><i class="fa fa-arrow-right-from-bracket"></i> Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Notification panel -->
+<aside class="notif-panel" id="notif-panel" aria-label="Notifications">
+  <h3><i class="fa fa-bell" style="color:var(--gold-600)"></i>Notifications</h3>
+  <div id="notif-list">
+    <div class="notif-item unread"><h4>Exam schedule released</h4><p>Mid Semester exams: 15–22 June 2026</p></div>
+    <div class="notif-item unread"><h4>Assignment due in 2 days</h4><p>Control: Step Response – 5 June 2026</p></div>
+    <div class="notif-item unread"><h4>Low attendance warning</h4><p>DSP attendance: 64% – below 75% threshold</p></div>
+    <div class="notif-item"><h4>Fee payment reminder</h4><p>Exam fee pending – ₹2,500</p></div>
+    <div class="notif-item"><h4>New material uploaded</h4><p>Embedded Unit 3 notes uploaded by Prof. Mishra</p></div>
+    <div class="notif-item"><h4>Guest lecture tomorrow</h4><p>IoT in Healthcare – Seminar Hall, 11 AM</p></div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <span class="modal-close" id="modal-close-btn"><i class="fa fa-times"></i></span>
+    <h3 id="modal-title"></h3>
+    <div id="modal-body">
+      <form id="project-form" style="display:none">
+        <input type="hidden" id="pid"/>
+        <div class="field"><label>Project Title</label><input id="p-title" class="edit-field" style="width:100%;text-align:left" placeholder="e.g. STM32 Wireless Programmer"/></div>
+        <div class="field"><label>Description</label><textarea id="p-desc" class="edit-field" style="width:100%;text-align:left" rows="3"></textarea></div>
+        <div class="field"><label>Category</label><input id="p-category" class="edit-field" style="width:100%;text-align:left" placeholder="e.g. Embedded Systems"/></div>
+        <div class="field"><label>Technologies</label><input id="p-tech" class="edit-field" style="width:100%;text-align:left" placeholder="e.g. STM32, ESP32, UART, C"/></div>
+        <div class="field"><label>Status</label><input id="p-status" class="edit-field" style="width:100%;text-align:left" placeholder="e.g. Working prototype"/></div>
+        <div class="field"><label>Start Date</label><input id="p-start" type="date" class="edit-field" style="width:100%;text-align:left"/></div>
+        <div class="field"><label>Completion Date</label><input id="p-complete" type="date" class="edit-field" style="width:100%;text-align:left"/></div>
+        <div class="field"><label>GitHub URL</label><input id="p-github" class="edit-field" style="width:100%;text-align:left" placeholder="https://github.com/..."/></div>
+        <div class="field"><label>Live Demo URL</label><input id="p-live" class="edit-field" style="width:100%;text-align:left" placeholder="https://..."/></div>
+        <div class="field"><label>Documentation URL</label><input id="p-docs" class="edit-field" style="width:100%;text-align:left" placeholder="https://..."/></div>
+        <div class="field"><label>Team Members</label><input id="p-team" class="edit-field" style="width:100%;text-align:left" placeholder="e.g. Narendhira Prasath"/></div>
+        <div class="field"><label>Milestones</label><textarea id="p-milestones" class="edit-field" style="width:100%;text-align:left" rows="2"></textarea></div>
+        <div class="field"><label>Image URL</label><input id="p-image" class="edit-field" style="width:100%;text-align:left" placeholder="https://..."/></div>
+      </form>
+
+      <form id="achievement-form" style="display:none">
+        <input type="hidden" id="aid"/>
+        <div class="field"><label>Competition / Course Name</label><input id="a-competition" class="edit-field" style="width:100%;text-align:left" placeholder="e.g. CATACLYSM 2026"/></div>
+        <div class="field"><label>Rank / Outcome</label><input id="a-rank" class="edit-field" style="width:100%;text-align:left" placeholder="e.g. 3rd place"/></div>
+        <div class="field"><label>Score</label><input id="a-score" class="edit-field" style="width:100%;text-align:left" placeholder="optional"/></div>
+        <div class="field"><label>Team</label><input id="a-team" class="edit-field" style="width:100%;text-align:left" placeholder="optional"/></div>
+        <div class="field"><label>Event Date</label><input id="a-date" type="date" class="edit-field" style="width:100%;text-align:left"/></div>
+        <div class="field"><label>Description</label><textarea id="a-desc" class="edit-field" style="width:100%;text-align:left" rows="2"></textarea></div>
+        <div class="field"><label>Category</label><input id="a-category" class="edit-field" style="width:100%;text-align:left" placeholder="e.g. CTF, Hackathon, Certification"/></div>
+        <div class="field"><label>Certificate / Proof URL</label><input id="a-proof" class="edit-field" style="width:100%;text-align:left" placeholder="https://..."/></div>
+      </form>
+
+      <form id="activity-form" style="display:none">
+        <input type="hidden" id="acid"/>
+        <div class="field"><label>Title</label><input id="act-title" class="edit-field" style="width:100%;text-align:left" placeholder="e.g. PCB Design Workshop"/></div>
+        <div class="field"><label>Description</label><textarea id="act-desc" class="edit-field" style="width:100%;text-align:left" rows="2"></textarea></div>
+        <div class="field"><label>Date</label><input id="act-date" type="date" class="edit-field" style="width:100%;text-align:left"/></div>
+        <div class="field"><label>Image URL</label><input id="act-image" class="edit-field" style="width:100%;text-align:left" placeholder="https://..."/></div>
+        <div class="field"><label>Document URL</label><input id="act-docs" class="edit-field" style="width:100%;text-align:left" placeholder="https://..."/></div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-actions">
+    <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+    <button type="submit" form="project-form" class="save-btn" id="modal-save-project" style="display:none">Save Project</button>
+    <button type="submit" form="achievement-form" class="save-btn" id="modal-save-achievement" style="display:none">Save Achievement</button>
+    <button type="submit" form="activity-form" class="save-btn" id="modal-save-activity" style="display:none">Save Activity</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================= APP ============================= -->
+<div class="layout" id="app-layout" style="display:none">
+  <nav class="sidebar" id="sidebar" aria-label="Primary">
+    <div class="sidebar-section">Main</div>
+    <button class="nav-item active" data-page="dashboard"><i class="fa fa-house"></i> Dashboard</button>
+    <div class="sidebar-section">Portfolio</div>
+    <button class="nav-item" data-page="projects"><i class="fa fa-project-diagram"></i> My Projects</button>
+    <button class="nav-item" data-page="achievements"><i class="fa fa-medal"></i> Achievements</button>
+    <button class="nav-item" data-page="skills"><i class="fa fa-layer-group"></i> Skills</button>
+    <button class="nav-item" data-page="activities"><i class="fa fa-calendar-alt"></i> Activities</button>
+    <div class="sidebar-section">Academics</div>
+    <button class="nav-item" data-page="timetable"><i class="fa fa-calendar-days"></i> Timetable</button>
+    <button class="nav-item" data-page="attendance"><i class="fa fa-circle-check"></i> Attendance</button>
+    <button class="nav-item" data-page="results"><i class="fa fa-chart-simple"></i> Results</button>
+    <button class="nav-item" data-page="materials"><i class="fa fa-book"></i> Study Materials</button>
+    <button class="nav-item" data-page="assignments"><i class="fa fa-list-check"></i> Assignments <span class="nav-badge" id="asgn-badge">3</span></button>
+    <button class="nav-item" data-page="notices"><i class="fa fa-bullhorn"></i> Notices <span class="nav-badge">5</span></button>
+    <div class="sidebar-section">Account</div>
+    <button class="nav-item" data-page="fees"><i class="fa fa-credit-card"></i> Fee Status</button>
+    <button class="nav-item" data-page="profile"><i class="fa fa-user"></i> My Profile</button>
+    <div class="sidebar-section">Directory</div>
+    <button class="nav-item" data-page="students"><i class="fa fa-users"></i> Student Directory</button>
+    <button class="nav-item" id="nav-admin-side" data-page="admin" style="display:none"><i class="fa fa-shield-alt"></i> Admin Dashboard</button>
+    <button class="nav-item logout" id="logout-btn-side"><i class="fa fa-arrow-right-from-bracket"></i> Logout</button>
+    <div class="sidebar-foot">SIET LMS v2.0 · © 2026</div>
+  </nav>
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <section id="page-dashboard" class="page active">
+      <div class="welcome-banner">
+        <div><h2>Welcome back, Narendhira 👋</h2><p>B.Tech Electronics &amp; Communication Engineering &nbsp;·&nbsp; 2024–2026 Batch</p></div>
+        <span class="sem-badge">Semester 6 · 2025–26</span>
+      </div>
+
+      <div class="stat-grid">
+        <button class="stat-card" data-goto="materials"><div class="stat-icon si-blue"><i class="fa fa-book-open"></i></div><div class="stat-info"><label>Enrolled Subjects</label><strong>6</strong></div></button>
+        <button class="stat-card" data-goto="attendance"><div class="stat-icon si-green"><i class="fa fa-percent"></i></div><div class="stat-info"><label>Avg Attendance</label><strong>81%</strong></div></button>
+        <button class="stat-card" data-goto="assignments"><div class="stat-icon si-gold"><i class="fa fa-list-check"></i></div><div class="stat-info"><label>Pending Assignments</label><strong id="pending-count">3</strong></div></button>
+        <button class="stat-card" data-goto="notices"><div class="stat-icon si-red"><i class="fa fa-bell"></i></div><div class="stat-info"><label>New Notices</label><strong>5</strong></div></button>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-hdr"><h3>My Subjects</h3><button class="link" data-goto="materials">View All →</button></div>
+          <button class="subj-item" data-subject="ES"><div class="subj-icon" style="background:#25508f">ES</div><div class="subj-info"><div class="nm">Embedded Systems and IoT</div><div class="pr"><span class="mono">EC601</span> · Prof. A.K. Mishra</div><div class="prog-bar"><div class="prog-fill" style="width:72%;background:#25508f"></div></div></div></button>
+          <button class="subj-item" data-subject="VLSI"><div class="subj-icon" style="background:#1c7f52">VLSI</div><div class="subj-info"><div class="nm">VLSI Design</div><div class="pr"><span class="mono">EC602</span> · Prof. Sunita Verma</div><div class="prog-bar"><div class="prog-fill" style="width:65%;background:#1c7f52"></div></div></div></button>
+          <button class="subj-item" data-subject="WC"><div class="subj-icon" style="background:#6a3fa0">WC</div><div class="subj-info"><div class="nm">Wireless Communication</div><div class="pr"><span class="mono">EC603</span> · Prof. R.P. Singh</div><div class="prog-bar"><div class="prog-fill" style="width:58%;background:#6a3fa0"></div></div></div></button>
+          <button class="subj-item" data-subject="AMW"><div class="subj-icon" style="background:#c23b2c">AMW</div><div class="subj-info"><div class="nm">Antennas and Microwave Engineering</div><div class="pr"><span class="mono">EC604</span> · Prof. Meena Gupta</div><div class="prog-bar"><div class="prog-fill" style="width:80%;background:#c23b2c"></div></div></div></button>
         </div>
-    </div>
-    
-    <div class="modal" id="skill-modal">
-        <div class="modal-content">
-            <h3>Add Skill</h3>
-            <div class="form-group">
-                <label>Skill Name</label>
-                <input type="text" id="skill-name">
-            </div>
-            <div class="form-group">
-                <label>Proficiency</label>
-                <select id="skill-proficiency" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 5px;">
-                    <option>Beginner</option>
-                    <option>Intermediate</option>
-                    <option>Advanced</option>
-                    <option>Expert</option>
-                </select>
-            </div>
-            <div class="modal-buttons">
-                <button class="save-btn" onclick="saveSkill()">Save</button>
-                <button class="cancel-btn" onclick="closeModal('skill-modal')">Cancel</button>
-            </div>
+        <div>
+          <div class="card">
+            <div class="card-hdr"><h3>Recent Notices</h3><button class="link" data-goto="notices">View All →</button></div>
+            <button class="notice-item urg" data-goto="notices"><h4>🚨 Mid Sem Exam Schedule Released</h4><p>28 May 2026 · Exam Section</p></button>
+            <button class="notice-item" data-goto="notices"><h4>Guest Lecture: IoT in Healthcare – 12 May</h4><p>25 May 2026 · ECE Department</p></button>
+            <button class="notice-item" data-goto="notices"><h4>Fee Payment Last Date: 15 June 2026</h4><p>24 May 2026 · Accounts Dept</p></button>
+            <button class="notice-item" data-goto="notices"><h4>Sports Day Registration Open</h4><p>22 May 2026 · Student Affairs</p></button>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><h3 id="cal-title">May 2026</h3></div>
+            <div id="mini-cal"></div>
+          </div>
         </div>
-    </div>
-    
-    <div class="modal" id="activity-modal">
-        <div class="modal-content">
-            <h3>Add Activity</h3>
-            <div class="form-group">
-                <label>Title</label>
-                <input type="text" id="activity-title">
-            </div>
-            <div class="form-group">
-                <label>Description</label>
-                <textarea id="activity-description" rows="3" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 5px;"></textarea>
-            </div>
-            <div class="form-group">
-                <label>Date</label>
-                <input type="date" id="activity-date">
-            </div>
-            <div class="modal-buttons">
-                <button class="save-btn" onclick="saveActivity()">Save</button>
-                <button class="cancel-btn" onclick="closeModal('activity-modal')">Cancel</button>
-            </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><h3><i class="fa fa-clock" style="color:var(--gold-600);margin-right:6px"></i>Today's Schedule — Thursday, 7 May 2026</h3></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Time</th><th>Subject</th><th>Faculty</th><th>Room</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td>8:00 – 9:00</td><td>Embedded Systems and IoT</td><td>Prof. A.K. Mishra</td><td>A-201</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
+              <tr><td>9:00 – 10:00</td><td>VLSI</td><td>Prof. Sunita Verma</td><td>A-202</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
+              <tr><td>10:15 – 11:15</td><td>Wireless Communication</td><td>Prof. R.P. Singh</td><td>A-201</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
+              <tr><td>11:15 – 1:15</td><td>VLSI Lab</td><td>Prof. Sunita Verma</td><td>Lab-3</td><td><span class="period-badge" style="background:var(--green-100);color:var(--green-600)">Lab</span></td></tr>
+              <tr><td>2:00 – 3:00</td><td>Antennas and Microwave Engineering</td><td>Prof. Meena Gupta</td><td>A-203</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
+            </tbody>
+          </table>
         </div>
-    </div>
-    
-    <script>
-        let currentUser = null;
-        let students = [];
-        let currentViewingStudent = null;
-        
-        function login() {
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            
-            if (username === 'admin' && password === 'admin123') {
-                currentUser = { username: 'admin', isAdmin: true, name: 'Administrator' };
-                showDashboard();
-                return;
-            }
-            
-            if (username === '24ECE001' && password === 'naren123') {
-                currentUser = { username: '24ECE001', isAdmin: false, name: 'Narendhira Prasath' };
-                showDashboard();
-                return;
-            }
-            
-            document.getElementById('error-message').textContent = 'Invalid credentials';
-        }
-        
-        function logout() {
-            currentUser = null;
-            currentViewingStudent = null;
-            document.getElementById('login-container').style.display = 'flex';
-            document.getElementById('dashboard').classList.remove('active');
-            document.getElementById('username').value = '';
-            document.getElementById('password').value = '';
-            document.getElementById('error-message').textContent = '';
-        }
-        
-        function showDashboard() {
-            document.getElementById('login-container').style.display = 'none';
-            document.getElementById('dashboard').classList.add('active');
-            document.getElementById('user-name').textContent = currentUser.name;
-            
-            if (currentUser.isAdmin) {
-                document.getElementById('admin-badge').style.display = 'inline-block';
-                document.getElementById('students-tab').style.display = 'inline-block';
-                loadStudents();
-            } else {
-                loadStudentData(currentUser.username);
-            }
-            
-            showSection('profile');
-        }
-        
-        function showSection(section) {
-            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-            document.getElementById(section + '-section').classList.add('active');
-            event.target.classList.add('active');
-            
-            if (section === 'profile') loadProfile();
-            else if (section === 'projects') loadProjects();
-            else if (section === 'achievements') loadAchievements();
-            else if (section === 'skills') loadSkills();
-            else if (section === 'activities') loadActivities();
-            else if (section === 'students') loadStudentsList();
-        }
-        
-        function loadStudentData(username) {
-            const studentData = {
-                '24ECE001': {
-                    name: 'Narendhira Prasath',
-                    email: 'naren@sietsalem.edu.in',
-                    phone: '9876543210',
-                    department: 'Electronics and Communication Engineering',
-                    year: '2nd Year',
-                    bio: 'Passionate about embedded systems and IoT',
-                    projects: [
-                        { title: 'IoT Smart Home', description: 'Smart home automation system', tech: 'Arduino, ESP8266, React', link: '#' },
-                        { title: 'Weather Station', description: 'Real-time weather monitoring', tech: 'Python, Raspberry Pi', link: '#' }
-                    ],
-                    achievements: [
-                        { title: 'Hackathon Winner', description: 'First place in college hackathon', date: '2024-03-15' },
-                        { title: 'Best Project Award', description: 'Best IoT project of the year', date: '2024-06-20' }
-                    ],
-                    skills: [
-                        { name: 'Python', proficiency: 'Advanced' },
-                        { name: 'C/C++', proficiency: 'Intermediate' },
-                        { name: 'IoT', proficiency: 'Advanced' }
-                    ],
-                    activities: [
-                        { title: 'Tech Fest Volunteer', description: 'Volunteered for annual tech fest', date: '2024-02-10' },
-                        { title: 'Coding Club Member', description: 'Active member of coding club', date: '2024-01-05' }
-                    ]
-                }
-            };
-            
-            if (studentData[username]) {
-                localStorage.setItem('student_' + username, JSON.stringify(studentData[username]));
-            }
-        }
-        
-        function getCurrentStudent() {
-            if (currentUser.isAdmin && currentViewingStudent) {
-                return currentViewingStudent;
-            }
-            return currentUser.username;
-        }
-        
-        function loadProfile() {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            const card = document.getElementById('profile-card');
-            card.innerHTML = `
-                <div class="profile-item">
-                    <label>Name</label>
-                    <value>${data.name || 'N/A'}</value>
-                </div>
-                <div class="profile-item">
-                    <label>Email</label>
-                    <value>${data.email || 'N/A'}</value>
-                </div>
-                <div class="profile-item">
-                    <label>Phone</label>
-                    <value>${data.phone || 'N/A'}</value>
-                </div>
-                <div class="profile-item">
-                    <label>Department</label>
-                    <value>${data.department || 'N/A'}</value>
-                </div>
-                <div class="profile-item">
-                    <label>Year</label>
-                    <value>${data.year || 'N/A'}</value>
-                </div>
-                <div class="profile-item">
-                    <label>Bio</label>
-                    <value>${data.bio || 'N/A'}</value>
-                </div>
-            `;
-        }
-        
-        function loadProjects() {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            const projects = data.projects || [];
-            const list = document.getElementById('projects-list');
-            
-            if (projects.length === 0) {
-                list.innerHTML = '<div class="empty-state">No projects yet</div>';
-                return;
-            }
-            
-            list.innerHTML = projects.map((p, i) => `
-                <div class="project-card">
-                    <h4>${p.title}</h4>
-                    <p>${p.description}</p>
-                    <p><strong>Tech:</strong> ${p.tech}</p>
-                    <p><strong>Link:</strong> <a href="${p.link}" style="color: white;">${p.link}</a></p>
-                    <button class="delete-btn" onclick="deleteProject(${i})">Delete</button>
-                </div>
-            `).join('');
-        }
-        
-        function loadAchievements() {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            const achievements = data.achievements || [];
-            const list = document.getElementById('achievements-list');
-            
-            if (achievements.length === 0) {
-                list.innerHTML = '<div class="empty-state">No achievements yet</div>';
-                return;
-            }
-            
-            list.innerHTML = achievements.map((a, i) => `
-                <div class="achievement-card">
-                    <h4>${a.title}</h4>
-                    <p>${a.description}</p>
-                    <p><strong>Date:</strong> ${a.date}</p>
-                    <button class="delete-btn" onclick="deleteAchievement(${i})">Delete</button>
-                </div>
-            `).join('');
-        }
-        
-        function loadSkills() {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            const skills = data.skills || [];
-            const list = document.getElementById('skills-list');
-            
-            if (skills.length === 0) {
-                list.innerHTML = '<div class="empty-state">No skills yet</div>';
-                return;
-            }
-            
-            list.innerHTML = skills.map((s, i) => `
-                <div class="card">
-                    <h4>${s.name}</h4>
-                    <p><strong>Proficiency:</strong> ${s.proficiency}</p>
-                    <button class="delete-btn" onclick="deleteSkill(${i})">Delete</button>
-                </div>
-            `).join('');
-        }
-        
-        function loadActivities() {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            const activities = data.activities || [];
-            const list = document.getElementById('activities-list');
-            
-            if (activities.length === 0) {
-                list.innerHTML = '<div class="empty-state">No activities yet</div>';
-                return;
-            }
-            
-            list.innerHTML = activities.map((a, i) => `
-                <div class="card">
-                    <h4>${a.title}</h4>
-                    <p>${a.description}</p>
-                    <p><strong>Date:</strong> ${a.date}</p>
-                    <button class="delete-btn" onclick="deleteActivity(${i})">Delete</button>
-                </div>
-            `).join('');
-        }
-        
-        function openProfileModal() {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            document.getElementById('edit-name').value = data.name || '';
-            document.getElementById('edit-email').value = data.email || '';
-            document.getElementById('edit-phone').value = data.phone || '';
-            document.getElementById('edit-department').value = data.department || '';
-            document.getElementById('edit-year').value = data.year || '';
-            document.getElementById('edit-bio').value = data.bio || '';
-            document.getElementById('profile-modal').classList.add('active');
-        }
-        
-        function saveProfile() {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            data.name = document.getElementById('edit-name').value;
-            data.email = document.getElementById('edit-email').value;
-            data.phone = document.getElementById('edit-phone').value;
-            data.department = document.getElementById('edit-department').value;
-            data.year = document.getElementById('edit-year').value;
-            data.bio = document.getElementById('edit-bio').value;
-            localStorage.setItem('student_' + username, JSON.stringify(data));
-            closeModal('profile-modal');
-            loadProfile();
-        }
-        
-        function openProjectModal() {
-            document.getElementById('project-modal').classList.add('active');
-        }
-        
-        function saveProject() {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            if (!data.projects) data.projects = [];
-            data.projects.push({
-                title: document.getElementById('project-title').value,
-                description: document.getElementById('project-description').value,
-                tech: document.getElementById('project-tech').value,
-                link: document.getElementById('project-link').value
-            });
-            localStorage.setItem('student_' + username, JSON.stringify(data));
-            closeModal('project-modal');
-            document.getElementById('project-title').value = '';
-            document.getElementById('project-description').value = '';
-            document.getElementById('project-tech').value = '';
-            document.getElementById('project-link').value = '';
-            loadProjects();
-        }
-        
-        function deleteProject(index) {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            data.projects.splice(index, 1);
-            localStorage.setItem('student_' + username, JSON.stringify(data));
-            loadProjects();
-        }
-        
-        function openAchievementModal() {
-            document.getElementById('achievement-modal').classList.add('active');
-        }
-        
-        function saveAchievement() {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            if (!data.achievements) data.achievements = [];
-            data.achievements.push({
-                title: document.getElementById('achievement-title').value,
-                description: document.getElementById('achievement-description').value,
-                date: document.getElementById('achievement-date').value
-            });
-            localStorage.setItem('student_' + username, JSON.stringify(data));
-            closeModal('achievement-modal');
-            document.getElementById('achievement-title').value = '';
-            document.getElementById('achievement-description').value = '';
-            document.getElementById('achievement-date').value = '';
-            loadAchievements();
-        }
-        
-        function deleteAchievement(index) {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            data.achievements.splice(index, 1);
-            localStorage.setItem('student_' + username, JSON.stringify(data));
-            loadAchievements();
-        }
-        
-        function openSkillModal() {
-            document.getElementById('skill-modal').classList.add('active');
-        }
-        
-        function saveSkill() {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            if (!data.skills) data.skills = [];
-            data.skills.push({
-                name: document.getElementById('skill-name').value,
-                proficiency: document.getElementById('skill-proficiency').value
-            });
-            localStorage.setItem('student_' + username, JSON.stringify(data));
-            closeModal('skill-modal');
-            document.getElementById('skill-name').value = '';
-            loadSkills();
-        }
-        
-        function deleteSkill(index) {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            data.skills.splice(index, 1);
-            localStorage.setItem('student_' + username, JSON.stringify(data));
-            loadSkills();
-        }
-        
-        function openActivityModal() {
-            document.getElementById('activity-modal').classList.add('active');
-        }
-        
-        function saveActivity() {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            if (!data.activities) data.activities = [];
-            data.activities.push({
-                title: document.getElementById('activity-title').value,
-                description: document.getElementById('activity-description').value,
-                date: document.getElementById('activity-date').value
-            });
-            localStorage.setItem('student_' + username, JSON.stringify(data));
-            closeModal('activity-modal');
-            document.getElementById('activity-title').value = '';
-            document.getElementById('activity-description').value = '';
-            document.getElementById('activity-date').value = '';
-            loadActivities();
-        }
-        
-        function deleteActivity(index) {
-            const username = getCurrentStudent();
-            const data = JSON.parse(localStorage.getItem('student_' + username) || '{}');
-            data.activities.splice(index, 1);
-            localStorage.setItem('student_' + username, JSON.stringify(data));
-            loadActivities();
-        }
-        
-        function loadStudents() {
-            const allStudents = [
-                { username: '24ECE001', name: 'Narendhira Prasath', department: 'ECE', year: '2nd Year' },
-                { username: '24CSE002', name: 'Rahul Kumar', department: 'CSE', year: '2nd Year' },
-                { username: '24MEC003', name: 'Priya Sharma', department: 'Mechanical', year: '2nd Year' },
-                { username: '24EEE004', name: 'Arun Krishnan', department: 'EEE', year: '2nd Year' },
-                { username: '24CIV005', name: 'Divya Lakshmi', department: 'Civil', year: '2nd Year' }
-            ];
-            
-            allStudents.forEach(s => {
-                if (!localStorage.getItem('student_' + s.username)) {
-                    localStorage.setItem('student_' + s.username, JSON.stringify({
-                        name: s.name,
-                        email: s.username.toLowerCase() + '@sietsalem.edu.in',
-                        phone: '9876543210',
-                        department: s.department + ' Engineering',
-                        year: s.year,
-                        bio: 'Student at SIET',
-                        projects: [],
-                        achievements: [],
-                        skills: [],
-                        activities: []
-                    }));
-                }
-            });
-            
-            students = allStudents;
-        }
-        
-        function loadStudentsList() {
-            const list = document.getElementById('students-list');
-            list.innerHTML = students.map(s => `
-                <div class="student-card" onclick="viewStudent('${s.username}')">
-                    <h4>${s.name}</h4>
-                    <p><strong>Username:</strong> ${s.username}</p>
-                    <p><strong>Department:</strong> ${s.department}</p>
-                    <p><strong>Year:</strong> ${s.year}</p>
-                </div>
-            `).join('');
-        }
-        
-        function viewStudent(username) {
-            currentViewingStudent = username;
-            const student = students.find(s => s.username === username);
-            document.getElementById('user-name').textContent = 'Viewing: ' + student.name;
-            showSection('profile');
-        }
-        
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.remove('active');
-        }
-        
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
-                event.target.classList.remove('active');
-            }
-        }
-    </script>
+      </div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section id="page-timetable" class="page">
+      <div class="page-hdr"><h2>Weekly Timetable</h2><span class="badge b-blue">Semester 6 · Section B · Room A-Block</span></div>
+      <div class="card">
+        <div class="tbl-wrap">
+          <table class="ttbl">
+            <thead><tr><th>Period / Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr></thead>
+            <tbody>
+              <tr><td>8:00 – 9:00</td><td><div class="tt-cell">ES (A201)</div></td><td><div class="tt-cell">WC (A201)</div></td><td><div class="tt-cell">VLSI (A202)</div></td><td><div class="tt-cell">ES (A201)</div></td><td><div class="tt-cell">AMW (A203)</div></td><td><div class="tt-cell">DSP (A204)</div></td></tr>
+              <tr><td>9:00 – 10:00</td><td><div class="tt-cell">VLSI (A202)</div></td><td><div class="tt-cell">AMW (A203)</div></td><td><div class="tt-cell">ES (A201)</div></td><td><div class="tt-cell">VLSI (A202)</div></td><td><div class="tt-cell">WC (A201)</div></td><td><div class="tt-cell">CTRL (A204)</div></td></tr>
+              <tr><td>10:15 – 11:15</td><td><div class="tt-cell">AMW (A203)</div></td><td><div class="tt-cell">VLSI (A202)</div></td><td><div class="tt-cell">WC (A201)</div></td><td><div class="tt-cell">WC (A201)</div></td><td><div class="tt-cell">DSP (A204)</div></td><td><div class="tt-cell free">—</div></td></tr>
+              <tr><td>11:15 – 1:15<br><span style="font-size:10px;color:var(--text-faint)">(2 hrs)</span></td><td><div class="tt-cell lab">Embedded Lab (L1)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell lab">Communication Lab (L2)</div></td><td><div class="tt-cell lab">VLSI Lab (L3)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell free">—</div></td></tr>
+              <tr><td>1:15 – 2:00</td><td colspan="6" style="text-align:center;color:var(--text-faint);font-style:italic;background:var(--surface-sunken)">Lunch Break</td></tr>
+              <tr><td>2:00 – 3:00</td><td><div class="tt-cell">DSP (A204)</div></td><td><div class="tt-cell">CTRL (A204)</div></td><td><div class="tt-cell">AMW (A203)</div></td><td><div class="tt-cell">AMW (A203)</div></td><td><div class="tt-cell">VLSI (A202)</div></td><td><div class="tt-cell free">—</div></td></tr>
+              <tr><td>3:00 – 4:00</td><td><div class="tt-cell">CTRL (A204)</div></td><td><div class="tt-cell">DSP (A204)</div></td><td><div class="tt-cell">CTRL (A204)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell">ES (A201)</div></td><td><div class="tt-cell free">—</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card"><div class="card-hdr"><h3>Subject Faculty</h3></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Code</th><th>Subject</th><th>Dept</th><th>Faculty</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">EC601</td><td>Embedded Systems and IoT <span style="color:var(--text-faint)">(ES)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. A.K. Mishra</td></tr>
+                <tr><td class="mono">EC602</td><td>VLSI Design <span style="color:var(--text-faint)">(VLSI)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. Sunita Verma</td></tr>
+                <tr><td class="mono">EC603</td><td>Wireless Communication <span style="color:var(--text-faint)">(WC)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. R.P. Singh</td></tr>
+                <tr><td class="mono">EC604</td><td>Antennas and Microwave Engineering <span style="color:var(--text-faint)">(AMW)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. Meena Gupta</td></tr>
+                <tr><td class="mono">EC605</td><td>Digital Signal Processing <span style="color:var(--text-faint)">(DSP)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. D.K. Tiwari</td></tr>
+                <tr><td class="mono">EC606</td><td>Control Systems <span style="color:var(--text-faint)">(CTRL)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. J.P. Yadav</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card"><div class="card-hdr"><h3>Exam Schedule</h3></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Date</th><th>Subject</th><th>Time</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">15 Jun</td><td>Embedded Systems and IoT</td><td>9:00 AM</td></tr>
+                <tr><td class="mono">16 Jun</td><td>VLSI Design</td><td>9:00 AM</td></tr>
+                <tr><td class="mono">17 Jun</td><td>Wireless Communication</td><td>9:00 AM</td></tr>
+                <tr><td class="mono">18 Jun</td><td>Antennas and Microwave Engineering</td><td>9:00 AM</td></tr>
+                <tr><td class="mono">19 Jun</td><td>Digital Signal Processing</td><td>9:00 AM</td></tr>
+                <tr><td class="mono">20 Jun</td><td>Control Systems</td><td>9:00 AM</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section id="page-attendance" class="page">
+      <div class="page-hdr"><h2>Attendance Report</h2><span class="badge b-blue">Updated 7 May 2026</span></div>
+      <div class="att-grid">
+        <div class="att-card"><div class="att-ring" style="--pct:85;--ring-color:var(--green-600)"><div class="att-ring-inner"><span class="att-pct">85%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Embedded Systems and IoT</div><div class="att-detail"><span class="mono">EC601</span> · 34 / 40 classes attended</div></div>
+        <div class="att-card"><div class="att-ring" style="--pct:72;--ring-color:var(--amber-600)"><div class="att-ring-inner"><span class="att-pct">72%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">VLSI Design</div><div class="att-detail"><span class="mono">EC602</span> · 26 / 36 classes attended</div></div>
+        <div class="att-card"><div class="att-ring" style="--pct:90;--ring-color:var(--ink-600)"><div class="att-ring-inner"><span class="att-pct">90%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Wireless Communication</div><div class="att-detail"><span class="mono">EC603</span> · 36 / 40 classes attended</div></div>
+        <div class="att-card"><div class="att-ring" style="--pct:88;--ring-color:var(--green-600)"><div class="att-ring-inner"><span class="att-pct">88%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Antennas and Microwave Engineering</div><div class="att-detail"><span class="mono">EC604</span> · 30 / 34 classes attended</div></div>
+        <div class="att-card"><div class="att-ring" style="--pct:64;--ring-color:var(--red-600)"><div class="att-ring-inner"><span class="att-pct">64%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Digital Signal Processing</div><div class="att-detail"><span class="mono">EC605</span> · 16 / 25 classes attended</div></div>
+        <div class="att-card"><div class="att-ring" style="--pct:78;--ring-color:var(--ink-600)"><div class="att-ring-inner"><span class="att-pct">78%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Control Systems</div><div class="att-detail"><span class="mono">EC606</span> · 28 / 36 classes attended</div></div>
+      </div>
+      <div class="att-warn">
+        <p>⚠️ <strong>DSP (64%)</strong> is below the required 75% threshold. Attend at least <strong>11 more consecutive classes</strong> to regain exam eligibility, and meet your department coordinator as soon as possible.</p>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><h3>Monthly Attendance — May 2026</h3></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Date</th><th>ES</th><th>VLSI</th><th>WC</th><th>AMW</th><th>DSP</th><th>CTRL</th></tr></thead>
+            <tbody>
+              <tr><td>1 May</td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-red">A</span></td><td><span class="badge b-green">P</span></td></tr>
+              <tr><td>2 May</td><td><span class="badge b-green">P</span></td><td><span class="badge b-red">A</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-red">A</span></td><td><span class="badge b-green">P</span></td></tr>
+              <tr><td>3 May</td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-red">A</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-red">A</span></td></tr>
+              <tr><td>5 May</td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-red">A</span></td><td><span class="badge b-green">P</span></td></tr>
+              <tr><td>6 May</td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-red">A</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td></tr>
+              <tr><td>7 May</td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="page-results" class="page">
+      <div class="page-hdr"><h2>Academic Results</h2></div>
+      <div class="cgpa-banner">
+        <div class="cgpa-info"><label>Cumulative GPA</label><div class="cgpa-val">8.2</div></div>
+        <div class="cgpa-grid">
+          <div><label>Sem 5 SGPA</label><strong>8.4</strong></div>
+          <div><label>Credits Earned</label><strong>120</strong></div>
+          <div><label>Backlogs</label><strong>0</strong></div>
+        </div>
+        <span class="sem-badge">Rank 12 / 60</span>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><h3>Semester 5 Results — Nov 2025</h3><span class="badge b-green">SGPA 8.4</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Subject</th><th>Code</th><th>Internal (40)</th><th>External (60)</th><th>Total</th><th>Grade</th><th>Credits</th></tr></thead>
+            <tbody>
+              <tr><td>Signals and Systems</td><td class="mono">EC501</td><td>38</td><td>56</td><td>94</td><td><span class="badge b-green">A+</span></td><td>4</td></tr>
+              <tr><td>Analog Circuits</td><td class="mono">EC502</td><td>34</td><td>48</td><td>82</td><td><span class="badge b-green">A</span></td><td>4</td></tr>
+              <tr><td>Communication Theory</td><td class="mono">EC503</td><td>30</td><td>44</td><td>74</td><td><span class="badge b-blue">B+</span></td><td>3</td></tr>
+              <tr><td>Electromagnetic Fields</td><td class="mono">EC504</td><td>28</td><td>40</td><td>68</td><td><span class="badge b-blue">B</span></td><td>3</td></tr>
+              <tr><td>Linear Integrated Circuits</td><td class="mono">EC505</td><td>36</td><td>52</td><td>88</td><td><span class="badge b-green">A</span></td><td>3</td></tr>
+              <tr><td>Minor Project</td><td class="mono">EC506</td><td>40</td><td>—</td><td>40/40</td><td><span class="badge b-green">A+</span></td><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><h3>Semester 4 Results — May 2025</h3><span class="badge b-blue">SGPA 8.0</span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Subject</th><th>Code</th><th>Internal</th><th>External</th><th>Total</th><th>Grade</th><th>Credits</th></tr></thead>
+            <tbody>
+              <tr><td>Probability and Random Processes</td><td class="mono">EC401</td><td>35</td><td>50</td><td>85</td><td><span class="badge b-green">A</span></td><td>4</td></tr>
+              <tr><td>Embedded Systems and IoT</td><td class="mono">EC402</td><td>32</td><td>46</td><td>78</td><td><span class="badge b-blue">B+</span></td><td>4</td></tr>
+              <tr><td>Digital Electronics</td><td class="mono">EC403</td><td>38</td><td>54</td><td>92</td><td><span class="badge b-green">A+</span></td><td>3</td></tr>
+              <tr><td>Microcontrollers</td><td class="mono">EC404</td><td>26</td><td>38</td><td>64</td><td><span class="badge b-blue">B</span></td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIALS -->
+    <section id="page-materials" class="page">
+      <div class="page-hdr"><h2>Study Materials</h2></div>
+      <div class="search-bar"><i class="fa fa-search"></i><input type="text" id="mat-search" placeholder="Search notes, PDFs, videos…"/></div>
+      <div class="subj-tabs" id="subj-tabs">
+        <button class="subj-tab active" data-subj="all">All</button>
+        <button class="subj-tab" data-subj="ES">ES</button>
+        <button class="subj-tab" data-subj="VLSI">VLSI</button>
+        <button class="subj-tab" data-subj="WC">WC</button>
+        <button class="subj-tab" data-subj="AMW">AMW</button>
+        <button class="subj-tab" data-subj="CTRL">CTRL</button>
+        <button class="subj-tab" data-subj="DSP">DSP</button>
+      </div>
+      <div class="mat-grid" id="mat-grid">
+        <button class="mat-card" data-subj="ES" data-name="Embedded Unit 1 – ARM Cortex-M Architecture"><div class="mat-ico">📄</div><div class="mat-nm">Embedded Unit 1 – ARM Cortex-M Architecture</div><div class="mat-meta">Prof. A.K. Mishra · PDF · 2.1 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="ES" data-name="Embedded Unit 2 – Timers and Interrupts"><div class="mat-ico">📄</div><div class="mat-nm">Embedded Unit 2 – Timers and Interrupts</div><div class="mat-meta">Prof. A.K. Mishra · PDF · 1.8 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="ES" data-name="Embedded Systems Lab Manual"><div class="mat-ico">📝</div><div class="mat-nm">Embedded Systems Lab Manual</div><div class="mat-meta">Lab Dept · PDF · 2.9 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="VLSI" data-name="VLSI Lecture – CMOS Inverter"><div class="mat-ico">🎥</div><div class="mat-nm">VLSI Lecture – CMOS Inverter</div><div class="mat-meta">Prof. Sunita Verma · Video · 42 min</div><div class="mat-dl"><i class="fa fa-play"></i> Watch</div></button>
+        <button class="mat-card" data-subj="VLSI" data-name="VLSI Logic Design Notes"><div class="mat-ico">📄</div><div class="mat-nm">VLSI Logic Design Notes</div><div class="mat-meta">Prof. Sunita Verma · PDF · 1.4 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="WC" data-name="Wireless – Cellular Concepts Notes"><div class="mat-ico">📝</div><div class="mat-nm">Wireless – Cellular Concepts Notes</div><div class="mat-meta">Prof. R.P. Singh · PDF · 900 KB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="WC" data-name="Wireless – Modulation Techniques Slides"><div class="mat-ico">📊</div><div class="mat-nm">Wireless – Modulation Techniques Slides</div><div class="mat-meta">Prof. R.P. Singh · PPT · 2.2 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="AMW" data-name="Antennas – Radiation Patterns Slides"><div class="mat-ico">📊</div><div class="mat-nm">Antennas – Radiation Patterns Slides</div><div class="mat-meta">Prof. Meena Gupta · PPT · 3.4 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="CTRL" data-name="Control – Stability Analysis Notes"><div class="mat-ico">📄</div><div class="mat-nm">Control – Stability Analysis Notes</div><div class="mat-meta">Prof. J.P. Yadav · PDF · 1.2 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="DSP" data-name="DSP – DFT and FFT Notes"><div class="mat-ico">📄</div><div class="mat-nm">DSP – DFT and FFT Notes</div><div class="mat-meta">Prof. D.K. Tiwari · PDF · 1.5 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="all" data-name="Previous Year Papers – 2024"><div class="mat-ico">📝</div><div class="mat-nm">Previous Year Papers – 2024</div><div class="mat-meta">Exam Cell · PDF · 5.6 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="all" data-name="Question Bank – Semester 6"><div class="mat-ico">📄</div><div class="mat-nm">Question Bank – Semester 6</div><div class="mat-meta">HOD Office · PDF · 3.1 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+      </div>
+      <p class="mat-empty" id="mat-empty" style="display:none">No materials match your search.</p>
+    </section>
+
+    <!-- ASSIGNMENTS -->
+    <section id="page-assignments" class="page">
+      <div class="page-hdr"><h2>Assignments</h2><span class="badge b-orange" id="asgn-status-badge">3 Pending</span></div>
+      <div id="asgn-list">
+        <article class="asgn-card" id="asgn-1">
+          <div class="asgn-top"><div><div class="asgn-title">Embedded: UART Driver on STM32</div><div class="asgn-sub">Prof. A.K. Mishra &nbsp;·&nbsp; Due 10 June 2026</div></div><span class="badge b-red">Pending</span></div>
+          <p class="asgn-body">Write an interrupt-driven UART driver for the STM32F103. Submit the source code (.zip) and a short PDF report with serial terminal screenshots.</p>
+          <div class="asgn-footer"><span class="asgn-meta"><i class="fa fa-paperclip"></i> Max file 20 MB</span><div><span class="submit-confirm" id="sc-1"><i class="fa fa-circle-check"></i> Submitted</span><button class="submit-btn" data-asgn="1">Submit Assignment</button></div></div>
+        </article>
+        <article class="asgn-card" id="asgn-2">
+          <div class="asgn-top"><div><div class="asgn-title">VLSI: CMOS NAND and NOR Layout</div><div class="asgn-sub">Prof. Sunita Verma &nbsp;·&nbsp; Due 8 June 2026</div></div><span class="badge b-red">Pending</span></div>
+          <p class="asgn-body">Draw schematics and stick diagrams for 2-input CMOS NAND and NOR gates, then verify their truth tables in simulation.</p>
+          <div class="asgn-footer"><span class="asgn-meta"><i class="fa fa-paperclip"></i> Max file 10 MB</span><div><span class="submit-confirm" id="sc-2"><i class="fa fa-circle-check"></i> Submitted</span><button class="submit-btn" data-asgn="2">Submit Assignment</button></div></div>
+        </article>
+        <article class="asgn-card urgent" id="asgn-3">
+          <div class="asgn-top"><div><div class="asgn-title">Control: Step Response of a Second-Order System</div><div class="asgn-sub">Prof. J.P. Yadav &nbsp;·&nbsp; Due 5 June 2026 <span class="due-soon">Due Soon</span></div></div><span class="badge b-orange">Due Soon</span></div>
+          <p class="asgn-body">Plot the step response of a second-order system for three damping ratios and compare rise time and overshoot. Submit as a PDF.</p>
+          <div class="asgn-footer"><span class="asgn-meta"><i class="fa fa-paperclip"></i> PDF format only</span><div><span class="submit-confirm" id="sc-3"><i class="fa fa-circle-check"></i> Submitted</span><button class="submit-btn" data-asgn="3">Submit Assignment</button></div></div>
+        </article>
+        <article class="asgn-card done">
+          <div class="asgn-top"><div><div class="asgn-title">Antennas: Half-Wave Dipole Analysis</div><div class="asgn-sub">Prof. Meena Gupta &nbsp;·&nbsp; Submitted 20 May 2026</div></div><span class="badge b-green">Submitted</span></div>
+          <p class="asgn-body">Calculate the directivity and radiation resistance of a half-wave dipole and sketch its radiation pattern.</p>
+          <div class="asgn-footer"><span class="grade-line"><i class="fa fa-circle-check"></i> Graded 18 / 20</span></div>
+        </article>
+        <article class="asgn-card done">
+          <div class="asgn-top"><div><div class="asgn-title">Wireless: Link Budget Problems</div><div class="asgn-sub">Prof. R.P. Singh &nbsp;·&nbsp; Submitted 15 May 2026</div></div><span class="badge b-green">Submitted</span></div>
+          <p class="asgn-body">Solve 10 link budget problems, showing path loss, received power and fade margin. Submitted as PDF.</p>
+          <div class="asgn-footer"><span class="grade-line"><i class="fa fa-circle-check"></i> Graded 19 / 20</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NOTICES -->
+    <section id="page-notices" class="page">
+      <div class="page-hdr"><h2>Notice Board</h2><span class="badge b-red">5 New</span></div>
+      <button class="notice-full urg" data-notice>
+        <h3>🚨 Mid Semester Exam Schedule Released <span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>
+        <div class="notice-body">Mid Semester Examinations for Semester 6 will be held from 15–22 June 2026. Download the complete schedule from the exam portal. Hall tickets will be issued 5 days before the exam. Students with attendance below 75% will not be allowed to appear. Contact the Exam Section — Room No. 105, Admin Block.</div>
+        <div class="notice-meta">📅 28 May 2026 &nbsp;|&nbsp; 📌 Examination Section &nbsp;|&nbsp; <span class="badge b-red">Important</span></div>
+      </button>
+      <button class="notice-full" data-notice>
+        <h3>Guest Lecture: IoT in Healthcare — 12 May 2026 <span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>
+        <div class="notice-body">A guest lecture by Dr. Pankaj Agarwal (IIT Kanpur) on "Internet of Things Applications in Healthcare" will be held in the Seminar Hall on 12 May 2026 at 11:00 AM. Attendance will be marked as a regular class. Students are encouraged to bring questions; registration is not required.</div>
+        <div class="notice-meta">📅 25 May 2026 &nbsp;|&nbsp; 📌 ECE Department &nbsp;|&nbsp; <span class="badge b-blue">Academic</span></div>
+      </button>
+      <button class="notice-full" data-notice>
+        <h3>Fee Payment Deadline — 15 June 2026 <span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>
+        <div class="notice-body">The last date for Semester 6 fee payment is 15 June 2026. A late fine of ₹500/day applies after the due date. Students with outstanding fees will not receive hall tickets for exams. Pay online via the student portal or visit the Accounts Department (Ground Floor, Admin Block), 10 AM – 3 PM on working days.</div>
+        <div class="notice-meta">📅 24 May 2026 &nbsp;|&nbsp; 📌 Accounts Department &nbsp;|&nbsp; <span class="badge b-orange">Finance</span></div>
+      </button>
+      <button class="notice-full" data-notice>
+        <h3>Annual Sports Day 2026 — Registration Open <span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>
+        <div class="notice-body">Annual Sports Day will be held on 30 May 2026. Register for Cricket, Badminton, Table Tennis, Athletics (100m, 200m, Long Jump), Volleyball, and Football. Registration closes 25 May 2026. Contact your class representative or visit the Student Affairs Office (Room 201, Student Centre).</div>
+        <div class="notice-meta">📅 22 May 2026 &nbsp;|&nbsp; 📌 Student Affairs &nbsp;|&nbsp; <span class="badge b-green">Sports</span></div>
+      </button>
+      <button class="notice-full" data-notice>
+        <h3>Library Book Return Reminder <span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>
+        <div class="notice-body">All students who have issued books from the central library are requested to return them before 31 May 2026. A fine of ₹5/day per book applies after the due date. Students with unreturned books will not be issued a No-Objection Certificate (NOC). Visit the Library Desk, Ground Floor, Main Building.</div>
+        <div class="notice-meta">📅 20 May 2026 &nbsp;|&nbsp; 📌 Library &nbsp;|&nbsp; <span class="badge b-gray">General</span></div>
+      </button>
+    </section>
+
+    <!-- FEES -->
+    <section id="page-fees" class="page">
+      <div class="page-hdr"><h2>Fee Status</h2><span class="badge b-blue">Semester 6</span></div>
+      <div class="fee-sum">
+        <div class="fee-item"><div class="fee-amount">₹48,000</div><div class="fee-desc">Tuition &amp; Hostel Fee</div><button class="pay-btn paid" disabled><i class="fa fa-check"></i> Paid</button></div>
+        <div class="fee-item"><div class="fee-amount">₹2,500</div><div class="fee-desc">Examination Fee</div><button class="pay-btn" id="exam-fee-btn" data-fee="Exam Fee ₹2,500">Pay Now</button></div>
+        <div class="fee-item"><div class="fee-amount">₹1,200</div><div class="fee-desc">Library Fine (Overdue)</div><button class="pay-btn fine" id="lib-fee-btn" data-fee="Library Fine ₹1,200">Pay Fine</button></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><h3>Payment History</h3></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Receipt No.</th><th>Description</th><th>Date</th><th>Amount</th><th>Mode</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">REC-2026-001</td><td>Semester 6 Tuition Fee</td><td>02 Jan 2026</td><td>₹36,000</td><td>Online (UPI)</td><td><span class="badge b-green">Paid</span></td></tr>
+              <tr><td class="mono">REC-2026-002</td><td>Hostel Fee (Sem 6)</td><td>02 Jan 2026</td><td>₹9,000</td><td>Online (UPI)</td><td><span class="badge b-green">Paid</span></td></tr>
+              <tr><td class="mono">REC-2026-003</td><td>Transportation Fee</td><td>05 Jan 2026</td><td>₹3,000</td><td>Cash</td><td><span class="badge b-green">Paid</span></td></tr>
+              <tr><td class="mono">REC-2026-004</td><td>Examination Fee Sem 6</td><td>—</td><td>₹2,500</td><td>—</td><td><span class="badge b-orange">Pending</span></td></tr>
+              <tr><td class="mono">REC-2026-005</td><td>Library Fine</td><td>—</td><td>₹1,200</td><td>—</td><td><span class="badge b-red">Overdue</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="page-profile" class="page">
+      <div class="page-hdr"><h2>My Profile</h2><button class="save-btn" id="save-profile-btn">Save Changes</button></div>
+      <div class="profile-hdr">
+        <div class="profile-av">NP</div>
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:20px;font-weight:600">Narendhira Prasath</h2>
+          <p style="font-size:12.5px;opacity:.85;margin-top:4px">Register No. 24ECE001 &nbsp;·&nbsp; B.Tech ECE — Section B</p>
+          <p style="font-size:12.5px;opacity:.7">narendhira.prasath@siet.ac.in</p>
+        </div>
+      </div>
+      <div class="profile-grid">
+        <div class="card">
+          <div class="card-hdr"><h3>Personal Details</h3></div>
+          <div class="info-row"><label for="pf-father">Father's Name</label><input class="edit-field" id="pf-father" value=""/></div>
+          <div class="info-row"><label for="pf-mother">Mother's Name</label><input class="edit-field" id="pf-mother" value=""/></div>
+          <div class="info-row"><label for="pf-dob">Date of Birth</label><input class="edit-field" id="pf-dob" value=""/></div>
+          <div class="info-row"><label>Gender</label><span>Male</span></div>
+          <div class="info-row"><label for="pf-mobile">Mobile</label><input class="edit-field" id="pf-mobile" value=""/></div>
+          <div class="info-row"><label for="pf-addr">Address</label><input class="edit-field" id="pf-addr" value=""/></div>
+          <div class="info-row"><label for="pf-email">Email</label><input class="edit-field" id="pf-email" value="narendhira.prasath@siet.ac.in"/></div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><h3>Academic Details</h3></div>
+          <div class="info-row"><label>Programme</label><span>B.Tech</span></div>
+          <div class="info-row"><label>Branch</label><span>Electronics &amp; Communication Engineering</span></div>
+          <div class="info-row"><label>Batch</label><span>2024 – 2026</span></div>
+          <div class="info-row"><label>Current Semester</label><span>6</span></div>
+          <div class="info-row"><label>Section</label><span>B</span></div>
+          <div class="info-row"><label>CGPA</label><span>8.2 / 10</span></div>
+          <div class="info-row"><label>Faculty Advisor</label><span>Prof. A.K. Mishra</span></div>
+          <div class="info-row"><label>Enrollment Status</label><span class="badge b-green">Active</span></div>
+        </div>
+      </div>
+    </section>
+
+<!-- PROJECTS -->
+    <section id="page-projects" class="page">
+      <div class="page-hdr"><h2>My Projects</h2><button class="save-btn" onclick="openProjectModal()"><i class="fa fa-plus"></i> Add Project</button></div>
+      <div id="projects-list">
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">STM32 Wireless Programmer</h3><p class="entity-sub">Embedded Systems · Working prototype</p></div></div><p class="entity-desc">STM32F103C8T6 Blue Pill + ESP32 DevKit. UART-based firmware programming via STM32 ROM bootloader. Firmware readback verification, CRC32 validation, custom bootloader and application memory layout, wireless firmware update through a web interface.</p><div class="chip-row"><span class="chip">STM32F103C8T6</span><span class="chip">ESP32</span><span class="chip">UART</span><span class="chip">Embedded C</span><span class="chip">CRC32</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> ROM bootloader communication · Readback verification · CRC32 validation · Custom memory layout · Wireless web update · PC13/LED testing</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">Environmental Monitoring PCB</h3><p class="entity-sub">Hardware / PCB · In development</p></div></div><p class="entity-desc">ESP32 DevKit V1 with KiCad PCB design. PIR sensor initial testing. Environmental sensor integration planning.</p><div class="chip-row"><span class="chip">ESP32 DevKit V1</span><span class="chip">KiCad</span><span class="chip">PIR Sensor</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> KiCad PCB design · PIR sensor testing · Environmental sensor integration planning</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">Automatic Bike Indicator Cut-off System</h3><p class="entity-sub">Embedded Systems · In development</p></div></div><p class="entity-desc">STM32 Blue Pill with A3144 Hall sensor, MPU9250, relay-based control, and regulated power circuitry.</p><div class="chip-row"><span class="chip">STM32 Blue Pill</span><span class="chip">A3144 Hall Sensor</span><span class="chip">MPU9250</span><span class="chip">Relay</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Hall sensor integration · MPU9250 interfacing · Relay control · Power regulation</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">Drone Project</h3><p class="entity-sub">Aerospace · Completed</p></div></div><p class="entity-desc">Drone project supported by research documentation.</p><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Research documentation</p></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">MausamIQ</h3><p class="entity-sub">Android App · In development</p></div></div><p class="entity-desc">AI-assisted weather and commute safety Android application. Hyperlocal weather, weather radar and environmental layers, commute safety and storm alerts.</p><div class="chip-row"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Room</span><span class="chip">Weather APIs</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Hyperlocal weather · Radar layers · Storm alerts · Commute safety</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">StreamTogether</h3><p class="entity-sub">Web App · In development</p></div></div><p class="entity-desc">Collaborative synchronized video streaming platform.</p><div class="chip-row"><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">HLS</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Synchronized streaming · Collaborative playback</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">AI LifeOS</h3><p class="entity-sub">Web App · In development</p></div></div><p class="entity-desc">AI-assisted productivity application with Gemini integration.</p><div class="chip-row"><span class="chip">Flask</span><span class="chip">Gemini API</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> AI productivity features · Gemini integration</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">Android Multi-Utility Hub</h3><p class="entity-sub">Android App · In development</p></div></div><p class="entity-desc">Multi-utility Android app with finance, news, chats, life and productivity tools. Offline functionality.</p><div class="chip-row"><span class="chip">Jetpack Compose</span><span class="chip">Room</span><span class="chip">Offline-first</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Finance module · News feed · Chat · Offline support</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">CoinDCX Project</h3><p class="entity-sub">Web App · In development</p></div></div><p class="entity-desc">Node.js and JavaScript project related to CoinDCX.</p><div class="chip-row"><span class="chip">Node.js</span><span class="chip">JavaScript</span></div><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">EVOX 1.0 – Prompt &amp; Play</h3><p class="entity-sub">AI / Hackathon · Completed</p></div></div><p class="entity-desc">Team Root_x collaboration with Sujeet. Prompt and Play project.</p><div class="chip-row"><span class="chip">Hackathon</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Team collaboration · Hackathon project</p></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">EchoForge</h3><p class="entity-sub">Audio / Spatial · Concept</p></div></div><p class="entity-desc">Audio and spatial landscape concept.</p><div class="chip-row"><span class="chip">Audio</span><span class="chip">Spatial</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Audio spatial concept</p></div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="page-achievements" class="page">
+      <div class="page-hdr"><h2>Achievements</h2><button class="save-btn" onclick="openAchievementModal()"><i class="fa fa-plus"></i> Add Achievement</button></div>
+      <div id="achievements-list">
+        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>L3m0n CTF Qualifiers</h3><p class="entity-sub">19th place · about 9,278 points · Team BitBr34kers · Apr 2026</p></div></div><p class="entity-desc">Qualifier round of L3m0n CTF.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">19th place</span></div></div>
+        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>NullOrigin CTF 2026</h3><p class="entity-sub">Rank #44 · 6,000+ participants · Team BitBr34kers · Mar 2026</p></div></div><p class="entity-desc">Placed in a field of more than 6,000 participants.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">Rank #44</span></div></div>
+        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>NotHackable 12H</h3><p class="entity-sub">5th place · 2,450 points · Team BitBr34kers · Feb 2026</p></div></div><p class="entity-desc">Solved 13 of 15 challenges in a 12-hour CTF.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">5th place</span></div></div>
+        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>CATACLYSM 2026</h3><p class="entity-sub">3rd place · 37,785 points · Team BitBr34kers · Jan 2026</p></div></div><p class="entity-desc">Capture the Flag competition with 90+ teams.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">3rd place</span></div></div>
+        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>Christmas Cybersecurity CTF</h3><p class="entity-sub">4th place · Team BitBr34kers · Dec 2025</p></div></div><p class="entity-desc">Holiday-themed cybersecurity CTF.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">4th place</span></div></div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="page-skills" class="page">
+      <div class="page-hdr"><h2>Technical Skills</h2></div>
+      <form id="skill-form" class="search-bar" style="max-width:520px;margin:0 auto 24px">
+        <input id="skill-name" class="edit-field" style="flex:1;text-align:left" placeholder="Add a skill (e.g. STM32)"/>
+        <input id="skill-cat" class="edit-field" style="flex:1;text-align:left" placeholder="Category (e.g. Embedded Systems)"/>
+        <button type="submit" class="login-btn" style="width:auto;padding:10px 18px">Add</button>
+      </form>
+      <div id="skills-list"></div>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section id="page-activities" class="page">
+      <div class="page-hdr"><h2>Activities &amp; Workshops</h2><button class="save-btn" onclick="openActivityModal()"><i class="fa fa-plus"></i> Add Activity</button></div>
+      <div id="activities-list"></div>
+    </section>
+
+    <!-- STUDENT DIRECTORY -->
+    <section id="page-students" class="page">
+      <div class="page-hdr"><h2>Student Directory</h2><p style="opacity:.8;font-size:12.5px">Browse other students' public portfolios.</p></div>
+      <div id="students-list"></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="page-admin" class="page">
+      <div class="page-hdr"><h2>Admin Dashboard</h2><p style="opacity:.8;font-size:12.5px">Create and manage student accounts.</p></div>
+      <form id="admin-form" class="search-bar" style="max-width:900px;margin:0 auto 24px;flex-wrap:wrap">
+        <input id="admin-reg" class="edit-field" style="flex:1;min-width:140px;text-align:left" placeholder="Student ID (e.g. 24ECE002)"/>
+        <input id="admin-name" class="edit-field" style="flex:1;min-width:140px;text-align:left" placeholder="Full name"/>
+        <input id="admin-dept" class="edit-field" style="flex:1;min-width:140px;text-align:left" placeholder="Department"/>
+        <input id="admin-batch" class="edit-field" style="flex:1;min-width:110px;text-align:left" placeholder="Batch"/>
+        <input id="admin-sem" class="edit-field" style="flex:1;min-width:90px;text-align:left" placeholder="Semester"/>
+        <input id="admin-sec" class="edit-field" style="flex:1;min-width:90px;text-align:left" placeholder="Section"/>
+        <input id="admin-email" class="edit-field" style="flex:1;min-width:160px;text-align:left" placeholder="Email"/>
+        <button type="submit" class="login-btn" style="width:auto;padding:10px 18px">Create Student</button>
+      </form>
+      <div id="admin-students-list"></div>
+      <div id="admin-manage-panel"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+/* Adds project skills once, through the existing skill form */
+document.querySelector('.nav-item[data-page="skills"]').addEventListener('click', () => setTimeout(() => {
+  if (localStorage.getItem('projectSkillsAdded')) return;
+  const list = document.getElementById('skills-list');
+  document.getElementById('skill-form').addEventListener('submit', e => e.preventDefault());
+  [['ESP32', 'Embedded Systems'], ['UART', 'Embedded Systems'], ['Sensor interfacing', 'Embedded Systems'], ['JavaScript', 'Software'], ['Node.js', 'Software'], ['Flask', 'Software'], ['Room', 'Software'], ['Gemini API', 'Software']].forEach(([name, cat]) => {
+    if (list.textContent.toLowerCase().includes(name.toLowerCase())) return;
+    document.getElementById('skill-name').value = name;
+    document.getElementById('skill-cat').value = cat;
+    document.getElementById('skill-form').requestSubmit();
+  });
+  if (list.textContent.trim()) if (list.textContent.trim()) localStorage.setItem('projectSkillsAdded', '1');
+}, 300));
+</script>
 </body>
 </html>
