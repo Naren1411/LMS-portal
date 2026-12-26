@@ -13,6 +13,8 @@
   /* ---------------- Demo data ---------------- */
   const VALID_USER = '24ECE001';
   const VALID_PASS = 'naren123';
+  const VALID_ADMIN_USER = 'ADMIN001';
+  const VALID_ADMIN_PASS = 'Admin@SIET2026';
 
   // Course codes follow the department's own numbering series (CS4xx = Sem 4,
   // CS5xx = Sem 5, CS6xx = Sem 6) — the same convention carried through the
@@ -76,7 +78,7 @@
       const pass = $('#login-pass').value.trim();
       const err = $('#login-err');
 
-      if (user === VALID_USER && pass === VALID_PASS) {
+      if ((user === VALID_USER && pass === VALID_PASS) || (user === VALID_ADMIN_USER && pass === VALID_ADMIN_PASS)) {
         err.classList.remove('show');
         $('#login-screen').style.display = 'none';
         $('#main-ui').style.display = 'flex';
