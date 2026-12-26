@@ -694,3 +694,27 @@ body{
 @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
 .prog-fill { transition: width 1s ease; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+
+
+/* ===== New dynamic components ===== */
+.dash-item { padding:10px; border-radius:10px; margin:6px 0; background:rgba(255,255,255,.12); color:#fff; }
+.project-card { background:var(--card, #fff); border:1px solid var(--border, #e5e7eb); border-radius:14px; padding:18px; margin:12px 0; box-shadow:0 4px 16px rgba(0,0,0,.06); }
+.project-badge { display:inline-block; padding:3px 10px; border-radius:999px; background:var(--c-purple); color:#fff; font-size:11px; margin-bottom:8px; }
+.project-title { font-weight:700; font-size:16px; margin-bottom:4px; }
+.project-sub { font-size:12px; opacity:.75; margin-bottom:8px; }
+.project-desc { font-size:13px; margin-bottom:8px; }
+.project-meta { font-size:12px; opacity:.7; margin-bottom:8px; }
+.project-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:8px; border:1px solid var(--border, #e5e7eb); background:var(--secondary, #f3f4f6); color:inherit; font-size:12px; cursor:pointer; text-decoration:none; }
+.chip-del { color:#fff; background:var(--c-pink); border:none; }
+.skill-group { margin:12px 0; }
+.skill-group h4 { margin-bottom:6px; }
+.skill-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.skill-tag { padding:4px 10px; border-radius:999px; background:var(--c-teal); color:#fff; font-size:12px; cursor:pointer; }
+.student-card { display:flex; align-items:center; gap:12px; padding:12px; border-radius:12px; margin:6px 0; cursor:pointer; color:#fff; }
+.admin-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px; border-radius:12px; margin:6px 0; color:#fff; flex-wrap:wrap; }
+.admin-actions { display:flex; gap:6px; align-items:center; }
+.avatar.big { width:56px; height:56px; font-size:20px; }
+.info-row { display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--border, #e5e7eb); }
+.info-row label { width:140px; font-weight:600; font-size:13px; }
+.info-row input { flex:1; padding:4px 6px; border:1px solid var(--border, #e5e7eb); border-radius:6px; background:transparent; color:inherit; }
