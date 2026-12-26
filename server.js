@@ -252,4 +252,12 @@ app.post('/api/admin/students/:id/reset-password', auth, adminOnly, (req, res) =
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'siet-lms' }));
 app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
+// ADMIN: update any student's profile
+app.put('/api/admin/students/:id/profile', auth, adminOnly, (req, res) => {
+  const b = req.body || {};
+  db.prepare(`UPDATE users SET name=?,email=?,department=?,batch=?,semester=?,section=?,phone=?,dob=?,gender=?,address=?,father_name=?,mother_name=?,faculty_advisor=?,cgpa=? WHERE id=?`)
+    .run(b.name, b.email, b.department, b.batch, b.semester, b.section, b.phone, b.dob, b.gender, b.address, b.father_name, b.mother_name, b.faculty_advisor, b.cgpa, req.params.id);
+  res.json({ ok: true });
+});
+
 app.listen(PORT, '0.0.0.0', () => console.log(`SIET LMS running on http://0.0.0.0:${PORT}`));
