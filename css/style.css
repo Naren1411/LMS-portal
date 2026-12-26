@@ -677,3 +677,20 @@ body{
   .top-bar{ padding:0 12px; }
   .login-panel{ padding:24px; }
 }
+
+
+/* ===== Canva-inspired design tokens ===== */
+:root { --c-purple:#6C4CF1; --c-blue:#2675EF; --c-teal:#12B8A6; --c-orange:#FF9D42; --c-pink:#F05C91; --c-yellow:#F3C94D; --c-navy:#26344D; }
+.grad-purple { background: linear-gradient(135deg,#6C4CF1,#2675EF); }
+.grad-teal { background: linear-gradient(135deg,#12B8A6,#2675EF); }
+.grad-warm { background: linear-gradient(135deg,#FF9D42,#F05C91); }
+@keyframes fadeUp { from {opacity:0;transform:translateY(16px)} to {opacity:1;transform:translateY(0)} }
+.card, .stat-card, .subj-item { animation: fadeUp .4s ease both; }
+.stat-card,.mat-card,.asgn-card,.notice-full { transition: transform .2s ease, box-shadow .2s ease; }
+.stat-card:hover,.mat-card:hover,.asgn-card:hover,.notice-full:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(38,52,77,.15); }
+#login-screen { background: linear-gradient(-45deg,#6C4CF1,#2675EF,#12B8A6,#F05C91); background-size:400% 400%; animation: gradShift 12s ease infinite; }
+@keyframes gradShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+.login-brand::before { content:''; position:absolute; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.12); top:10%; left:5%; animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+.prog-fill { transition: width 1s ease; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
