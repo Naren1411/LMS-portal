@@ -135,7 +135,6 @@ body{
   overflow: hidden;
 }
 .login-brand::before{
-  /* ledger rule texture — the one signature accessory */
   content:"";
   position: absolute; inset: 0;
   background-image: repeating-linear-gradient(
@@ -712,3 +711,30 @@ body{
 .entity-card,#projects-list details{border-left:4px solid var(--c)}
 #skills-list .sg:nth-child(4n+2) .chip{--c:#5cc3d9}#skills-list .sg:nth-child(4n+3) .chip{--c:#66c78f}#skills-list .sg:nth-child(4n) .chip{--c:#e07a9b}
 .entity-card.grad-pink, .entity-card.grad-pink * { color:#111 !important; }
+
+[data-theme="dark"]{--paper:#13130f;--surface:#1c1c17;--surface-sunken:#161611;--line:#2e2d24;--line-strong:#3a3b31;--text:#f1ede3;--text-muted:#b3ab99;--text-faint:#8f8775;--ink-950:#10100c;--ink-900:#161611;--ink-800:#1c1c17;--ink-700:#8f5a18;--ink-600:#c8842f;--ink-500:#dc9a34;--ink-100:#2b261b;--ink-50:#22221b;--blue-100:#2b261b;--blue-600:#dc9a34}
+[data-theme="dark"] .top-bar,[data-theme="dark"] .sidebar,[data-theme="dark"] .welcome-banner,[data-theme="dark"] .cgpa-banner,[data-theme="dark"] .profile-hdr{background:#1c1c17}
+.page-hdr .save-btn{display:none}#skills-list h4{color:var(--text-faint);margin:20px 0 10px}#skills-list .chip-row{display:flex;flex-wrap:wrap;gap:12px}#skills-list .chip{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:9px 18px;font-weight:600}
+
+.entity-card .chip-row,#projects-list .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.entity-card .chip,#projects-list .chip{border:1px solid currentColor;border-radius:99px;padding:3px 11px;font-size:12px}
+
+#sf{display:flex;gap:12px;max-width:650px;margin:0 auto 26px;padding:12px 20px;background:#1c1c17;border:1px solid #2e2d24;border-radius:99px}#sf input{flex:1;min-width:0;background:none;border:0;color:#f1ede3;padding:8px 12px}
+#sf button,.save-btn,.submit-btn,.pay-btn:not(.paid),.login-btn{background:linear-gradient(135deg,#c4802d,#945a17);color:#1d1405;border:0;border-radius:11px;padding:10px 22px;font-weight:700;cursor:pointer}
+#skills-list h4{text-transform:uppercase;letter-spacing:.09em;font-size:13px}#skills-list .chip{display:inline-flex;gap:14px;align-items:center;font-size:16px;color:#f1ede3}#skills-list .chip button{color:#8f8775;cursor:pointer}
+
+
+.ph{color:#8f8775;margin:26px 0 4px;font-size:14px}
+#projects-list details{border-bottom:1px solid #2e2d24}#projects-list summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:15px 8px;cursor:pointer;list-style:none}
+#projects-list summary b{font:600 18px Fraunces,Georgia,serif}#projects-list summary span{color:#8f8775;margin-left:auto}#projects-list summary::after{content:"+";color:#c4802d;font-size:20px}#projects-list [open] summary::after{content:"−"}
+#projects-list summary:hover,#projects-list [open]{background:#1c1c17}.pb{padding:0 8px 18px;max-width:70ch}.pb p,.pb ul{margin-bottom:12px}.pb ul{padding-left:18px;list-style:disc;color:#b3ab99}.pb a{color:#c4802d}
+
+
+body:not(.is-admin) [data-page="students"],body:not(.is-admin) #page-students,body:not(.is-admin) #abar,#nav-admin-side{display:none!important}
+#abar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;padding:10px 14px;border:1px solid #c4802d;border-radius:12px}#abar span{margin-right:auto}
+.ab{background:#c4802d;color:#1d1405;border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+.sr{display:flex;justify-content:space-between;width:100%;padding:14px 16px;margin-bottom:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--text);cursor:pointer}
+#ns input{padding:8px;margin:0 8px 12px 0;background:var(--surface);color:var(--text);border:1px solid var(--line-strong);border-radius:8px}
+[contenteditable="true"]{outline:2px dashed #c4802d;outline-offset:4px}
+.boxedit .page :is(.stat-card,.info-row,.entity-card,#projects-list details,#skills-list .chip,.notice-full,.mat-card,.asgn-card,.fee-item,.att-card,tbody tr,.subj-item,.notice-item){outline:2px dashed #c4802d;outline-offset:2px;cursor:pointer}
+#skills-list .chip button{display:none!important}#bx{margin:auto;width:min(460px,92vw);background:#1c1c17;color:#f1ede3;border:1px solid #c4802d;border-radius:14px;padding:20px}#bx::backdrop{background:#000a}
+#bx label{display:grid;gap:4px;margin-top:10px;color:#b3ab99}#bx input,#bx textarea{padding:9px;background:#13130f;color:#f1ede3;border:1px solid #3a3b31;border-radius:8px;font:inherit}#bx div{display:flex;gap:8px;margin-top:16px}
