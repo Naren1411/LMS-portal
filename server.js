@@ -64,4 +64,4 @@ app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'siet-lm
 
 app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
-app.listen(PORT, () => console.log(`SIET LMS running on http://localhost:${PORT}`));
+app.listen(PORT, '0.0.0.0', () => console.log(`SIET LMS running on http://0.0.0.0:${PORT}`));
