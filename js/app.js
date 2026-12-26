@@ -11,17 +11,17 @@
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
 
   /* ---------------- Demo data ---------------- */
-  const VALID_USER = '714024104034';
-  const VALID_PASS = 'rahul123';
+  const VALID_USER = '24ECE001';
+  const VALID_PASS = 'naren123';
 
   // Course codes follow the department's own numbering series (CS4xx = Sem 4,
   // CS5xx = Sem 5, CS6xx = Sem 6) — the same convention carried through the
   // Results tables, so a code alone tells you both the department and level.
   const SUBJECT_INFO = {
-    OS:   { code: 'CS601', dept: 'CSE', name: 'Operating Systems',           prof: 'Prof. A.K. Mishra',   units: 'Process Management, Memory Management, File Systems, I/O Systems, Deadlocks', ref: 'Silberschatz — Operating System Concepts', att: '85%' },
-    DBMS: { code: 'CS602', dept: 'CSE', name: 'Database Management Systems', prof: 'Prof. Sunita Verma',  units: 'ER Model, Relational Algebra, SQL, Normalization, Transactions', ref: 'Ramakrishnan — Database Management Systems', att: '72%' },
-    CN:   { code: 'CS603', dept: 'CSE', name: 'Computer Networks',           prof: 'Prof. R.P. Singh',    units: 'OSI Model, TCP/IP, Data Link Layer, Network Layer, Transport Layer', ref: 'Forouzan — Data Communications and Networking', att: '90%' },
-    SE:   { code: 'CS604', dept: 'CSE', name: 'Software Engineering',        prof: 'Prof. Meena Gupta',   units: 'SDLC, Agile, UML, Testing, Maintenance', ref: "Pressman — Software Engineering: A Practitioner's Approach", att: '88%' }
+    OS:   { code: 'CS601', dept: 'ECE', name: 'Operating Systems',           prof: 'Prof. A.K. Mishra',   units: 'Process Management, Memory Management, File Systems, I/O Systems, Deadlocks', ref: 'Silberschatz — Operating System Concepts', att: '85%' },
+    DBMS: { code: 'CS602', dept: 'ECE', name: 'Database Management Systems', prof: 'Prof. Sunita Verma',  units: 'ER Model, Relational Algebra, SQL, Normalization, Transactions', ref: 'Ramakrishnan — Database Management Systems', att: '72%' },
+    CN:   { code: 'CS603', dept: 'ECE', name: 'Computer Networks',           prof: 'Prof. R.P. Singh',    units: 'OSI Model, TCP/IP, Data Link Layer, Network Layer, Transport Layer', ref: 'Forouzan — Data Communications and Networking', att: '90%' },
+    SE:   { code: 'CS604', dept: 'ECE', name: 'Software Engineering',        prof: 'Prof. Meena Gupta',   units: 'SDLC, Agile, UML, Testing, Maintenance', ref: "Pressman — Software Engineering: A Practitioner's Approach", att: '88%' }
   };
 
   const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
