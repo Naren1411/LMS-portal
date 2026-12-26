@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta chaNPet="UTF-8"/>
+<meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>SIET LMS · Student Portal</title>
 <meta name="description" content="Sri Institute of Engineering & Technology — student learning management portal: timetable, attendance, results, materials, assignments, notices and fees."/>
@@ -73,7 +73,7 @@
 <!-- ============================= TOP BAR ============================= -->
 <header class="top-bar" id="main-ui" style="display:none">
   <div style="display:flex;align-items:center">
-    <button class="hamburger icon-btn" id="hamburger-btn" aria-label="Toggle menu"><i class="fa fa-baNP"></i></button>
+    <button class="hamburger icon-btn" id="hamburger-btn" aria-label="Toggle menu"><i class="fa fa-bars"></i></button>
     <div class="logo">
       <div class="logo-icon-sm">S</div>
       <div><strong>SIET LMS</strong><span>Sri Institute of Engg. &amp; Technology</span></div>
@@ -104,11 +104,11 @@
   <h3><i class="fa fa-bell" style="color:var(--gold-600)"></i>Notifications</h3>
   <div id="notif-list">
     <div class="notif-item unread"><h4>Exam schedule released</h4><p>Mid Semester exams: 15–22 June 2026</p></div>
-    <div class="notif-item unread"><h4>Assignment due in 2 days</h4><p>ML: Linear Regression – 5 June 2026</p></div>
-    <div class="notif-item unread"><h4>Low attendance warning</h4><p>FLAT attendance: 64% – below 75% threshold</p></div>
+    <div class="notif-item unread"><h4>Assignment due in 2 days</h4><p>Control: Step Response – 5 June 2026</p></div>
+    <div class="notif-item unread"><h4>Low attendance warning</h4><p>DSP attendance: 64% – below 75% threshold</p></div>
     <div class="notif-item"><h4>Fee payment reminder</h4><p>Exam fee pending – ₹2,500</p></div>
-    <div class="notif-item"><h4>New material uploaded</h4><p>OS Unit 3 notes uploaded by Prof. Mishra</p></div>
-    <div class="notif-item"><h4>Guest lecture tomorrow</h4><p>AI in Healthcare – Seminar Hall, 11 AM</p></div>
+    <div class="notif-item"><h4>New material uploaded</h4><p>Embedded Unit 3 notes uploaded by Prof. Mishra</p></div>
+    <div class="notif-item"><h4>Guest lecture tomorrow</h4><p>IoT in Healthcare – Seminar Hall, 11 AM</p></div>
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -183,7 +183,6 @@
     <button class="nav-item" data-page="timetable"><i class="fa fa-calendar-days"></i> Timetable</button>
     <button class="nav-item" data-page="attendance"><i class="fa fa-circle-check"></i> Attendance</button>
     <button class="nav-item" data-page="results"><i class="fa fa-chart-simple"></i> Results</button>
-    <div class="sidebar-section">Academics</div>
     <button class="nav-item" data-page="materials"><i class="fa fa-book"></i> Study Materials</button>
     <button class="nav-item" data-page="assignments"><i class="fa fa-list-check"></i> Assignments <span class="nav-badge" id="asgn-badge">3</span></button>
     <button class="nav-item" data-page="notices"><i class="fa fa-bullhorn"></i> Notices <span class="nav-badge">5</span></button>
@@ -192,8 +191,6 @@
     <button class="nav-item" data-page="profile"><i class="fa fa-user"></i> My Profile</button>
     <div class="sidebar-section">Directory</div>
     <button class="nav-item" data-page="students"><i class="fa fa-users"></i> Student Directory</button>
-    <div class="sidebar-section">Account</div>
-    <button class="nav-item" data-page="profile"><i class="fa fa-user"></i> My Profile</button>
     <button class="nav-item" id="nav-admin-side" data-page="admin" style="display:none"><i class="fa fa-shield-alt"></i> Admin Dashboard</button>
     <button class="nav-item logout" id="logout-btn-side"><i class="fa fa-arrow-right-from-bracket"></i> Logout</button>
     <div class="sidebar-foot">SIET LMS v2.0 · © 2026</div>
@@ -218,18 +215,18 @@
       <div class="two-col">
         <div class="card">
           <div class="card-hdr"><h3>My Subjects</h3><button class="link" data-goto="materials">View All →</button></div>
-          <button class="subj-item" data-subject="OS"><div class="subj-icon" style="background:#25508f">OS</div><div class="subj-info"><div class="nm">Operating Systems</div><div class="pr"><span class="mono">CS601</span> · Prof. A.K. Mishra</div><div class="prog-bar"><div class="prog-fill" style="width:72%;background:#25508f"></div></div></div></button>
-          <button class="subj-item" data-subject="DBMS"><div class="subj-icon" style="background:#1c7f52">DBMS</div><div class="subj-info"><div class="nm">Database Management</div><div class="pr"><span class="mono">CS602</span> · Prof. Sunita Verma</div><div class="prog-bar"><div class="prog-fill" style="width:65%;background:#1c7f52"></div></div></div></button>
-          <button class="subj-item" data-subject="CN"><div class="subj-icon" style="background:#6a3fa0">CN</div><div class="subj-info"><div class="nm">Computer Networks</div><div class="pr"><span class="mono">CS603</span> · Prof. R.P. Singh</div><div class="prog-bar"><div class="prog-fill" style="width:58%;background:#6a3fa0"></div></div></div></button>
-          <button class="subj-item" data-subject="SE"><div class="subj-icon" style="background:#c23b2c">SE</div><div class="subj-info"><div class="nm">Software Engineering</div><div class="pr"><span class="mono">CS604</span> · Prof. Meena Gupta</div><div class="prog-bar"><div class="prog-fill" style="width:80%;background:#c23b2c"></div></div></div></button>
+          <button class="subj-item" data-subject="ES"><div class="subj-icon" style="background:#25508f">ES</div><div class="subj-info"><div class="nm">Embedded Systems and IoT</div><div class="pr"><span class="mono">EC601</span> · Prof. A.K. Mishra</div><div class="prog-bar"><div class="prog-fill" style="width:72%;background:#25508f"></div></div></div></button>
+          <button class="subj-item" data-subject="VLSI"><div class="subj-icon" style="background:#1c7f52">VLSI</div><div class="subj-info"><div class="nm">VLSI Design</div><div class="pr"><span class="mono">EC602</span> · Prof. Sunita Verma</div><div class="prog-bar"><div class="prog-fill" style="width:65%;background:#1c7f52"></div></div></div></button>
+          <button class="subj-item" data-subject="WC"><div class="subj-icon" style="background:#6a3fa0">WC</div><div class="subj-info"><div class="nm">Wireless Communication</div><div class="pr"><span class="mono">EC603</span> · Prof. R.P. Singh</div><div class="prog-bar"><div class="prog-fill" style="width:58%;background:#6a3fa0"></div></div></div></button>
+          <button class="subj-item" data-subject="AMW"><div class="subj-icon" style="background:#c23b2c">AMW</div><div class="subj-info"><div class="nm">Antennas and Microwave Engineering</div><div class="pr"><span class="mono">EC604</span> · Prof. Meena Gupta</div><div class="prog-bar"><div class="prog-fill" style="width:80%;background:#c23b2c"></div></div></div></button>
         </div>
         <div>
           <div class="card">
             <div class="card-hdr"><h3>Recent Notices</h3><button class="link" data-goto="notices">View All →</button></div>
             <button class="notice-item urg" data-goto="notices"><h4>🚨 Mid Sem Exam Schedule Released</h4><p>28 May 2026 · Exam Section</p></button>
-            <button class="notice-item" data-goto="notices"><h4>Guest Lecture: AI in Healthcare – 12 May</h4><p>25 May 2026 · CS Department</p></button>
+            <button class="notice-item" data-goto="notices"><h4>Guest Lecture: IoT in Healthcare – 12 May</h4><p>25 May 2026 · ECE Department</p></button>
             <button class="notice-item" data-goto="notices"><h4>Fee Payment Last Date: 15 June 2026</h4><p>24 May 2026 · Accounts Dept</p></button>
-            <button class="notice-item" data-goto="notices"><h4>Sports Day Registration Open</h4><p>22 May 2026 · Student AffaiNP</p></button>
+            <button class="notice-item" data-goto="notices"><h4>Sports Day Registration Open</h4><p>22 May 2026 · Student Affairs</p></button>
           </div>
           <div class="card">
             <div class="card-hdr"><h3 id="cal-title">May 2026</h3></div>
@@ -239,16 +236,16 @@
       </div>
 
       <div class="card">
-        <div class="card-hdr"><h3><i class="fa fa-clock" style="color:var(--gold-600);margin-right:6px"></i>Today's Schedule — ThuNPday, 7 May 2026</h3></div>
+        <div class="card-hdr"><h3><i class="fa fa-clock" style="color:var(--gold-600);margin-right:6px"></i>Today's Schedule — Thursday, 7 May 2026</h3></div>
         <div class="tbl-wrap">
           <table class="tbl">
             <thead><tr><th>Time</th><th>Subject</th><th>Faculty</th><th>Room</th><th>Type</th></tr></thead>
             <tbody>
-              <tr><td>8:00 – 9:00</td><td>Operating Systems</td><td>Prof. A.K. Mishra</td><td>A-201</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
-              <tr><td>9:00 – 10:00</td><td>DBMS</td><td>Prof. Sunita Verma</td><td>A-202</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
-              <tr><td>10:15 – 11:15</td><td>Computer Networks</td><td>Prof. R.P. Singh</td><td>A-201</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
-              <tr><td>11:15 – 1:15</td><td>DBMS Lab</td><td>Prof. Sunita Verma</td><td>Lab-3</td><td><span class="period-badge" style="background:var(--green-100);color:var(--green-600)">Lab</span></td></tr>
-              <tr><td>2:00 – 3:00</td><td>Software Engineering</td><td>Prof. Meena Gupta</td><td>A-203</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
+              <tr><td>8:00 – 9:00</td><td>Embedded Systems and IoT</td><td>Prof. A.K. Mishra</td><td>A-201</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
+              <tr><td>9:00 – 10:00</td><td>VLSI</td><td>Prof. Sunita Verma</td><td>A-202</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
+              <tr><td>10:15 – 11:15</td><td>Wireless Communication</td><td>Prof. R.P. Singh</td><td>A-201</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
+              <tr><td>11:15 – 1:15</td><td>VLSI Lab</td><td>Prof. Sunita Verma</td><td>Lab-3</td><td><span class="period-badge" style="background:var(--green-100);color:var(--green-600)">Lab</span></td></tr>
+              <tr><td>2:00 – 3:00</td><td>Antennas and Microwave Engineering</td><td>Prof. Meena Gupta</td><td>A-203</td><td><span class="period-badge" style="background:var(--blue-100);color:var(--ink-600)">Theory</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -261,15 +258,15 @@
       <div class="card">
         <div class="tbl-wrap">
           <table class="ttbl">
-            <thead><tr><th>Period / Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>ThuNPday</th><th>Friday</th><th>Saturday</th></tr></thead>
+            <thead><tr><th>Period / Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr></thead>
             <tbody>
-              <tr><td>8:00 – 9:00</td><td><div class="tt-cell">OS (A201)</div></td><td><div class="tt-cell">CN (A201)</div></td><td><div class="tt-cell">DBMS (A202)</div></td><td><div class="tt-cell">OS (A201)</div></td><td><div class="tt-cell">SE (A203)</div></td><td><div class="tt-cell">FLAT (A204)</div></td></tr>
-              <tr><td>9:00 – 10:00</td><td><div class="tt-cell">DBMS (A202)</div></td><td><div class="tt-cell">SE (A203)</div></td><td><div class="tt-cell">OS (A201)</div></td><td><div class="tt-cell">DBMS (A202)</div></td><td><div class="tt-cell">CN (A201)</div></td><td><div class="tt-cell">ML (A204)</div></td></tr>
-              <tr><td>10:15 – 11:15</td><td><div class="tt-cell">SE (A203)</div></td><td><div class="tt-cell">DBMS (A202)</div></td><td><div class="tt-cell">CN (A201)</div></td><td><div class="tt-cell">CN (A201)</div></td><td><div class="tt-cell">FLAT (A204)</div></td><td><div class="tt-cell free">—</div></td></tr>
-              <tr><td>11:15 – 1:15<br><span style="font-size:10px;color:var(--text-faint)">(2 hNP)</span></td><td><div class="tt-cell lab">OS Lab (L1)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell lab">CN Lab (L2)</div></td><td><div class="tt-cell lab">DBMS Lab (L3)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell free">—</div></td></tr>
+              <tr><td>8:00 – 9:00</td><td><div class="tt-cell">ES (A201)</div></td><td><div class="tt-cell">WC (A201)</div></td><td><div class="tt-cell">VLSI (A202)</div></td><td><div class="tt-cell">ES (A201)</div></td><td><div class="tt-cell">AMW (A203)</div></td><td><div class="tt-cell">DSP (A204)</div></td></tr>
+              <tr><td>9:00 – 10:00</td><td><div class="tt-cell">VLSI (A202)</div></td><td><div class="tt-cell">AMW (A203)</div></td><td><div class="tt-cell">ES (A201)</div></td><td><div class="tt-cell">VLSI (A202)</div></td><td><div class="tt-cell">WC (A201)</div></td><td><div class="tt-cell">CTRL (A204)</div></td></tr>
+              <tr><td>10:15 – 11:15</td><td><div class="tt-cell">AMW (A203)</div></td><td><div class="tt-cell">VLSI (A202)</div></td><td><div class="tt-cell">WC (A201)</div></td><td><div class="tt-cell">WC (A201)</div></td><td><div class="tt-cell">DSP (A204)</div></td><td><div class="tt-cell free">—</div></td></tr>
+              <tr><td>11:15 – 1:15<br><span style="font-size:10px;color:var(--text-faint)">(2 hrs)</span></td><td><div class="tt-cell lab">Embedded Lab (L1)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell lab">Communication Lab (L2)</div></td><td><div class="tt-cell lab">VLSI Lab (L3)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell free">—</div></td></tr>
               <tr><td>1:15 – 2:00</td><td colspan="6" style="text-align:center;color:var(--text-faint);font-style:italic;background:var(--surface-sunken)">Lunch Break</td></tr>
-              <tr><td>2:00 – 3:00</td><td><div class="tt-cell">FLAT (A204)</div></td><td><div class="tt-cell">ML (A204)</div></td><td><div class="tt-cell">SE (A203)</div></td><td><div class="tt-cell">SE (A203)</div></td><td><div class="tt-cell">DBMS (A202)</div></td><td><div class="tt-cell free">—</div></td></tr>
-              <tr><td>3:00 – 4:00</td><td><div class="tt-cell">ML (A204)</div></td><td><div class="tt-cell">FLAT (A204)</div></td><td><div class="tt-cell">ML (A204)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell">OS (A201)</div></td><td><div class="tt-cell free">—</div></td></tr>
+              <tr><td>2:00 – 3:00</td><td><div class="tt-cell">DSP (A204)</div></td><td><div class="tt-cell">CTRL (A204)</div></td><td><div class="tt-cell">AMW (A203)</div></td><td><div class="tt-cell">AMW (A203)</div></td><td><div class="tt-cell">VLSI (A202)</div></td><td><div class="tt-cell free">—</div></td></tr>
+              <tr><td>3:00 – 4:00</td><td><div class="tt-cell">CTRL (A204)</div></td><td><div class="tt-cell">DSP (A204)</div></td><td><div class="tt-cell">CTRL (A204)</div></td><td><div class="tt-cell free">—</div></td><td><div class="tt-cell">ES (A201)</div></td><td><div class="tt-cell free">—</div></td></tr>
             </tbody>
           </table>
         </div>
@@ -280,12 +277,12 @@
             <table class="tbl">
               <thead><tr><th>Code</th><th>Subject</th><th>Dept</th><th>Faculty</th></tr></thead>
               <tbody>
-                <tr><td class="mono">CS601</td><td>Operating Systems <span style="color:var(--text-faint)">(OS)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. A.K. Mishra</td></tr>
-                <tr><td class="mono">CS602</td><td>Database Management <span style="color:var(--text-faint)">(DBMS)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. Sunita Verma</td></tr>
-                <tr><td class="mono">CS603</td><td>Computer Networks <span style="color:var(--text-faint)">(CN)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. R.P. Singh</td></tr>
-                <tr><td class="mono">CS604</td><td>Software Engineering <span style="color:var(--text-faint)">(SE)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. Meena Gupta</td></tr>
-                <tr><td class="mono">CS605</td><td>Formal Languages &amp; Automata Theory <span style="color:var(--text-faint)">(FLAT)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. D.K. Tiwari</td></tr>
-                <tr><td class="mono">CS606</td><td>Machine Learning <span style="color:var(--text-faint)">(ML)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. J.P. Yadav</td></tr>
+                <tr><td class="mono">EC601</td><td>Embedded Systems and IoT <span style="color:var(--text-faint)">(ES)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. A.K. Mishra</td></tr>
+                <tr><td class="mono">EC602</td><td>VLSI Design <span style="color:var(--text-faint)">(VLSI)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. Sunita Verma</td></tr>
+                <tr><td class="mono">EC603</td><td>Wireless Communication <span style="color:var(--text-faint)">(WC)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. R.P. Singh</td></tr>
+                <tr><td class="mono">EC604</td><td>Antennas and Microwave Engineering <span style="color:var(--text-faint)">(AMW)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. Meena Gupta</td></tr>
+                <tr><td class="mono">EC605</td><td>Digital Signal Processing <span style="color:var(--text-faint)">(DSP)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. D.K. Tiwari</td></tr>
+                <tr><td class="mono">EC606</td><td>Control Systems <span style="color:var(--text-faint)">(CTRL)</span></td><td><span class="badge b-blue">ECE</span></td><td>Prof. J.P. Yadav</td></tr>
               </tbody>
             </table>
           </div>
@@ -295,12 +292,12 @@
             <table class="tbl">
               <thead><tr><th>Date</th><th>Subject</th><th>Time</th></tr></thead>
               <tbody>
-                <tr><td class="mono">15 Jun</td><td>Operating Systems</td><td>9:00 AM</td></tr>
-                <tr><td class="mono">16 Jun</td><td>Database Management Systems</td><td>9:00 AM</td></tr>
-                <tr><td class="mono">17 Jun</td><td>Computer Networks</td><td>9:00 AM</td></tr>
-                <tr><td class="mono">18 Jun</td><td>Software Engineering</td><td>9:00 AM</td></tr>
-                <tr><td class="mono">19 Jun</td><td>Formal Languages &amp; Automata Theory</td><td>9:00 AM</td></tr>
-                <tr><td class="mono">20 Jun</td><td>Machine Learning</td><td>9:00 AM</td></tr>
+                <tr><td class="mono">15 Jun</td><td>Embedded Systems and IoT</td><td>9:00 AM</td></tr>
+                <tr><td class="mono">16 Jun</td><td>VLSI Design</td><td>9:00 AM</td></tr>
+                <tr><td class="mono">17 Jun</td><td>Wireless Communication</td><td>9:00 AM</td></tr>
+                <tr><td class="mono">18 Jun</td><td>Antennas and Microwave Engineering</td><td>9:00 AM</td></tr>
+                <tr><td class="mono">19 Jun</td><td>Digital Signal Processing</td><td>9:00 AM</td></tr>
+                <tr><td class="mono">20 Jun</td><td>Control Systems</td><td>9:00 AM</td></tr>
               </tbody>
             </table>
           </div>
@@ -312,21 +309,21 @@
     <section id="page-attendance" class="page">
       <div class="page-hdr"><h2>Attendance Report</h2><span class="badge b-blue">Updated 7 May 2026</span></div>
       <div class="att-grid">
-        <div class="att-card"><div class="att-ring" style="--pct:85;--ring-color:var(--green-600)"><div class="att-ring-inner"><span class="att-pct">85%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Operating Systems</div><div class="att-detail"><span class="mono">CS601</span> · 34 / 40 classes attended</div></div>
-        <div class="att-card"><div class="att-ring" style="--pct:72;--ring-color:var(--amber-600)"><div class="att-ring-inner"><span class="att-pct">72%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Database Mgmt. Systems</div><div class="att-detail"><span class="mono">CS602</span> · 26 / 36 classes attended</div></div>
-        <div class="att-card"><div class="att-ring" style="--pct:90;--ring-color:var(--ink-600)"><div class="att-ring-inner"><span class="att-pct">90%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Computer Networks</div><div class="att-detail"><span class="mono">CS603</span> · 36 / 40 classes attended</div></div>
-        <div class="att-card"><div class="att-ring" style="--pct:88;--ring-color:var(--green-600)"><div class="att-ring-inner"><span class="att-pct">88%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Software Engineering</div><div class="att-detail"><span class="mono">CS604</span> · 30 / 34 classes attended</div></div>
-        <div class="att-card"><div class="att-ring" style="--pct:64;--ring-color:var(--red-600)"><div class="att-ring-inner"><span class="att-pct">64%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Formal Lang. &amp; Automata</div><div class="att-detail"><span class="mono">CS605</span> · 16 / 25 classes attended</div></div>
-        <div class="att-card"><div class="att-ring" style="--pct:78;--ring-color:var(--ink-600)"><div class="att-ring-inner"><span class="att-pct">78%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Machine Learning</div><div class="att-detail"><span class="mono">CS606</span> · 28 / 36 classes attended</div></div>
+        <div class="att-card"><div class="att-ring" style="--pct:85;--ring-color:var(--green-600)"><div class="att-ring-inner"><span class="att-pct">85%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Embedded Systems and IoT</div><div class="att-detail"><span class="mono">EC601</span> · 34 / 40 classes attended</div></div>
+        <div class="att-card"><div class="att-ring" style="--pct:72;--ring-color:var(--amber-600)"><div class="att-ring-inner"><span class="att-pct">72%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">VLSI Design</div><div class="att-detail"><span class="mono">EC602</span> · 26 / 36 classes attended</div></div>
+        <div class="att-card"><div class="att-ring" style="--pct:90;--ring-color:var(--ink-600)"><div class="att-ring-inner"><span class="att-pct">90%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Wireless Communication</div><div class="att-detail"><span class="mono">EC603</span> · 36 / 40 classes attended</div></div>
+        <div class="att-card"><div class="att-ring" style="--pct:88;--ring-color:var(--green-600)"><div class="att-ring-inner"><span class="att-pct">88%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Antennas and Microwave Engineering</div><div class="att-detail"><span class="mono">EC604</span> · 30 / 34 classes attended</div></div>
+        <div class="att-card"><div class="att-ring" style="--pct:64;--ring-color:var(--red-600)"><div class="att-ring-inner"><span class="att-pct">64%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Digital Signal Processing</div><div class="att-detail"><span class="mono">EC605</span> · 16 / 25 classes attended</div></div>
+        <div class="att-card"><div class="att-ring" style="--pct:78;--ring-color:var(--ink-600)"><div class="att-ring-inner"><span class="att-pct">78%</span><span class="att-lbl">Present</span></div></div><div class="att-nm">Control Systems</div><div class="att-detail"><span class="mono">EC606</span> · 28 / 36 classes attended</div></div>
       </div>
       <div class="att-warn">
-        <p>⚠️ <strong>FLAT (64%)</strong> is below the required 75% threshold. Attend at least <strong>5 more consecutive classes</strong> to regain exam eligibility, and meet your department coordinator as soon as possible.</p>
+        <p>⚠️ <strong>DSP (64%)</strong> is below the required 75% threshold. Attend at least <strong>11 more consecutive classes</strong> to regain exam eligibility, and meet your department coordinator as soon as possible.</p>
       </div>
       <div class="card">
         <div class="card-hdr"><h3>Monthly Attendance — May 2026</h3></div>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th>Date</th><th>OS</th><th>DBMS</th><th>CN</th><th>SE</th><th>FLAT</th><th>ML</th></tr></thead>
+            <thead><tr><th>Date</th><th>ES</th><th>VLSI</th><th>WC</th><th>AMW</th><th>DSP</th><th>CTRL</th></tr></thead>
             <tbody>
               <tr><td>1 May</td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-red">A</span></td><td><span class="badge b-green">P</span></td></tr>
               <tr><td>2 May</td><td><span class="badge b-green">P</span></td><td><span class="badge b-red">A</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-green">P</span></td><td><span class="badge b-red">A</span></td><td><span class="badge b-green">P</span></td></tr>
@@ -358,12 +355,12 @@
           <table class="tbl">
             <thead><tr><th>Subject</th><th>Code</th><th>Internal (40)</th><th>External (60)</th><th>Total</th><th>Grade</th><th>Credits</th></tr></thead>
             <tbody>
-              <tr><td>Data Structures</td><td class="mono">CS501</td><td>38</td><td>56</td><td>94</td><td><span class="badge b-green">A+</span></td><td>4</td></tr>
-              <tr><td>Algorithms</td><td class="mono">CS502</td><td>34</td><td>48</td><td>82</td><td><span class="badge b-green">A</span></td><td>4</td></tr>
-              <tr><td>Computer Organization</td><td class="mono">CS503</td><td>30</td><td>44</td><td>74</td><td><span class="badge b-blue">B+</span></td><td>3</td></tr>
-              <tr><td>Theory of Computation</td><td class="mono">CS504</td><td>28</td><td>40</td><td>68</td><td><span class="badge b-blue">B</span></td><td>3</td></tr>
-              <tr><td>Web Technology</td><td class="mono">CS505</td><td>36</td><td>52</td><td>88</td><td><span class="badge b-green">A</span></td><td>3</td></tr>
-              <tr><td>Minor Project</td><td class="mono">CS506</td><td>40</td><td>—</td><td>40/40</td><td><span class="badge b-green">A+</span></td><td>2</td></tr>
+              <tr><td>Signals and Systems</td><td class="mono">EC501</td><td>38</td><td>56</td><td>94</td><td><span class="badge b-green">A+</span></td><td>4</td></tr>
+              <tr><td>Analog Circuits</td><td class="mono">EC502</td><td>34</td><td>48</td><td>82</td><td><span class="badge b-green">A</span></td><td>4</td></tr>
+              <tr><td>Communication Theory</td><td class="mono">EC503</td><td>30</td><td>44</td><td>74</td><td><span class="badge b-blue">B+</span></td><td>3</td></tr>
+              <tr><td>Electromagnetic Fields</td><td class="mono">EC504</td><td>28</td><td>40</td><td>68</td><td><span class="badge b-blue">B</span></td><td>3</td></tr>
+              <tr><td>Linear Integrated Circuits</td><td class="mono">EC505</td><td>36</td><td>52</td><td>88</td><td><span class="badge b-green">A</span></td><td>3</td></tr>
+              <tr><td>Minor Project</td><td class="mono">EC506</td><td>40</td><td>—</td><td>40/40</td><td><span class="badge b-green">A+</span></td><td>2</td></tr>
             </tbody>
           </table>
         </div>
@@ -374,10 +371,10 @@
           <table class="tbl">
             <thead><tr><th>Subject</th><th>Code</th><th>Internal</th><th>External</th><th>Total</th><th>Grade</th><th>Credits</th></tr></thead>
             <tbody>
-              <tr><td>Discrete Mathematics</td><td class="mono">CS401</td><td>35</td><td>50</td><td>85</td><td><span class="badge b-green">A</span></td><td>4</td></tr>
-              <tr><td>Operating Systems</td><td class="mono">CS402</td><td>32</td><td>46</td><td>78</td><td><span class="badge b-blue">B+</span></td><td>4</td></tr>
-              <tr><td>OOP with Java</td><td class="mono">CS403</td><td>38</td><td>54</td><td>92</td><td><span class="badge b-green">A+</span></td><td>3</td></tr>
-              <tr><td>MicroprocessoNP</td><td class="mono">CS404</td><td>26</td><td>38</td><td>64</td><td><span class="badge b-blue">B</span></td><td>3</td></tr>
+              <tr><td>Probability and Random Processes</td><td class="mono">EC401</td><td>35</td><td>50</td><td>85</td><td><span class="badge b-green">A</span></td><td>4</td></tr>
+              <tr><td>Embedded Systems and IoT</td><td class="mono">EC402</td><td>32</td><td>46</td><td>78</td><td><span class="badge b-blue">B+</span></td><td>4</td></tr>
+              <tr><td>Digital Electronics</td><td class="mono">EC403</td><td>38</td><td>54</td><td>92</td><td><span class="badge b-green">A+</span></td><td>3</td></tr>
+              <tr><td>Microcontrollers</td><td class="mono">EC404</td><td>26</td><td>38</td><td>64</td><td><span class="badge b-blue">B</span></td><td>3</td></tr>
             </tbody>
           </table>
         </div>
@@ -390,25 +387,25 @@
       <div class="search-bar"><i class="fa fa-search"></i><input type="text" id="mat-search" placeholder="Search notes, PDFs, videos…"/></div>
       <div class="subj-tabs" id="subj-tabs">
         <button class="subj-tab active" data-subj="all">All</button>
-        <button class="subj-tab" data-subj="OS">OS</button>
-        <button class="subj-tab" data-subj="DBMS">DBMS</button>
-        <button class="subj-tab" data-subj="CN">CN</button>
-        <button class="subj-tab" data-subj="SE">SE</button>
-        <button class="subj-tab" data-subj="ML">ML</button>
-        <button class="subj-tab" data-subj="FLAT">FLAT</button>
+        <button class="subj-tab" data-subj="ES">ES</button>
+        <button class="subj-tab" data-subj="VLSI">VLSI</button>
+        <button class="subj-tab" data-subj="WC">WC</button>
+        <button class="subj-tab" data-subj="AMW">AMW</button>
+        <button class="subj-tab" data-subj="CTRL">CTRL</button>
+        <button class="subj-tab" data-subj="DSP">DSP</button>
       </div>
       <div class="mat-grid" id="mat-grid">
-        <button class="mat-card" data-subj="OS" data-name="OS Unit 1 – Process Management"><div class="mat-ico">📄</div><div class="mat-nm">OS Unit 1 – Process Management</div><div class="mat-meta">Prof. A.K. Mishra · PDF · 2.1 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
-        <button class="mat-card" data-subj="OS" data-name="OS Unit 2 – Memory Management"><div class="mat-ico">📄</div><div class="mat-nm">OS Unit 2 – Memory Management</div><div class="mat-meta">Prof. A.K. Mishra · PDF · 1.8 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
-        <button class="mat-card" data-subj="OS" data-name="OS Lab Manual"><div class="mat-ico">📝</div><div class="mat-nm">OS Lab Manual</div><div class="mat-meta">Lab Dept · PDF · 2.9 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
-        <button class="mat-card" data-subj="DBMS" data-name="DBMS Lecture – ER Model"><div class="mat-ico">🎥</div><div class="mat-nm">DBMS Lecture – ER Model</div><div class="mat-meta">Prof. Sunita Verma · Video · 42 min</div><div class="mat-dl"><i class="fa fa-play"></i> Watch</div></button>
-        <button class="mat-card" data-subj="DBMS" data-name="DBMS Normalization Notes"><div class="mat-ico">📄</div><div class="mat-nm">DBMS Normalization Notes</div><div class="mat-meta">Prof. Sunita Verma · PDF · 1.4 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
-        <button class="mat-card" data-subj="CN" data-name="CN – OSI Model Notes"><div class="mat-ico">📝</div><div class="mat-nm">CN – OSI Model Notes</div><div class="mat-meta">Prof. R.P. Singh · PDF · 900 KB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
-        <button class="mat-card" data-subj="CN" data-name="CN – TCP/IP Protocol Slides"><div class="mat-ico">📊</div><div class="mat-nm">CN – TCP/IP Protocol Slides</div><div class="mat-meta">Prof. R.P. Singh · PPT · 2.2 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
-        <button class="mat-card" data-subj="SE" data-name="SE – SDLC Presentation"><div class="mat-ico">📊</div><div class="mat-nm">SE – SDLC Presentation</div><div class="mat-meta">Prof. Meena Gupta · PPT · 3.4 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
-        <button class="mat-card" data-subj="ML" data-name="ML – Regression Notes"><div class="mat-ico">📄</div><div class="mat-nm">ML – Regression Notes</div><div class="mat-meta">Prof. J.P. Yadav · PDF · 1.2 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
-        <button class="mat-card" data-subj="FLAT" data-name="FLAT – Automata Theory"><div class="mat-ico">📄</div><div class="mat-nm">FLAT – Automata Theory</div><div class="mat-meta">Prof. D.K. Tiwari · PDF · 1.5 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
-        <button class="mat-card" data-subj="all" data-name="Previous Year PapeNP – 2024"><div class="mat-ico">📝</div><div class="mat-nm">Previous Year PapeNP – 2024</div><div class="mat-meta">Exam Cell · PDF · 5.6 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="ES" data-name="Embedded Unit 1 – ARM Cortex-M Architecture"><div class="mat-ico">📄</div><div class="mat-nm">Embedded Unit 1 – ARM Cortex-M Architecture</div><div class="mat-meta">Prof. A.K. Mishra · PDF · 2.1 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="ES" data-name="Embedded Unit 2 – Timers and Interrupts"><div class="mat-ico">📄</div><div class="mat-nm">Embedded Unit 2 – Timers and Interrupts</div><div class="mat-meta">Prof. A.K. Mishra · PDF · 1.8 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="ES" data-name="Embedded Systems Lab Manual"><div class="mat-ico">📝</div><div class="mat-nm">Embedded Systems Lab Manual</div><div class="mat-meta">Lab Dept · PDF · 2.9 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="VLSI" data-name="VLSI Lecture – CMOS Inverter"><div class="mat-ico">🎥</div><div class="mat-nm">VLSI Lecture – CMOS Inverter</div><div class="mat-meta">Prof. Sunita Verma · Video · 42 min</div><div class="mat-dl"><i class="fa fa-play"></i> Watch</div></button>
+        <button class="mat-card" data-subj="VLSI" data-name="VLSI Logic Design Notes"><div class="mat-ico">📄</div><div class="mat-nm">VLSI Logic Design Notes</div><div class="mat-meta">Prof. Sunita Verma · PDF · 1.4 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="WC" data-name="Wireless – Cellular Concepts Notes"><div class="mat-ico">📝</div><div class="mat-nm">Wireless – Cellular Concepts Notes</div><div class="mat-meta">Prof. R.P. Singh · PDF · 900 KB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="WC" data-name="Wireless – Modulation Techniques Slides"><div class="mat-ico">📊</div><div class="mat-nm">Wireless – Modulation Techniques Slides</div><div class="mat-meta">Prof. R.P. Singh · PPT · 2.2 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="AMW" data-name="Antennas – Radiation Patterns Slides"><div class="mat-ico">📊</div><div class="mat-nm">Antennas – Radiation Patterns Slides</div><div class="mat-meta">Prof. Meena Gupta · PPT · 3.4 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="CTRL" data-name="Control – Stability Analysis Notes"><div class="mat-ico">📄</div><div class="mat-nm">Control – Stability Analysis Notes</div><div class="mat-meta">Prof. J.P. Yadav · PDF · 1.2 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="DSP" data-name="DSP – DFT and FFT Notes"><div class="mat-ico">📄</div><div class="mat-nm">DSP – DFT and FFT Notes</div><div class="mat-meta">Prof. D.K. Tiwari · PDF · 1.5 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
+        <button class="mat-card" data-subj="all" data-name="Previous Year Papers – 2024"><div class="mat-ico">📝</div><div class="mat-nm">Previous Year Papers – 2024</div><div class="mat-meta">Exam Cell · PDF · 5.6 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
         <button class="mat-card" data-subj="all" data-name="Question Bank – Semester 6"><div class="mat-ico">📄</div><div class="mat-nm">Question Bank – Semester 6</div><div class="mat-meta">HOD Office · PDF · 3.1 MB</div><div class="mat-dl"><i class="fa fa-download"></i> Download</div></button>
       </div>
       <p class="mat-empty" id="mat-empty" style="display:none">No materials match your search.</p>
@@ -419,28 +416,28 @@
       <div class="page-hdr"><h2>Assignments</h2><span class="badge b-orange" id="asgn-status-badge">3 Pending</span></div>
       <div id="asgn-list">
         <article class="asgn-card" id="asgn-1">
-          <div class="asgn-top"><div><div class="asgn-title">OS: Process Scheduling Simulation</div><div class="asgn-sub">Prof. A.K. Mishra &nbsp;·&nbsp; Due 10 June 2026</div></div><span class="badge b-red">Pending</span></div>
-          <p class="asgn-body">Implement Round Robin and FCFS scheduling algorithms. Submit a PDF report plus source code (.zip), with output screenshots and a performance comparison of both algorithms.</p>
+          <div class="asgn-top"><div><div class="asgn-title">Embedded: UART Driver on STM32</div><div class="asgn-sub">Prof. A.K. Mishra &nbsp;·&nbsp; Due 10 June 2026</div></div><span class="badge b-red">Pending</span></div>
+          <p class="asgn-body">Write an interrupt-driven UART driver for the STM32F103. Submit the source code (.zip) and a short PDF report with serial terminal screenshots.</p>
           <div class="asgn-footer"><span class="asgn-meta"><i class="fa fa-paperclip"></i> Max file 20 MB</span><div><span class="submit-confirm" id="sc-1"><i class="fa fa-circle-check"></i> Submitted</span><button class="submit-btn" data-asgn="1">Submit Assignment</button></div></div>
         </article>
         <article class="asgn-card" id="asgn-2">
-          <div class="asgn-top"><div><div class="asgn-title">DBMS: ER Diagram — Hospital System</div><div class="asgn-sub">Prof. Sunita Verma &nbsp;·&nbsp; Due 8 June 2026</div></div><span class="badge b-red">Pending</span></div>
-          <p class="asgn-body">Design a complete ER diagram for a hospital management system, including all entities (Patient, Doctor, Ward, Medicine), attributes, and relationships. Use crow's-foot notation.</p>
+          <div class="asgn-top"><div><div class="asgn-title">VLSI: CMOS NAND and NOR Layout</div><div class="asgn-sub">Prof. Sunita Verma &nbsp;·&nbsp; Due 8 June 2026</div></div><span class="badge b-red">Pending</span></div>
+          <p class="asgn-body">Draw schematics and stick diagrams for 2-input CMOS NAND and NOR gates, then verify their truth tables in simulation.</p>
           <div class="asgn-footer"><span class="asgn-meta"><i class="fa fa-paperclip"></i> Max file 10 MB</span><div><span class="submit-confirm" id="sc-2"><i class="fa fa-circle-check"></i> Submitted</span><button class="submit-btn" data-asgn="2">Submit Assignment</button></div></div>
         </article>
         <article class="asgn-card urgent" id="asgn-3">
-          <div class="asgn-top"><div><div class="asgn-title">ML: Linear Regression on Iris Dataset</div><div class="asgn-sub">Prof. J.P. Yadav &nbsp;·&nbsp; Due 5 June 2026 <span class="due-soon">Due Soon</span></div></div><span class="badge b-orange">Due Soon</span></div>
-          <p class="asgn-body">Apply linear regression on the Iris dataset. Plot the results, compute RMSE, and compare actual vs. predicted values. Submit as a Jupyter Notebook (.ipynb).</p>
-          <div class="asgn-footer"><span class="asgn-meta"><i class="fa fa-paperclip"></i> .ipynb format only</span><div><span class="submit-confirm" id="sc-3"><i class="fa fa-circle-check"></i> Submitted</span><button class="submit-btn" data-asgn="3">Submit Assignment</button></div></div>
+          <div class="asgn-top"><div><div class="asgn-title">Control: Step Response of a Second-Order System</div><div class="asgn-sub">Prof. J.P. Yadav &nbsp;·&nbsp; Due 5 June 2026 <span class="due-soon">Due Soon</span></div></div><span class="badge b-orange">Due Soon</span></div>
+          <p class="asgn-body">Plot the step response of a second-order system for three damping ratios and compare rise time and overshoot. Submit as a PDF.</p>
+          <div class="asgn-footer"><span class="asgn-meta"><i class="fa fa-paperclip"></i> PDF format only</span><div><span class="submit-confirm" id="sc-3"><i class="fa fa-circle-check"></i> Submitted</span><button class="submit-btn" data-asgn="3">Submit Assignment</button></div></div>
         </article>
         <article class="asgn-card done">
-          <div class="asgn-top"><div><div class="asgn-title">SE: Use Case Diagram — E-Commerce</div><div class="asgn-sub">Prof. Meena Gupta &nbsp;·&nbsp; Submitted 20 May 2026</div></div><span class="badge b-green">Submitted</span></div>
-          <p class="asgn-body">Draw a use case diagram for an e-commerce platform, including all actoNP (Customer, Admin, Delivery Partner) and system boundaries.</p>
+          <div class="asgn-top"><div><div class="asgn-title">Antennas: Half-Wave Dipole Analysis</div><div class="asgn-sub">Prof. Meena Gupta &nbsp;·&nbsp; Submitted 20 May 2026</div></div><span class="badge b-green">Submitted</span></div>
+          <p class="asgn-body">Calculate the directivity and radiation resistance of a half-wave dipole and sketch its radiation pattern.</p>
           <div class="asgn-footer"><span class="grade-line"><i class="fa fa-circle-check"></i> Graded 18 / 20</span></div>
         </article>
         <article class="asgn-card done">
-          <div class="asgn-top"><div><div class="asgn-title">CN: Subnetting Practice Problems</div><div class="asgn-sub">Prof. R.P. Singh &nbsp;·&nbsp; Submitted 15 May 2026</div></div><span class="badge b-green">Submitted</span></div>
-          <p class="asgn-body">Solve 10 subnetting problems, showing all working — subnet mask calculation, host range, and broadcast address. Submitted as PDF.</p>
+          <div class="asgn-top"><div><div class="asgn-title">Wireless: Link Budget Problems</div><div class="asgn-sub">Prof. R.P. Singh &nbsp;·&nbsp; Submitted 15 May 2026</div></div><span class="badge b-green">Submitted</span></div>
+          <p class="asgn-body">Solve 10 link budget problems, showing path loss, received power and fade margin. Submitted as PDF.</p>
           <div class="asgn-footer"><span class="grade-line"><i class="fa fa-circle-check"></i> Graded 19 / 20</span></div>
         </article>
       </div>
@@ -455,9 +452,9 @@
         <div class="notice-meta">📅 28 May 2026 &nbsp;|&nbsp; 📌 Examination Section &nbsp;|&nbsp; <span class="badge b-red">Important</span></div>
       </button>
       <button class="notice-full" data-notice>
-        <h3>Guest Lecture: AI in Healthcare — 12 May 2026 <span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>
-        <div class="notice-body">A guest lecture by Dr. Pankaj Agarwal (IIT Kanpur) on "Artificial Intelligence Applications in Healthcare" will be held in the Seminar Hall on 12 May 2026 at 11:00 AM. Attendance will be marked as a regular class. Students are encouraged to bring questions; registration is not required.</div>
-        <div class="notice-meta">📅 25 May 2026 &nbsp;|&nbsp; 📌 CS Department &nbsp;|&nbsp; <span class="badge b-blue">Academic</span></div>
+        <h3>Guest Lecture: IoT in Healthcare — 12 May 2026 <span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>
+        <div class="notice-body">A guest lecture by Dr. Pankaj Agarwal (IIT Kanpur) on "Internet of Things Applications in Healthcare" will be held in the Seminar Hall on 12 May 2026 at 11:00 AM. Attendance will be marked as a regular class. Students are encouraged to bring questions; registration is not required.</div>
+        <div class="notice-meta">📅 25 May 2026 &nbsp;|&nbsp; 📌 ECE Department &nbsp;|&nbsp; <span class="badge b-blue">Academic</span></div>
       </button>
       <button class="notice-full" data-notice>
         <h3>Fee Payment Deadline — 15 June 2026 <span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>
@@ -466,8 +463,8 @@
       </button>
       <button class="notice-full" data-notice>
         <h3>Annual Sports Day 2026 — Registration Open <span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>
-        <div class="notice-body">Annual Sports Day will be held on 30 May 2026. Register for Cricket, Badminton, Table Tennis, Athletics (100m, 200m, Long Jump), Volleyball, and Football. Registration closes 25 May 2026. Contact your class representative or visit the Student AffaiNP Office (Room 201, Student Centre).</div>
-        <div class="notice-meta">📅 22 May 2026 &nbsp;|&nbsp; 📌 Student AffaiNP &nbsp;|&nbsp; <span class="badge b-green">Sports</span></div>
+        <div class="notice-body">Annual Sports Day will be held on 30 May 2026. Register for Cricket, Badminton, Table Tennis, Athletics (100m, 200m, Long Jump), Volleyball, and Football. Registration closes 25 May 2026. Contact your class representative or visit the Student Affairs Office (Room 201, Student Centre).</div>
+        <div class="notice-meta">📅 22 May 2026 &nbsp;|&nbsp; 📌 Student Affairs &nbsp;|&nbsp; <span class="badge b-green">Sports</span></div>
       </button>
       <button class="notice-full" data-notice>
         <h3>Library Book Return Reminder <span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>
@@ -514,7 +511,7 @@
       </div>
       <div class="profile-grid">
         <div class="card">
-          <div class="card-hdr"><h3>PeNPonal Details</h3></div>
+          <div class="card-hdr"><h3>Personal Details</h3></div>
           <div class="info-row"><label for="pf-father">Father's Name</label><input class="edit-field" id="pf-father" value=""/></div>
           <div class="info-row"><label for="pf-mother">Mother's Name</label><input class="edit-field" id="pf-mother" value=""/></div>
           <div class="info-row"><label for="pf-dob">Date of Birth</label><input class="edit-field" id="pf-dob" value=""/></div>
@@ -544,14 +541,14 @@
         <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">STM32 Wireless Programmer</h3><p class="entity-sub">Embedded Systems · Working prototype</p></div></div><p class="entity-desc">STM32F103C8T6 Blue Pill + ESP32 DevKit. UART-based firmware programming via STM32 ROM bootloader. Firmware readback verification, CRC32 validation, custom bootloader and application memory layout, wireless firmware update through a web interface.</p><div class="chip-row"><span class="chip">STM32F103C8T6</span><span class="chip">ESP32</span><span class="chip">UART</span><span class="chip">Embedded C</span><span class="chip">CRC32</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> ROM bootloader communication · Readback verification · CRC32 validation · Custom memory layout · Wireless web update · PC13/LED testing</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
         <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">Environmental Monitoring PCB</h3><p class="entity-sub">Hardware / PCB · In development</p></div></div><p class="entity-desc">ESP32 DevKit V1 with KiCad PCB design. PIR sensor initial testing. Environmental sensor integration planning.</p><div class="chip-row"><span class="chip">ESP32 DevKit V1</span><span class="chip">KiCad</span><span class="chip">PIR Sensor</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> KiCad PCB design · PIR sensor testing · Environmental sensor integration planning</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
         <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">Automatic Bike Indicator Cut-off System</h3><p class="entity-sub">Embedded Systems · In development</p></div></div><p class="entity-desc">STM32 Blue Pill with A3144 Hall sensor, MPU9250, relay-based control, and regulated power circuitry.</p><div class="chip-row"><span class="chip">STM32 Blue Pill</span><span class="chip">A3144 Hall Sensor</span><span class="chip">MPU9250</span><span class="chip">Relay</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Hall sensor integration · MPU9250 interfacing · Relay control · Power regulation</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
-        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">Drone Project</h3><p class="entity-sub">Aerospace · Completed</p></div></div><p class="entity-desc">Drone project with research documentation and publication status. Detailed specifications editable.</p><div class="chip-row"><span class="chip">TBD</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Research documentation · Publication status</p></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">Drone Project</h3><p class="entity-sub">Aerospace · Completed</p></div></div><p class="entity-desc">Drone project supported by research documentation.</p><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Research documentation</p></div>
         <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">MausamIQ</h3><p class="entity-sub">Android App · In development</p></div></div><p class="entity-desc">AI-assisted weather and commute safety Android application. Hyperlocal weather, weather radar and environmental layers, commute safety and storm alerts.</p><div class="chip-row"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Room</span><span class="chip">Weather APIs</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Hyperlocal weather · Radar layers · Storm alerts · Commute safety</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
         <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">StreamTogether</h3><p class="entity-sub">Web App · In development</p></div></div><p class="entity-desc">Collaborative synchronized video streaming platform.</p><div class="chip-row"><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">HLS</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Synchronized streaming · Collaborative playback</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
         <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">AI LifeOS</h3><p class="entity-sub">Web App · In development</p></div></div><p class="entity-desc">AI-assisted productivity application with Gemini integration.</p><div class="chip-row"><span class="chip">Flask</span><span class="chip">Gemini API</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> AI productivity features · Gemini integration</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
         <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">Android Multi-Utility Hub</h3><p class="entity-sub">Android App · In development</p></div></div><p class="entity-desc">Multi-utility Android app with finance, news, chats, life and productivity tools. Offline functionality.</p><div class="chip-row"><span class="chip">Jetpack Compose</span><span class="chip">Room</span><span class="chip">Offline-first</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Finance module · News feed · Chat · Offline support</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
         <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">CoinDCX Project</h3><p class="entity-sub">Web App · In development</p></div></div><p class="entity-desc">Node.js and JavaScript project related to CoinDCX.</p><div class="chip-row"><span class="chip">Node.js</span><span class="chip">JavaScript</span></div><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
-        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">EVOX 1.0 – Prompt &amp; Play</h3><p class="entity-sub">AI / Hackathon · Completed</p></div></div><p class="entity-desc">Team Root_x collaboration with Sujeet. Prompt and Play project.</p><div class="chip-row"><span class="chip">Hackathon</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Team collaboration · Hackathon project</p><div class="entity-links"></div></div>
-        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">EchoForge</h3><p class="entity-sub">Audio / Spatial · Concept</p></div></div><p class="entity-desc">Audio and spatial landscape concept.</p><div class="chip-row"><span class="chip">Audio</span><span class="chip">Spatial</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Audio spatial concept</p><div class="entity-links"></div></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">EVOX 1.0 – Prompt &amp; Play</h3><p class="entity-sub">AI / Hackathon · Completed</p></div></div><p class="entity-desc">Team Root_x collaboration with Sujeet. Prompt and Play project.</p><div class="chip-row"><span class="chip">Hackathon</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Team collaboration · Hackathon project</p></div>
+        <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">EchoForge</h3><p class="entity-sub">Audio / Spatial · Concept</p></div></div><p class="entity-desc">Audio and spatial landscape concept.</p><div class="chip-row"><span class="chip">Audio</span><span class="chip">Spatial</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> Audio spatial concept</p></div>
       </div>
     </section>
 
@@ -559,11 +556,11 @@
     <section id="page-achievements" class="page">
       <div class="page-hdr"><h2>Achievements</h2><button class="save-btn" onclick="openAchievementModal()"><i class="fa fa-plus"></i> Add Achievement</button></div>
       <div id="achievements-list">
-        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>CATACLYSM 2026</h3><p class="entity-sub">3rd place · 37,785 points · Team BitBr34kers · Jan 2026</p></div></div><p class="entity-desc">90+ teams participated. Scored 37,785 points.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">3rd place</span></div></div>
-        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>NotHackable 12H</h3><p class="entity-sub">5th place · 2,450 points · Team BitBr34kers · Feb 2026</p></div></div><p class="entity-desc">Solved 13/15 challenges. Scored 2,450 points.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">5th place</span></div></div>
-        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>NullOrigin CTF 2026</h3><p class="entity-sub">Rank #44 · 6,000+ participants · Team BitBr34kers · Mar 2026</p></div></div><p class="entity-desc">Ranked #44 out of 6,000+ participants.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">Rank #44</span></div></div>
-        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>L3m0n CTF Qualifiers</h3><p class="entity-sub">19th place · ~9,278 points · Team BitBr34kers · Apr 2026</p></div></div><p class="entity-desc">Approximately 9,278 points. Team BitBr34kers.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">19th place</span></div></div>
-        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>Christmas cybersecurity CTF</h3><p class="entity-sub">4th place · Team BitBr34kers · Dec 2025</p></div></div><p class="entity-desc">Holiday cybersecurity CTF. Team BitBr34kers.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">4th place</span></div></div>
+        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>L3m0n CTF Qualifiers</h3><p class="entity-sub">19th place · about 9,278 points · Team BitBr34kers · Apr 2026</p></div></div><p class="entity-desc">Qualifier round of L3m0n CTF.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">19th place</span></div></div>
+        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>NullOrigin CTF 2026</h3><p class="entity-sub">Rank #44 · 6,000+ participants · Team BitBr34kers · Mar 2026</p></div></div><p class="entity-desc">Placed in a field of more than 6,000 participants.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">Rank #44</span></div></div>
+        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>NotHackable 12H</h3><p class="entity-sub">5th place · 2,450 points · Team BitBr34kers · Feb 2026</p></div></div><p class="entity-desc">Solved 13 of 15 challenges in a 12-hour CTF.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">5th place</span></div></div>
+        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>CATACLYSM 2026</h3><p class="entity-sub">3rd place · 37,785 points · Team BitBr34kers · Jan 2026</p></div></div><p class="entity-desc">Capture the Flag competition with 90+ teams.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">3rd place</span></div></div>
+        <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>Christmas Cybersecurity CTF</h3><p class="entity-sub">4th place · Team BitBr34kers · Dec 2025</p></div></div><p class="entity-desc">Holiday-themed cybersecurity CTF.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">4th place</span></div></div>
       </div>
     </section>
 
@@ -610,10 +607,21 @@
   </main>
 </div>
 
-  </main>
-</div>
-
 <script src="js/app.js"></script>
+<script>
+/* Adds project skills once, through the existing skill form */
+document.querySelector('.nav-item[data-page="skills"]').addEventListener('click', () => setTimeout(() => {
+  if (localStorage.getItem('projectSkillsAdded')) return;
+  const list = document.getElementById('skills-list');
+  document.getElementById('skill-form').addEventListener('submit', e => e.preventDefault());
+  [['ESP32', 'Embedded Systems'], ['UART', 'Embedded Systems'], ['Sensor interfacing', 'Embedded Systems'], ['JavaScript', 'Software'], ['Node.js', 'Software'], ['Flask', 'Software'], ['Room', 'Software'], ['Gemini API', 'Software']].forEach(([name, cat]) => {
+    if (list.textContent.toLowerCase().includes(name.toLowerCase())) return;
+    document.getElementById('skill-name').value = name;
+    document.getElementById('skill-cat').value = cat;
+    document.getElementById('skill-form').requestSubmit();
+  });
+  if (list.textContent.trim()) if (list.textContent.trim()) localStorage.setItem('projectSkillsAdded', '1');
+}, 300));
+</script>
 </body>
 </html>
-

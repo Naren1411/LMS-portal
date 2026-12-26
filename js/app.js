@@ -18,10 +18,10 @@
   // CS5xx = Sem 5, CS6xx = Sem 6) — the same convention carried through the
   // Results tables, so a code alone tells you both the department and level.
   const SUBJECT_INFO = {
-    OS:   { code: 'CS601', dept: 'ECE', name: 'Operating Systems',           prof: 'Prof. A.K. Mishra',   units: 'Process Management, Memory Management, File Systems, I/O Systems, Deadlocks', ref: 'Silberschatz — Operating System Concepts', att: '85%' },
-    DBMS: { code: 'CS602', dept: 'ECE', name: 'Database Management Systems', prof: 'Prof. Sunita Verma',  units: 'ER Model, Relational Algebra, SQL, Normalization, Transactions', ref: 'Ramakrishnan — Database Management Systems', att: '72%' },
-    CN:   { code: 'CS603', dept: 'ECE', name: 'Computer Networks',           prof: 'Prof. R.P. Singh',    units: 'OSI Model, TCP/IP, Data Link Layer, Network Layer, Transport Layer', ref: 'Forouzan — Data Communications and Networking', att: '90%' },
-    SE:   { code: 'CS604', dept: 'ECE', name: 'Software Engineering',        prof: 'Prof. Meena Gupta',   units: 'SDLC, Agile, UML, Testing, Maintenance', ref: "Pressman — Software Engineering: A Practitioner's Approach", att: '88%' }
+    ES: { code: 'EC601', dept: 'ECE', name: 'Embedded Systems and IoT', prof: 'Prof. A.K. Mishra', units: 'ARM Cortex-M, GPIO and Timers, Interrupts, Serial Protocols, IoT', ref: 'Yiu — The Definitive Guide to ARM Cortex-M3', att: '85%' },
+    VLSI: { code: 'EC602', dept: 'ECE', name: 'VLSI Design', prof: 'Prof. Sunita Verma', units: 'MOS Transistors, CMOS Logic, Sequential Circuits, Arithmetic Blocks, Testing', ref: 'Weste and Harris — CMOS VLSI Design', att: '72%' },
+    WC: { code: 'EC603', dept: 'ECE', name: 'Wireless Communication', prof: 'Prof. R.P. Singh', units: 'Cellular Concept, Fading Channels, Modulation, Multiple Access, MIMO', ref: 'Rappaport — Wireless Communications', att: '90%' },
+    AMW: { code: 'EC604', dept: 'ECE', name: 'Antennas and Microwave Engineering', prof: 'Prof. Meena Gupta', units: 'Antenna Fundamentals, Arrays, Microwave Devices, Waveguides', ref: 'Balanis — Antenna Theory', att: '88%' }
   };
 
   const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
