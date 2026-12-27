@@ -500,7 +500,7 @@
 
     <!-- PROFILE -->
     <section id="page-profile" class="page">
-      <div class="page-hdr"><h2>My Profile</h2><button class="save-btn" id="save-profile-btn">Save Changes</button></div>
+      <div class="page-hdr"><h2>My Profile</h2></div>
       <div class="profile-hdr">
         <div class="profile-av">NP</div>
         <div>
@@ -536,7 +536,7 @@
 
 <!-- PROJECTS -->
     <section id="page-projects" class="page">
-      <div class="page-hdr"><h2>My Projects</h2><button class="save-btn" onclick="openProjectModal()"><i class="fa fa-plus"></i> Add Project</button></div>
+      <div class="page-hdr"><h2>My Projects</h2></div>
       <div id="projects-list">
         <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">STM32 Wireless Programmer</h3><p class="entity-sub">Embedded Systems · Working prototype</p></div></div><p class="entity-desc">STM32F103C8T6 Blue Pill + ESP32 DevKit. UART-based firmware programming via STM32 ROM bootloader. Firmware readback verification, CRC32 validation, custom bootloader and application memory layout, wireless firmware update through a web interface.</p><div class="chip-row"><span class="chip">STM32F103C8T6</span><span class="chip">ESP32</span><span class="chip">UART</span><span class="chip">Embedded C</span><span class="chip">CRC32</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> ROM bootloader communication · Readback verification · CRC32 validation · Custom memory layout · Wireless web update · PC13/LED testing</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
         <div class="entity-card grad-purple"><div class="entity-top"><div><h3 class="entity-title">Environmental Monitoring PCB</h3><p class="entity-sub">Hardware / PCB · In development</p></div></div><p class="entity-desc">ESP32 DevKit V1 with KiCad PCB design. PIR sensor initial testing. Environmental sensor integration planning.</p><div class="chip-row"><span class="chip">ESP32 DevKit V1</span><span class="chip">KiCad</span><span class="chip">PIR Sensor</span></div><p class="entity-desc" style="font-size:12px"><strong>Milestones:</strong> KiCad PCB design · PIR sensor testing · Environmental sensor integration planning</p><div class="entity-links"><a href="https://github.com/Naren1411" target="_blank"><i class="fa-brands fa-github"></i> Code</a></div></div>
@@ -554,7 +554,7 @@
 
     <!-- ACHIEVEMENTS -->
     <section id="page-achievements" class="page">
-      <div class="page-hdr"><h2>Achievements</h2><button class="save-btn" onclick="openAchievementModal()"><i class="fa fa-plus"></i> Add Achievement</button></div>
+      <div class="page-hdr"><h2>Achievements</h2></div>
       <div id="achievements-list">
         <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>L3m0n CTF Qualifiers</h3><p class="entity-sub">19th place · about 9,278 points · Team BitBr34kers · Apr 2026</p></div></div><p class="entity-desc">Qualifier round of L3m0n CTF.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">19th place</span></div></div>
         <div class="entity-card grad-pink"><div class="entity-top"><div><h3 class="entity-title"><i class="fa fa-medal" style="color:var(--gold-600);margin-right:7px"></i>NullOrigin CTF 2026</h3><p class="entity-sub">Rank #44 · 6,000+ participants · Team BitBr34kers · Mar 2026</p></div></div><p class="entity-desc">Placed in a field of more than 6,000 participants.</p><div class="chip-row"><span class="chip">CTF</span><span class="chip">Rank #44</span></div></div>
@@ -565,19 +565,11 @@
     </section>
 
     <!-- SKILLS -->
-    <section id="page-skills" class="page">
-      <div class="page-hdr"><h2>Technical Skills</h2></div>
-      <form id="skill-form" class="search-bar" style="max-width:520px;margin:0 auto 24px">
-        <input id="skill-name" class="edit-field" style="flex:1;text-align:left" placeholder="Add a skill (e.g. STM32)"/>
-        <input id="skill-cat" class="edit-field" style="flex:1;text-align:left" placeholder="Category (e.g. Embedded Systems)"/>
-        <button type="submit" class="login-btn" style="width:auto;padding:10px 18px">Add</button>
-      </form>
-      <div id="skills-list"></div>
-    </section>
+    <section id="page-skills" class="page"><div class="page-hdr"><h2>Technical Skills</h2></div><div id="skills-list"><div class="sg" data-c="Embedded Systems"><h4>Embedded Systems</h4><div class="chip-row"><span class="chip">STM32 (register-level + HAL)<button type="button" aria-label="Remove">×</button></span><span class="chip">ATmega328P<button type="button" aria-label="Remove">×</button></span><span class="chip">MPU-6050 / IMU sensing<button type="button" aria-label="Remove">×</button></span><span class="chip">FreeRTOS<button type="button" aria-label="Remove">×</button></span><span class="chip">Embedded C<button type="button" aria-label="Remove">×</button></span><span class="chip">ESP32<button type="button" aria-label="Remove">×</button></span><span class="chip">UART<button type="button" aria-label="Remove">×</button></span><span class="chip">Sensor interfacing<button type="button" aria-label="Remove">×</button></span></div></div><div class="sg" data-c="Hardware / PCB"><h4>Hardware / PCB</h4><div class="chip-row"><span class="chip">KiCad PCB Design<button type="button" aria-label="Remove">×</button></span><span class="chip">IoT System Design<button type="button" aria-label="Remove">×</button></span></div></div><div class="sg" data-c="Software"><h4>Software</h4><div class="chip-row"><span class="chip">Python<button type="button" aria-label="Remove">×</button></span><span class="chip">FastAPI<button type="button" aria-label="Remove">×</button></span><span class="chip">React + TypeScript<button type="button" aria-label="Remove">×</button></span><span class="chip">Kotlin / Jetpack Compose<button type="button" aria-label="Remove">×</button></span><span class="chip">JavaScript<button type="button" aria-label="Remove">×</button></span><span class="chip">Node.js<button type="button" aria-label="Remove">×</button></span><span class="chip">Flask<button type="button" aria-label="Remove">×</button></span><span class="chip">Room<button type="button" aria-label="Remove">×</button></span><span class="chip">Gemini API<button type="button" aria-label="Remove">×</button></span></div></div><div class="sg" data-c="Security"><h4>Security</h4><div class="chip-row"><span class="chip">CTF / Applied Cryptography<button type="button" aria-label="Remove">×</button></span><span class="chip">OSINT<button type="button" aria-label="Remove">×</button></span></div></div></div></section>
 
     <!-- ACTIVITIES -->
     <section id="page-activities" class="page">
-      <div class="page-hdr"><h2>Activities &amp; Workshops</h2><button class="save-btn" onclick="openActivityModal()"><i class="fa fa-plus"></i> Add Activity</button></div>
+      <div class="page-hdr"><h2>Activities &amp; Workshops</h2></div>
       <div id="activities-list"></div>
     </section>
 
@@ -590,16 +582,7 @@
     <!-- ADMIN -->
     <section id="page-admin" class="page">
       <div class="page-hdr"><h2>Admin Dashboard</h2><p style="opacity:.8;font-size:12.5px">Create and manage student accounts.</p></div>
-      <form id="admin-form" class="search-bar" style="max-width:900px;margin:0 auto 24px;flex-wrap:wrap">
-        <input id="admin-reg" class="edit-field" style="flex:1;min-width:140px;text-align:left" placeholder="Student ID (e.g. 24ECE002)"/>
-        <input id="admin-name" class="edit-field" style="flex:1;min-width:140px;text-align:left" placeholder="Full name"/>
-        <input id="admin-dept" class="edit-field" style="flex:1;min-width:140px;text-align:left" placeholder="Department"/>
-        <input id="admin-batch" class="edit-field" style="flex:1;min-width:110px;text-align:left" placeholder="Batch"/>
-        <input id="admin-sem" class="edit-field" style="flex:1;min-width:90px;text-align:left" placeholder="Semester"/>
-        <input id="admin-sec" class="edit-field" style="flex:1;min-width:90px;text-align:left" placeholder="Section"/>
-        <input id="admin-email" class="edit-field" style="flex:1;min-width:160px;text-align:left" placeholder="Email"/>
-        <button type="submit" class="login-btn" style="width:auto;padding:10px 18px">Create Student</button>
-      </form>
+      
       <div id="admin-students-list"></div>
       <div id="admin-manage-panel"></div>
     </section>
@@ -608,20 +591,5 @@
 </div>
 
 <script src="js/app.js"></script>
-<script>
-/* Adds project skills once, through the existing skill form */
-document.querySelector('.nav-item[data-page="skills"]').addEventListener('click', () => setTimeout(() => {
-  if (localStorage.getItem('projectSkillsAdded')) return;
-  const list = document.getElementById('skills-list');
-  document.getElementById('skill-form').addEventListener('submit', e => e.preventDefault());
-  [['ESP32', 'Embedded Systems'], ['UART', 'Embedded Systems'], ['Sensor interfacing', 'Embedded Systems'], ['JavaScript', 'Software'], ['Node.js', 'Software'], ['Flask', 'Software'], ['Room', 'Software'], ['Gemini API', 'Software']].forEach(([name, cat]) => {
-    if (list.textContent.toLowerCase().includes(name.toLowerCase())) return;
-    document.getElementById('skill-name').value = name;
-    document.getElementById('skill-cat').value = cat;
-    document.getElementById('skill-form').requestSubmit();
-  });
-  if (list.textContent.trim()) if (list.textContent.trim()) localStorage.setItem('projectSkillsAdded', '1');
-}, 300));
-</script>
 </body>
 </html>
