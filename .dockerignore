@@ -4,5 +4,4 @@ data/
 .git/
 .gitignore
 README.md
-scripts/
 *.md
