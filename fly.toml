@@ -22,8 +22,11 @@ primary_region = "sin"
   min_machines_running = 1
 
 [[checks]]
+  type = "http"
   name = "health"
-  http = { path = "/api/health", method = "GET" }
+  [checks.http]
+    path = "/api/health"
+    method = "GET"
   interval = "10s"
   timeout = "2s"
   restart_limit = 0
