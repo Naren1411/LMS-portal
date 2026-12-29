@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>SIET LMS · Student Portal</title>
-<meta name="description" content="Sri Institute of Engineering & Technology — student learning management portal: timetable, attendance, results, materials, assignments, notices and fees."/>
+<meta name="description" content="Sri Shakthi Institute of Engineering and Technology — student learning management portal: timetable, attendance, results, materials, assignments, notices and fees."/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23dc9a34'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%232a1a04' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -25,7 +25,7 @@
       <div class="crest-mark">S</div>
       <div class="crest-text">
         <strong>SIET LMS</strong>
-        <span>SRI INSTITUTE OF ENGG. &amp; TECHNOLOGY</span>
+        <span>Sri Shakthi Institute of Engineering and Technology</span>
       </div>
     </div>
     <div class="login-brand-mid">
@@ -37,7 +37,7 @@
         <div><strong>Est. 1998</strong><span>Founded</span></div>
       </div>
     </div>
-    <p class="brand-foot">© 2026 Sri Institute of Engineering &amp; Technology. All rights reserved.</p>
+    <p class="brand-foot">© 2026 Sri Shakthi Institute of Engineering and Technology. All rights reserved.</p>
   </section>
 
   <div class="login-panel">
@@ -76,7 +76,7 @@
     <button class="hamburger icon-btn" id="hamburger-btn" aria-label="Toggle menu"><i class="fa fa-bars"></i></button>
     <div class="logo">
       <div class="logo-icon-sm">S</div>
-      <div><strong>SIET LMS</strong><span>Sri Institute of Engg. &amp; Technology</span></div>
+      <div><strong>SIET LMS</strong><span>Sri Shakthi Institute of Engineering and Technology</span></div>
     </div>
   </div>
   <div class="right">
@@ -118,7 +118,8 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <span class="modal-close" id="modal-close-btn"><i class="fa fa-times"></i></span>
     <h3 id="modal-title"></h3>
-    <div id="modal-body">
+    <div id="modal-body"></div>
+    <div id="crud-forms">
       <form id="project-form" style="display:none">
         <input type="hidden" id="pid"/>
         <div class="field"><label>Project Title</label><input id="p-title" class="edit-field" style="width:100%;text-align:left" placeholder="e.g. STM32 Wireless Programmer"/></div>
@@ -156,13 +157,20 @@
         <div class="field"><label>Image URL</label><input id="act-image" class="edit-field" style="width:100%;text-align:left" placeholder="https://..."/></div>
         <div class="field"><label>Document URL</label><input id="act-docs" class="edit-field" style="width:100%;text-align:left" placeholder="https://..."/></div>
       </form>
+
+      <form id="skill-form" style="display:none">
+        <input type="hidden" id="skid"/>
+        <div class="field"><label>Skill Name</label><input id="sk-name" class="edit-field" style="width:100%;text-align:left" placeholder="e.g. STM32 (register-level + HAL)"/></div>
+        <div class="field"><label>Category</label><input id="sk-category" class="edit-field" style="width:100%;text-align:left" placeholder="e.g. Embedded Systems"/></div>
+      </form>
     </div>
-  </div>
-  <div class="modal-actions">
-    <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
-    <button type="submit" form="project-form" class="save-btn" id="modal-save-project" style="display:none">Save Project</button>
-    <button type="submit" form="achievement-form" class="save-btn" id="modal-save-achievement" style="display:none">Save Achievement</button>
-    <button type="submit" form="activity-form" class="save-btn" id="modal-save-activity" style="display:none">Save Activity</button>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button type="submit" form="project-form" class="save-btn" id="modal-save-project" style="display:none">Save Project</button>
+      <button type="submit" form="achievement-form" class="save-btn" id="modal-save-achievement" style="display:none">Save Achievement</button>
+      <button type="submit" form="activity-form" class="save-btn" id="modal-save-activity" style="display:none">Save Activity</button>
+      <button type="submit" form="skill-form" class="save-btn" id="modal-save-skill" style="display:none">Save Skill</button>
+    </div>
   </div>
 </div>
 
@@ -502,34 +510,35 @@
     <section id="page-profile" class="page">
       <div class="page-hdr"><h2>My Profile</h2></div>
       <div class="profile-hdr">
-        <div class="profile-av">NP</div>
+        <div class="profile-av" id="pf-avatar">NP</div>
         <div>
-          <h2 style="font-family:var(--font-display);font-size:20px;font-weight:600">Narendhira Prasath</h2>
-          <p style="font-size:12.5px;opacity:.85;margin-top:4px">Register No. 24ECE001 &nbsp;·&nbsp; B.Tech ECE — Section B</p>
-          <p style="font-size:12.5px;opacity:.7">narendhira.prasath@siet.ac.in</p>
+          <h2 id="pf-name-display" style="font-family:var(--font-display);font-size:20px;font-weight:600">—</h2>
+          <p id="pf-regline" style="font-size:12.5px;opacity:.85;margin-top:4px">—</p>
+          <p id="pf-emailline" style="font-size:12.5px;opacity:.7">—</p>
         </div>
       </div>
       <div class="profile-grid">
         <div class="card">
-          <div class="card-hdr"><h3>Personal Details</h3></div>
+          <div class="card-hdr"><h3>Personal Details</h3><button type="button" class="link" id="save-profile-btn">Save</button></div>
+          <div class="info-row"><label for="pf-name">Full Name</label><input class="edit-field" id="pf-name" value=""/></div>
           <div class="info-row"><label for="pf-father">Father's Name</label><input class="edit-field" id="pf-father" value=""/></div>
           <div class="info-row"><label for="pf-mother">Mother's Name</label><input class="edit-field" id="pf-mother" value=""/></div>
           <div class="info-row"><label for="pf-dob">Date of Birth</label><input class="edit-field" id="pf-dob" value=""/></div>
-          <div class="info-row"><label>Gender</label><span>Male</span></div>
+          <div class="info-row"><label for="pf-gender">Gender</label><input class="edit-field" id="pf-gender" value=""/></div>
           <div class="info-row"><label for="pf-mobile">Mobile</label><input class="edit-field" id="pf-mobile" value=""/></div>
           <div class="info-row"><label for="pf-addr">Address</label><input class="edit-field" id="pf-addr" value=""/></div>
-          <div class="info-row"><label for="pf-email">Email</label><input class="edit-field" id="pf-email" value="narendhira.prasath@siet.ac.in"/></div>
+          <div class="info-row"><label for="pf-email">Email</label><input class="edit-field" id="pf-email" value=""/></div>
         </div>
         <div class="card">
-          <div class="card-hdr"><h3>Academic Details</h3></div>
-          <div class="info-row"><label>Programme</label><span>B.Tech</span></div>
-          <div class="info-row"><label>Branch</label><span>Electronics &amp; Communication Engineering</span></div>
-          <div class="info-row"><label>Batch</label><span>2024 – 2026</span></div>
-          <div class="info-row"><label>Current Semester</label><span>6</span></div>
-          <div class="info-row"><label>Section</label><span>B</span></div>
-          <div class="info-row"><label>CGPA</label><span>8.2 / 10</span></div>
-          <div class="info-row"><label>Faculty Advisor</label><span>Prof. A.K. Mishra</span></div>
-          <div class="info-row"><label>Enrollment Status</label><span class="badge b-green">Active</span></div>
+          <div class="card-hdr"><h3>Academic Details</h3><span style="font-size:11px;color:var(--text-faint)">Set by admin</span></div>
+          <div class="info-row"><label>Register No.</label><span id="pf-regno-view">—</span></div>
+          <div class="info-row"><label>Branch</label><span id="pf-dept-view">—</span></div>
+          <div class="info-row"><label>Batch</label><span id="pf-batch-view">—</span></div>
+          <div class="info-row"><label>Current Semester</label><span id="pf-sem-view">—</span></div>
+          <div class="info-row"><label>Section</label><span id="pf-section-view">—</span></div>
+          <div class="info-row"><label>CGPA</label><span id="pf-cgpa-view">—</span></div>
+          <div class="info-row"><label>Faculty Advisor</label><span id="pf-advisor-view">—</span></div>
+          <div class="info-row"><label>Enrollment Status</label><span id="pf-status-view" class="badge b-green">Active</span></div>
         </div>
       </div>
     </section>

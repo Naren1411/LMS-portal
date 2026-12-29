@@ -6,11 +6,27 @@ primary_region = "sin"
 
 [env]
   PORT = "8080"
-  DB_PATH = "/app/data/siet.db"
+  NODE_ENV = "production"
+  DB_PATH = "/data/siet.db"
+  UPLOAD_DIR = "/data/uploads"
+
+[mounts]
+  source = "siet_data"
+  destination = "/data"
 
 [http_service]
   internal_port = 8080
   force_https = true
   auto_stop_machines = true
   auto_start_machines = true
-  min_machines_running = 0
+  min_machines_running = 1
+
+[[checks]]
+  name = "health"
+  http = "/api/health"
+  interval = "10s"
+  timeout = "2s"
+  restart_limit = 0
+
+[processes]
+  app = "sh -c mkdir -p /data && node db/init.js && node server.js"
