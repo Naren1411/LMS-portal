@@ -23,7 +23,7 @@ primary_region = "sin"
 
 [[checks]]
   name = "health"
-  http = "/api/health"
+  http = { path = "/api/health", method = "GET" }
   interval = "10s"
   timeout = "2s"
   restart_limit = 0
