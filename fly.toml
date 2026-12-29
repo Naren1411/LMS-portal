@@ -31,5 +31,3 @@ primary_region = "sin"
   timeout = "2s"
   restart_limit = 0
 
-[processes]
-  app = "sh -c mkdir -p /data && node db/init.js && node server.js"
