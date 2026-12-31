@@ -41,11 +41,12 @@
     if (getCookie('csrf_token')) return;
     try { await api('GET', '/api/csrf-token'); } catch (e) { /* ignore */ }
   }
-  window.__api = api; // used by the change-requests / certificates modules below
+  window.__api = api;
 
   let ME = null;
   let PROJECTS = [], ACHIEVEMENTS = [], ACTIVITIES = [], SKILLS = [];
   let ADMIN_STUDENTS = [];
+  let SUBJECTS = [], FACULTY = [];
 
   /* =========================================================================
      Toast
@@ -184,12 +185,19 @@
     else if (name === 'achievements') loadAchievements();
     else if (name === 'skills') loadSkills();
     else if (name === 'activities') loadActivities();
+    else if (name === 'timetable') loadTimetable();
+    else if (name === 'attendance') loadAttendance();
+    else if (name === 'results') loadResults();
+    else if (name === 'materials') loadMaterials();
+    else if (name === 'assignments') loadAssignments();
+    else if (name === 'notices') loadNotices();
+    else if (name === 'fees') loadFees();
     else if (name === 'students') loadDirectory();
-    else if (name === 'admin' && ME.role === 'admin') loadAdminStudents();
+    else if (name === 'admin' && ME.role === 'admin') loadAdminDashboard();
   }
 
   /* =========================================================================
-     Notifications panel / user dropdown / mobile sidebar (unchanged UI chrome)
+     Notifications panel / user dropdown / mobile sidebar
      ========================================================================= */
   function toggleNotif() {
     const panel = $('#notif-panel');
@@ -210,9 +218,7 @@
   function closeSidebar() { $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); }
 
   /* =========================================================================
-     Modal (modal-body is for read-only info popups; crud-forms holds the
-     persistent Project/Achievement/Activity/Skill forms so one never wipes
-     out the other)
+     Modal
      ========================================================================= */
   function openModal(title, bodyHtml) {
     $$('#crud-forms form').forEach(f => f.style.display = 'none');
@@ -235,7 +241,7 @@
     $('#modal').classList.remove('open');
     document.body.style.overflow = '';
   }
-  window.closeModal = closeModal; // the Cancel button uses an inline onclick
+  window.closeModal = closeModal;
 
   function openSubjectModal(subjectKey) {
     const s = SUBJECT_INFO[subjectKey];
@@ -374,6 +380,426 @@
         card.remove();
       } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
     });
+  }
+
+  /* =========================================================================
+     Timetable (real API)
+     ========================================================================= */
+  const DAY_ORDER = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  async function loadTimetable() {
+    try {
+      const rows = await api('GET', '/api/timetable');
+      const table = $('#tt-table');
+      const byDay = {};
+      rows.forEach(r => { (byDay[r.day_of_week] = byDay[r.day_of_week] || []).push(r); });
+      let html = '<thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Faculty</th><th>Room</th></tr></thead><tbody>';
+      DAY_ORDER.forEach(day => {
+        const periods = (byDay[day] || []).sort((a, b) => a.start_time.localeCompare(b.start_time));
+        if (periods.length === 0) {
+          html += '<tr><td>' + esc(day) + '</td><td colspan="4" style="color:var(--text-faint)">No periods scheduled</td></tr>';
+          return;
+        }
+        periods.forEach((p, i) => {
+          html += '<tr>' +
+            (i === 0 ? '<td rowspan="' + periods.length + '">' + esc(day) + '</td>' : '') +
+            '<td>' + esc(p.start_time) + ' – ' + esc(p.end_time) + '</td>' +
+            '<td>' + esc(p.subject_name || '—') + ' <span class="mono" style="font-size:11px;color:var(--text-faint)">(' + esc(p.subject_code || '') + ')</span></td>' +
+            '<td>' + esc(p.faculty_name || '—') + '</td>' +
+            '<td>' + esc(p.room || '—') + '</td>' +
+            '</tr>';
+        });
+      });
+      html += '</tbody>';
+      table.innerHTML = html;
+    } catch (e) { showToast('Could not load timetable'); }
+  }
+  async function loadSubjectsForTT() {
+    try {
+      SUBJECTS = await api('GET', '/api/subjects');
+      const sel = $('#tt-subject');
+      sel.innerHTML = SUBJECTS.map(s => '<option value="' + s.id + '">' + esc(s.name) + ' (' + esc(s.code || '') + ')</option>').join('');
+    } catch (e) { /* ignore */ }
+  }
+  async function handleTimetableAdd() {
+    const subject_id = Number($('#tt-subject').value);
+    const day_of_week = $('#tt-day').value;
+    const start_time = $('#tt-start').value;
+    const end_time = $('#tt-end').value;
+    const room = $('#tt-room').value.trim();
+    if (!subject_id || !day_of_week || !start_time || !end_time) { showToast('Missing fields'); return; }
+    try {
+      await api('POST', '/api/timetable', { subject_id, day_of_week, start_time, end_time, room });
+      showToast('<i class="fa fa-circle-check"></i> Period added');
+      $('#tt-subject').value = ''; $('#tt-start').value = ''; $('#tt-end').value = ''; $('#tt-room').value = '';
+      loadTimetable();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+  }
+  async function handleTimetableDelete(id) {
+    if (!confirm('Delete this period?')) return;
+    try {
+      await api('DELETE', '/api/timetable/' + id);
+      showToast('Period deleted');
+      loadTimetable();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+  }
+
+  /* =========================================================================
+     Attendance (real API)
+     ========================================================================= */
+  async function loadAttendance() {
+    try {
+      const data = await api('GET', '/api/attendance');
+      const records = data.records || [];
+      const summary = data.summary || [];
+      const grid = $('#att-grid');
+      let html = '';
+      summary.forEach(s => {
+        const pct = s.total > 0 ? Math.round((s.present / s.total) * 100) : 0;
+        const ringColor = pct >= 75 ? 'var(--green-600)' : pct >= 60 ? 'var(--amber-600)' : 'var(--red-600)';
+        html +=
+          '<div class="att-card">' +
+          '<div class="att-nm">' + esc(s.subject_name) + '</div>' +
+          '<div class="att-ring" style="--pct:' + pct + ';--ring-color:' + ringColor + '">' +
+          '<div class="att-ring-inner"><div class="att-pct">' + pct + '%</div><div class="att-lbl">Attendance</div></div></div>' +
+          '<div class="att-detail">' + s.present + '/' + s.total + ' classes</div>' +
+          '</div>';
+      });
+      grid.innerHTML = html || '<p class="ph">No attendance records.</p>';
+
+      const tbody = $('#att-records-table');
+      if (records.length) {
+        tbody.innerHTML = '<thead><tr><th>Date</th><th>Subject</th><th>Status</th></tr></thead><tbody>' +
+          records.map(r => '<tr><td>' + esc(r.date) + '</td><td>' + esc(r.subject_name) + '</td><td><span class="badge ' + (r.status === 'present' ? 'b-green' : 'b-red') + '">' + esc(r.status) + '</span></td></tr>').join('') +
+          '</tbody>';
+      } else {
+        tbody.innerHTML = '<p class="ph">No records.</p>';
+      }
+    } catch (e) { showToast('Could not load attendance'); }
+  }
+  async function loadSubjectsForAttendance() {
+    try {
+      const subs = await api('GET', '/api/subjects');
+      const sel = $('#att-mark-subject');
+      sel.innerHTML = subs.map(s => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('');
+    } catch (e) { /* ignore */ }
+  }
+  async function handleAttendanceLoadRoster() {
+    const subject_id = Number($('#att-mark-subject').value);
+    const date = $('#att-mark-date').value;
+    if (!subject_id || !date) { showToast('Select subject and date'); return; }
+    try {
+      const rows = await api('GET', '/api/attendance?subject_id=' + subject_id + '&date=' + encodeURIComponent(date));
+      const roster = $('#att-roster');
+      const students = await api('GET', '/api/students');
+      let html = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Student</th><th>Reg No.</th><th>Status</th></tr></thead><tbody>';
+      (students || []).forEach(s => {
+        const existing = rows.records.find(r => r.student_id === s.id);
+        html += '<tr>' +
+          '<td>' + esc(s.name) + '</td>' +
+          '<td class="mono">' + esc(s.reg_no) + '</td>' +
+          '<td><select class="edit-field" data-student="' + s.id + '" style="width:100%">' +
+          '<option value="present" ' + (existing && existing.status === 'present' ? 'selected' : '') + '>Present</option>' +
+          '<option value="absent" ' + (existing && existing.status === 'absent' ? 'selected' : '') + '>Absent</option>' +
+          '<option value="leave" ' + (existing && existing.status === 'leave' ? 'selected' : '') + '>Leave</option>' +
+          '</select></td></tr>';
+      });
+      html += '</tbody></table></div><button class="save-btn" type="button" id="att-save-btn" style="margin-top:12px">Save Attendance</button>';
+      roster.innerHTML = html;
+      $('#att-save-btn').addEventListener('click', async () => {
+        const records = [];
+        $$('[data-student]').forEach(sel => {
+          records.push({ student_id: Number(sel.dataset.student), status: sel.value });
+        });
+        try {
+          await api('POST', '/api/attendance/bulk', { subject_id, date, records });
+          showToast('<i class="fa fa-circle-check"></i> Attendance saved');
+          loadAttendance();
+        } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+      });
+    } catch (e) { showToast('Could not load roster'); }
+  }
+
+  /* =========================================================================
+     Results (real API)
+     ========================================================================= */
+  async function loadResults() {
+    try {
+      const rows = await api('GET', '/api/results');
+      const table = $('#results-table');
+      if (rows.length) {
+        table.innerHTML = '<thead><tr><th>Subject</th><th>Exam Type</th><th>Marks</th><th>Max</th><th>Grade</th></tr></thead><tbody>' +
+          rows.map(r => '<tr><td>' + esc(r.subject_name) + '</td><td>' + esc(r.exam_type) + '</td><td>' + (r.marks != null ? r.marks : '—') + '</td><td>' + (r.max_marks != null ? r.max_marks : '—') + '</td><td>' + esc(r.grade || '—') + '</td></tr>').join('') +
+          '</tbody>';
+      } else {
+        table.innerHTML = '<p class="ph">No results yet.</p>';
+      }
+    } catch (e) { showToast('Could not load results'); }
+  }
+  async function loadSubjectsForResults() {
+    try {
+      const subs = await api('GET', '/api/subjects');
+      const sel = $('#res-subject');
+      sel.innerHTML = subs.map(s => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('');
+    } catch (e) { /* ignore */ }
+  }
+  async function loadStudentsForResults() {
+    try {
+      const students = await api('GET', '/api/students');
+      const sel = $('#res-student');
+      sel.innerHTML = (students || []).map(s => '<option value="' + s.id + '">' + esc(s.name) + ' (' + esc(s.reg_no) + ')</option>').join('');
+    } catch (e) { /* ignore */ }
+  }
+  async function handleResultsAdd() {
+    const subject_id = Number($('#res-subject').value);
+    const student_id = Number($('#res-student').value);
+    const exam_type = $('#res-exam').value.trim();
+    const marks = $('#res-marks').value;
+    const max_marks = $('#res-max').value;
+    const grade = $('#res-grade').value.trim();
+    if (!subject_id || !student_id || !exam_type) { showToast('Missing fields'); return; }
+    try {
+      await api('POST', '/api/results', { subject_id, student_id, exam_type, marks: marks ? Number(marks) : null, max_marks: max_marks ? Number(max_marks) : null, grade });
+      showToast('<i class="fa fa-circle-check"></i> Result added');
+      loadResults();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+  }
+  async function handleResultsDelete(id) {
+    if (!confirm('Delete this result?')) return;
+    try {
+      await api('DELETE', '/api/results/' + id);
+      showToast('Result deleted');
+      loadResults();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+  }
+
+  /* =========================================================================
+     Materials (real API)
+     ========================================================================= */
+  async function loadMaterials() {
+    try {
+      const rows = await api('GET', '/api/materials');
+      const grid = $('#mat-grid');
+      let html = '';
+      rows.forEach(m => {
+        const icon = m.url.endsWith('.pdf') ? 'fa-file-pdf' : m.url.match(/\.(jpg|png)$/i) ? 'fa-file-image' : 'fa-file';
+        const iconColor = m.url.endsWith('.pdf') ? 'var(--red-600)' : m.url.match(/\.(jpg|png)$/i) ? 'var(--green-600)' : 'var(--ink-600)';
+        html +=
+          '<div class="mat-card" data-subj="all" data-name="' + esc(m.title) + '">' +
+          '<div class="mat-ico" style="color:' + iconColor + '"><i class="fa ' + icon + '"></i></div>' +
+          '<div class="mat-nm">' + esc(m.title) + '</div>' +
+          '<div class="mat-meta">' + esc(m.subject_name || 'General') + ' · ' + esc(new Date(m.created_at || Date.now()).toLocaleDateString()) + '</div>' +
+          '<div class="mat-dl"><i class="fa fa-download"></i> Download</div>' +
+          '</div>';
+      });
+      grid.innerHTML = html || '<p class="ph">No materials yet.</p>';
+      // populate subject tabs
+      const tabs = $('#subj-tabs');
+      const cats = ['all', ...new Set(rows.map(m => m.subject_name).filter(Boolean))];
+      tabs.innerHTML = cats.map(c => '<button class="subj-tab ' + (c === 'all' ? 'active' : '') + '" data-subj="' + esc(c) + '">' + esc(c) + '</button>').join('');
+      $$('#subj-tabs .subj-tab').forEach(t => t.addEventListener('click', () => setMaterialsTab(t)));
+      filterMaterials();
+    } catch (e) { showToast('Could not load materials'); }
+  }
+  async function loadSubjectsForMaterials() {
+    try {
+      const subs = await api('GET', '/api/subjects');
+      const sel = $('#mat-subject');
+      sel.innerHTML = subs.map(s => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('');
+    } catch (e) { /* ignore */ }
+  }
+  async function handleMaterialUpload() {
+    const subject_id = Number($('#mat-subject').value);
+    const title = $('#mat-title').value.trim();
+    const desc = $('#mat-desc').value.trim();
+    const file = $('#mat-file').files[0];
+    if (!subject_id || !title) { showToast('Subject and title required'); return; }
+    if (!file) { showToast('Select a file'); return; }
+    const form = new FormData();
+    form.append('file', file);
+    form.append('subject_id', subject_id);
+    form.append('title', title);
+    form.append('description', desc);
+    try {
+      await api('POST', '/api/materials/upload', form);
+      showToast('<i class="fa fa-circle-check"></i> Material uploaded');
+      $('#mat-subject').value = ''; $('#mat-title').value = ''; $('#mat-desc').value = ''; $('#mat-file').value = '';
+      loadMaterials();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+  }
+  async function handleMaterialDelete(id) {
+    if (!confirm('Delete this material?')) return;
+    try {
+      await api('DELETE', '/api/materials/' + id);
+      showToast('Material deleted');
+      loadMaterials();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+  }
+
+  /* =========================================================================
+     Assignments (real API)
+     ========================================================================= */
+  async function loadAssignments() {
+    try {
+      const rows = await api('GET', '/api/assignments');
+      const list = $('#asgn-list');
+      let html = '';
+      rows.forEach(a => {
+        const sub = a.my_submission;
+        html +=
+          '<div class="asgn-card' + (sub ? ' done' : '') + '" id="asgn-' + a.id + '">' +
+          '<div class="asgn-top"><div><div class="asgn-title">' + esc(a.title) + '</div><div class="asgn-sub">' + esc(a.subject_name) + (a.due_date ? ' · Due ' + esc(a.due_date) : '') + '</div></div></div>' +
+          '<div class="asgn-body">' + esc(a.description || '') + '</div>' +
+          '<div class="asgn-footer">' +
+          (sub ? '<div class="grade-line"><i class="fa fa-circle-check"></i> Submitted</div>' : '<button class="submit-btn" data-asgn="' + a.id + '">Submit</button>') +
+          '</div></div>';
+      });
+      list.innerHTML = html || '<p class="ph">No assignments.</p>';
+    } catch (e) { showToast('Could not load assignments'); }
+  }
+  async function loadSubjectsForAssignments() {
+    try {
+      const subs = await api('GET', '/api/subjects');
+      const sel = $('#asgn-subject');
+      sel.innerHTML = subs.map(s => '<option value="' + s.id + '">' + esc(s.name) + '</option>').join('');
+    } catch (e) { /* ignore */ }
+  }
+  async function handleAssignmentCreate() {
+    const subject_id = Number($('#asgn-subject').value);
+    const title = $('#asgn-title').value.trim();
+    const desc = $('#asgn-desc').value.trim();
+    const due = $('#asgn-due').value;
+    if (!subject_id || !title) { showToast('Missing fields'); return; }
+    try {
+      await api('POST', '/api/assignments', { subject_id, title, description: desc, due_date: due });
+      showToast('<i class="fa fa-circle-check"></i> Assignment created');
+      $('#asgn-subject').value = ''; $('#asgn-title').value = ''; $('#asgn-desc').value = ''; $('#asgn-due').value = '';
+      loadAssignments();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+  }
+  async function handleAssignmentDelete(id) {
+    if (!confirm('Delete this assignment?')) return;
+    try {
+      await api('DELETE', '/api/assignments/' + id);
+      showToast('Assignment deleted');
+      loadAssignments();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+  }
+  async function handleAssignmentSubmit(id) {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.pdf,.jpg,.jpeg,.png';
+    input.onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const form = new FormData();
+      form.append('file', file);
+      try {
+        await api('POST', '/api/assignments/' + id + '/submit', form);
+        showToast('<i class="fa fa-circle-check"></i> Submitted');
+        loadAssignments();
+      } catch (ex) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(ex.message)); }
+    };
+    input.click();
+  }
+
+  /* =========================================================================
+     Notices (real API)
+     ========================================================================= */
+  async function loadNotices() {
+    try {
+      const rows = await api('GET', '/api/notices');
+      const list = $('#notice-list');
+      let html = '';
+      rows.forEach(n => {
+        html +=
+          '<div class="notice-full' + (n.audience === 'urgent' ? ' urg' : '') + '" data-notice>' +
+          '<h3>' + esc(n.title) + '<span class="notice-arrow"><i class="fa fa-chevron-down"></i></span></h3>' +
+          '<div class="notice-body">' + esc(n.body || '') + '</div>' +
+          '<div class="notice-meta">' + esc(n.author_name || 'Admin') + ' · ' + esc(new Date(n.created_at || Date.now()).toLocaleDateString()) + '</div>' +
+          '</div>';
+      });
+      list.innerHTML = html || '<p class="ph">No notices.</p>';
+      $$('[data-notice]').forEach(el => el.addEventListener('click', () => toggleNotice(el)));
+    } catch (e) { showToast('Could not load notices'); }
+  }
+  async function handleNoticePost() {
+    const title = $('#notice-title').value.trim();
+    const body = $('#notice-body').value.trim();
+    if (!title) { showToast('Title required'); return; }
+    try {
+      await api('POST', '/api/notices', { title, body });
+      showToast('<i class="fa fa-circle-check"></i> Notice posted');
+      $('#notice-title').value = ''; $('#notice-body').value = '';
+      loadNotices();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+  }
+  async function handleNoticeDelete(id) {
+    if (!confirm('Delete this notice?')) return;
+    try {
+      await api('DELETE', '/api/notices/' + id);
+      showToast('Notice deleted');
+      loadNotices();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+  }
+
+  /* =========================================================================
+     Fees (real API)
+     ========================================================================= */
+  async function loadFees() {
+    try {
+      const rows = await api('GET', '/api/fees');
+      const sum = $('#fee-sum');
+      let total = 0, paid = 0, pending = 0;
+      rows.forEach(f => { total += Number(f.amount || 0); if (f.status === 'Paid') paid += Number(f.amount || 0); else pending += Number(f.amount || 0); });
+      sum.innerHTML =
+        '<div class="fee-item"><div class="fee-amount">' + total.toFixed(0) + '</div><div class="fee-desc">Total Due</div></div>' +
+        '<div class="fee-item"><div class="fee-amount" style="color:var(--green-600)">' + paid.toFixed(0) + '</div><div class="fee-desc">Paid</div></div>' +
+        '<div class="fee-item"><div class="fee-amount" style="color:var(--red-600)">' + pending.toFixed(0) + '</div><div class="fee-desc">Pending</div></div>';
+      const tbody = $('#fee-history-table');
+      if (rows.length) {
+        tbody.innerHTML = '<thead><tr><th>Description</th><th>Amount</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+          rows.map(f => '<tr><td>' + esc(f.description) + '</td><td>' + Number(f.amount || 0).toFixed(0) + '</td><td>' + esc(f.due_date || '—') + '</td><td><span class="badge ' + (f.status === 'Paid' ? 'b-green' : 'b-orange') + '">' + esc(f.status) + '</span></td><td>' + (f.status !== 'Paid' && ME.role === 'student' ? '<button class="pay-btn" data-fee="' + f.id + '">Pay</button>' : f.status === 'Paid' ? '<span class="badge b-green">Paid</span>' : '—') + '</td></tr>').join('') +
+          '</tbody>';
+      } else {
+        tbody.innerHTML = '<p class="ph">No fee records.</p>';
+      }
+      $$('.pay-btn').forEach(btn => btn.addEventListener('click', async () => {
+        const id = Number(btn.dataset.fee);
+        try {
+          await api('POST', '/api/fees/' + id + '/pay');
+          showToast('<i class="fa fa-circle-check"></i> Paid');
+          loadFees();
+        } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+      }));
+    } catch (e) { showToast('Could not load fees'); }
+  }
+  async function loadStudentsForFees() {
+    try {
+      const students = await api('GET', '/api/students');
+      const sel = $('#fee-student');
+      sel.innerHTML = (students || []).map(s => '<option value="' + s.id + '">' + esc(s.name) + ' (' + esc(s.reg_no) + ')</option>').join('');
+    } catch (e) { /* ignore */ }
+  }
+  async function handleFeeCreate() {
+    const student_id = Number($('#fee-student').value);
+    const desc = $('#fee-desc').value.trim();
+    const amount = $('#fee-amount').value;
+    const due = $('#fee-due').value;
+    if (!student_id || !desc || !amount) { showToast('Missing fields'); return; }
+    try {
+      await api('POST', '/api/fees', { student_id, description: desc, amount: Number(amount), due_date: due });
+      showToast('<i class="fa fa-circle-check"></i> Fee created');
+      $('#fee-student').value = ''; $('#fee-desc').value = ''; $('#fee-amount').value = ''; $('#fee-due').value = '';
+      loadFees();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+  }
+  async function handleFeeDelete(id) {
+    if (!confirm('Delete this fee entry?')) return;
+    try {
+      await api('DELETE', '/api/fees/' + id);
+      showToast('Fee deleted');
+      loadFees();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
   }
 
   /* =========================================================================
@@ -548,8 +974,13 @@
   }
 
   /* =========================================================================
-     Admin — student accounts
+     Admin dashboard
      ========================================================================= */
+  async function loadAdminDashboard() {
+    await loadAdminStudents();
+    await loadAdminFaculty();
+    await loadAdminSubjects();
+  }
   async function loadAdminStudents() {
     try { ADMIN_STUDENTS = await api('GET', '/api/admin/students'); } catch (e) { showToast('Could not load students'); return; }
     const rows = ADMIN_STUDENTS.map(s =>
@@ -629,60 +1060,95 @@
       } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
     });
   }
-
-  /* =========================================================================
-     Dashboard calendar — built from real Date math so weekdays always line up
-     ========================================================================= */
-  const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const now = new Date();
-  const TODAY = { year: now.getFullYear(), month: now.getMonth(), day: now.getDate() };
-  const EVENT_DAYS = {};
-  const calState = { calendar: { year: TODAY.year, month: TODAY.month } };
-  function buildCalendar() {
-    const { year, month } = calState.calendar;
-    const firstWeekday = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const daysInPrevMonth = new Date(year, month, 0).getDate();
-    const events = EVENT_DAYS[year + '-' + month] || [];
-    let html = '<div class="cal-month-nav">' +
-      '<button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month"><i class="fa fa-chevron-left"></i></button>' +
-      '<span>' + MONTH_NAMES[month] + ' ' + year + '</span>' +
-      '<button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month"><i class="fa fa-chevron-right"></i></button>' +
-      '</div><div class="cal-grid">';
-    ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].forEach(d => { html += '<div class="cal-day-hdr">' + d + '</div>'; });
-    for (let i = firstWeekday - 1; i >= 0; i--) html += '<div class="cal-day other-month">' + (daysInPrevMonth - i) + '</div>';
-    for (let d = 1; d <= daysInMonth; d++) {
-      let cls = 'cal-day';
-      if (year === TODAY.year && month === TODAY.month && d === TODAY.day) cls += ' today';
-      if (events.includes(d)) cls += ' has-event';
-      html += '<div class="' + cls + '">' + d + '</div>';
-    }
-    const cellsSoFar = firstWeekday + daysInMonth;
-    const trailing = (7 - (cellsSoFar % 7)) % 7;
-    for (let d = 1; d <= trailing; d++) html += '<div class="cal-day other-month">' + d + '</div>';
-    html += '</div>';
-    const cal = $('#mini-cal');
-    if (!cal) return;
-    cal.innerHTML = html;
-    $('#cal-title').textContent = MONTH_NAMES[month] + ' ' + year;
-    $('#cal-prev').addEventListener('click', () => shiftCalendar(-1));
-    $('#cal-next').addEventListener('click', () => shiftCalendar(1));
+  async function loadAdminFaculty() {
+    try {
+      const res = await api('GET', '/api/admin/faculty');
+      FACULTY = res;
+      const list = $('#admin-faculty-list');
+      let html = '';
+      res.forEach(f => {
+        html +=
+          '<div class="sr" style="cursor:default"><div><strong>' + esc(f.name) + '</strong><span style="margin-left:8px;color:var(--text-faint)">' + esc(f.reg_no) + ' · ' + esc(f.department || '') +
+          (f.is_active ? '' : ' · <span class="badge b-red">Deactivated</span>') + '</span></div>' +
+          '<div style="margin-top:6px;font-size:12px;color:var(--text-muted)"><strong>Capabilities:</strong> ' + (f.capabilities || []).join(', ') || 'none' +
+          ' &nbsp;·&nbsp; <strong>Subjects:</strong> ' + (f.subjects || []).map(s => esc(s.name || s.code || '')).join(', ') || 'none' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;margin-top:8px">' +
+          '<button class="ab" type="button" data-toggle-faculty="' + f.id + '">' + (f.is_active ? 'Deactivate' : 'Activate') + '</button>' +
+          '</div></div>';
+      });
+      list.innerHTML =
+        '<form id="add-faculty-form" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">' +
+        '<input id="fac-name" placeholder="Full name" required style="padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text)"/>' +
+        '<input id="fac-regno" placeholder="Staff number" required style="padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text)"/>' +
+        '<input id="fac-email" placeholder="Email (optional)" style="padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text)"/>' +
+        '<input id="fac-dept" placeholder="Department (default ECE)" style="padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text)"/>' +
+        '<button class="ab" type="submit">+ Add Faculty</button></form>' + html;
+      $('#add-faculty-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        try {
+          const res = await api('POST', '/api/admin/faculty', {
+            regNo: $('#fac-regno').value.trim(), name: $('#fac-name').value.trim(),
+            email: $('#fac-email').value.trim(), department: $('#fac-dept').value.trim() || undefined,
+          });
+          showToast('<i class="fa fa-circle-check"></i> Faculty added');
+          loadAdminFaculty();
+        } catch (ex) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(ex.message)); }
+      });
+    } catch (e) { showToast('Could not load faculty'); }
   }
-  function shiftCalendar(delta) {
-    let { year, month } = calState.calendar;
-    month += delta;
-    if (month < 0) { month = 11; year -= 1; }
-    if (month > 11) { month = 0; year += 1; }
-    calState.calendar = { year, month };
-    buildCalendar();
+  async function toggleFaculty(id) {
+    try { await api('POST', '/api/admin/faculty/' + id + '/toggle'); showToast('Updated'); loadAdminFaculty(); }
+    catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
   }
-
-  const SUBJECT_INFO = {
-    ES: { code: 'EC601', dept: 'ECE', name: 'Embedded Systems and IoT', prof: 'Prof. A.K. Mishra', units: 'ARM Cortex-M, GPIO and Timers, Interrupts, Serial Protocols, IoT', ref: 'Yiu — The Definitive Guide to ARM Cortex-M3', att: '85%' },
-    VLSI: { code: 'EC602', dept: 'ECE', name: 'VLSI Design', prof: 'Prof. Sunita Verma', units: 'MOS Transistors, CMOS Logic, Sequential Circuits, Arithmetic Blocks, Testing', ref: 'Weste and Harris — CMOS VLSI Design', att: '72%' },
-    WC: { code: 'EC603', dept: 'ECE', name: 'Wireless Communication', prof: 'Prof. R.P. Singh', units: 'Cellular Concept, Fading Channels, Modulation, Multiple Access, MIMO', ref: 'Rappaport — Wireless Communications', att: '90%' },
-    AMW: { code: 'EC604', dept: 'ECE', name: 'Antennas and Microwave Engineering', prof: 'Prof. Meena Gupta', units: 'Antenna Fundamentals, Arrays, Microwave Devices, Waveguides', ref: 'Balanis — Antenna Theory', att: '88%' },
-  };
+  async function loadAdminSubjects() {
+    try {
+      SUBJECTS = await api('GET', '/api/subjects');
+      const list = $('#admin-subjects-list');
+      const facSel = $('#subj-faculty');
+      facSel.innerHTML = '<option value="">— Unassigned —</option>' + FACULTY.map(f => '<option value="' + f.id + '">' + esc(f.name) + '</option>').join('');
+      let html = '';
+      SUBJECTS.forEach(s => {
+        html +=
+          '<div class="sr" style="cursor:default"><div><strong>' + esc(s.name) + '</strong><span style="margin-left:8px;color:var(--text-faint)">(' + esc(s.code || '') + ') · ' + esc(s.department || '') + ' · Sem ' + esc(s.semester || '') +
+          ' · Faculty: ' + esc(s.faculty_name || '—') + '</span></div>' +
+          '<div style="display:flex;gap:6px;margin-top:8px">' +
+          '<button class="ab" type="button" data-del-subject="' + s.id + '">Delete</button>' +
+          '</div></div>';
+      });
+      list.innerHTML =
+        '<form id="add-subject-form" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">' +
+        '<input id="subj-code" placeholder="Code (e.g. EC601)" style="padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text)"/>' +
+        '<input id="subj-name" placeholder="Name" style="padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text)"/>' +
+        '<input id="subj-dept" placeholder="Department" value="ECE" style="padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text)"/>' +
+        '<input id="subj-sem" type="number" placeholder="Semester" style="padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text)"/>' +
+        '<input id="subj-section" placeholder="Section" style="padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text)"/>' +
+        '<select id="subj-faculty" style="padding:8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--text)"><option value="">— Unassigned —</option></select>' +
+        '<button class="ab" type="submit">+ Add Subject</button></form>' + html;
+      $('#add-subject-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        try {
+          const facultyId = $('#subj-faculty').value || undefined;
+          await api('POST', '/api/subjects', {
+            code: $('#subj-code').value.trim(), name: $('#subj-name').value.trim(),
+            department: $('#subj-dept').value.trim(), semester: $('#subj-sem').value.trim(),
+            section: $('#subj-section').value.trim(), faculty_id: facultyId,
+          });
+          showToast('<i class="fa fa-circle-check"></i> Subject added');
+          loadAdminSubjects();
+        } catch (ex) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(ex.message)); }
+      });
+    } catch (e) { showToast('Could not load subjects'); }
+  }
+  async function handleSubjectDelete(id) {
+    if (!confirm('Delete this subject?')) return;
+    try {
+      await api('DELETE', '/api/subjects/' + id);
+      showToast('Subject deleted');
+      loadAdminSubjects();
+      loadTimetable();
+    } catch (e) { showToast('<i class="fa fa-circle-exclamation"></i> ' + esc(e.message)); }
+  }
 
   /* =========================================================================
      Global delegated interactions
@@ -709,7 +1175,7 @@
       if (matCard) { downloadMaterial(matCard.dataset.name); return; }
 
       const submitBtn = e.target.closest('.submit-btn[data-asgn]');
-      if (submitBtn) { submitAssignment(submitBtn.dataset.asgn); return; }
+      if (submitBtn) { handleAssignmentSubmit(submitBtn.dataset.asgn); return; }
 
       const noticeBtn = e.target.closest('[data-notice]');
       if (noticeBtn) { toggleNotice(noticeBtn); return; }
@@ -752,6 +1218,33 @@
       if (toggleBtn) { toggleStudent(toggleBtn.dataset.toggleStudent); return; }
       const resetBtn = e.target.closest('[data-reset-student]');
       if (resetBtn) { resetStudentPassword(resetBtn.dataset.resetStudent); return; }
+
+      const toggleFac = e.target.closest('[data-toggle-faculty]');
+      if (toggleFac) { toggleFaculty(toggleFac.dataset.toggleFaculty); return; }
+
+      const delSubj = e.target.closest('[data-del-subject]');
+      if (delSubj) { handleSubjectDelete(delSubj.dataset.delSubject); return; }
+
+      const ttAdd = e.target.closest('#tt-add-btn');
+      if (ttAdd) { handleTimetableAdd(); return; }
+      const attLoad = e.target.closest('#att-load-roster-btn');
+      if (attLoad) { handleAttendanceLoadRoster(); return; }
+      const attSave = e.target.closest('#att-save-btn');
+      if (attSave) { /* handled inline */ return; }
+      const resAdd = e.target.closest('#res-add-btn');
+      if (resAdd) { handleResultsAdd(); return; }
+      const matUpload = e.target.closest('#mat-upload-btn');
+      if (matUpload) { handleMaterialUpload(); return; }
+      const asgnCreate = e.target.closest('#asgn-create-btn');
+      if (asgnCreate) { handleAssignmentCreate(); return; }
+      const noticePost = e.target.closest('#notice-post-btn');
+      if (noticePost) { handleNoticePost(); return; }
+      const feeCreate = e.target.closest('#fee-create-btn');
+      if (feeCreate) { handleFeeCreate(); return; }
+      const facAdd = e.target.closest('#fac-add-btn');
+      if (facAdd) { /* handled via form submit */ return; }
+      const subjAdd = e.target.closest('#subj-add-btn');
+      if (subjAdd) { /* handled via form submit */ return; }
 
       if (e.target.closest('#save-profile-btn')) { saveProfile(); return; }
       if (e.target.closest('#logout-btn') || e.target.closest('#logout-btn-side')) { doLogout(); return; }
@@ -846,14 +1339,11 @@
 })();
 
 ;
-/* Submit forms from script, so login works in previews that block normal form submission */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.type!=='submit'||!b.form)return;e.preventDefault();
 if(b.form.noValidate||b.form.reportValidity())b.form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))});
 
-
 ;
-/* ---------- Showpiece animations ---------- */
-(()=>{
+(function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const style=document.createElement('style');
 style.textContent=`#fx{position:fixed;inset:0;pointer-events:none;z-index:9999}
@@ -884,10 +1374,8 @@ function count(){document.querySelectorAll('.page.active .stat-info strong').for
 addEventListener('click',e=>{if(e.target.closest('.login-btn,.nav-item,.sr'))setTimeout(count,60)},true);
 })();
 
-
 ;
-/* ---------- Intro, typing, ripple and sparks ---------- */
-(()=>{
+(function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const add=(tag,cls)=>{const e=document.createElement(tag);e.className=cls;document.body.append(e);return e};
 add('style','').textContent=`.splash{position:fixed;inset:0;z-index:10000;display:grid;place-content:center;justify-items:center;gap:18px;background:#13130f;color:#f1ede3;font:700 26px Fraunces,Georgia,serif;letter-spacing:.3em;animation:out .6s 1.6s forwards;pointer-events:none}
@@ -896,297 +1384,4 @@ add('style','').textContent=`.splash{position:fixed;inset:0;z-index:10000;displa
 .rip,.spark{position:fixed;pointer-events:none;border-radius:50%;z-index:10001}
 .rip{width:20px;height:20px;margin:-10px;border:2px solid #dc9a34}`;
 const s=add('div','splash');s.setAttribute('aria-hidden','true');s.innerHTML='<i></i>SIET LMS';setTimeout(()=>s.remove(),2300);
-const h=document.querySelector('.login-brand h1,.login-brand h2');
-if(h){const full=h.innerText;h.setAttribute('aria-label',full);h.style.minHeight=h.offsetHeight+'px';h.style.whiteSpace='pre-line';h.textContent='';let i=0;
- setTimeout(function type(){h.textContent=full.slice(0,++i)+(i<full.length?'|':'');if(i<full.length)setTimeout(type,55)},1800)}
-addEventListener('click',e=>{if(!e.clientX&&!e.clientY)return;const r=add('div','rip');r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
- r.animate([{scale:.3,opacity:1},{scale:4,opacity:0}],600).onfinish=()=>r.remove();
- if(e.target.closest('.login-btn'))for(let i=0;i<60;i++){const p=add('div','spark'),a=Math.random()*6.28,d=80+Math.random()*260,z=4+Math.random()*6;
-  p.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;width:${z}px;height:${z}px;background:${['#dc9a34','#5cc3d9','#66c78f','#e07a9b'][i%4]}`;
-  p.animate([{translate:'0 0',opacity:1},{translate:`${Math.cos(a)*d}px ${Math.sin(a)*d+80}px`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}},true);
-})();
-
-
-;
-(() => {
-  const $ = s => document.querySelector(s);
-  const api = window.__api;
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-  const panel = document.createElement('div');
-  panel.className = 'card';
-  panel.id = 'reqs';
-  document.querySelector('.main').prepend(panel);
-
-  async function draw() {
-    const admin = document.body.classList.contains('is-admin');
-    const id = document.querySelector('.page.active')?.id;
-    panel.hidden = admin ? id !== 'page-students' : id !== 'page-students';
-    // Show on the Student Directory page for everyone (students submit, admins review).
-    panel.hidden = id !== 'page-students';
-    if (panel.hidden) return;
-    panel.textContent = '';
-    let rows = [];
-    try { rows = await api('GET', '/api/change-requests'); } catch (e) { return; }
-    if (admin) {
-      const h = document.createElement('h3');
-      h.textContent = 'Change requests from students';
-      panel.append(h);
-      if (!rows.length) { const p = document.createElement('p'); p.textContent = 'No requests.'; panel.append(p); }
-    } else {
-      const p = document.createElement('p');
-      p.textContent = 'Something wrong or missing? Tell the staff (admin).';
-      panel.append(p);
-      const f = document.createElement('form');
-      const t = document.createElement('textarea');
-      t.required = true; t.maxLength = 500; t.placeholder = 'Example: Please add my new certificate';
-      const b = document.createElement('button'); b.textContent = 'Send request'; b.className = 'ab';
-      f.append(t, b);
-      f.onsubmit = async (e) => {
-        e.preventDefault();
-        const text = t.value.trim();
-        if (!text) return;
-        try { await api('POST', '/api/change-requests', { text }); t.value = ''; draw(); }
-        catch (err) { alert(err.message || 'Could not submit the request.'); }
-      };
-      panel.append(f);
-    }
-    rows.forEach(r => {
-      const row = document.createElement('div');
-      row.className = 'rq';
-      const span = document.createElement('span');
-      span.textContent = (admin ? (r.name || r.reg_no) + ' · ' : '') + new Date(r.created_at).toLocaleDateString('en-IN') + ' · ' + r.text + ' — ' + r.status;
-      row.append(span);
-      if (admin && r.status === 'pending') {
-        ['approved', 'rejected'].forEach(s => {
-          const btn = document.createElement('button');
-          btn.className = 'ab'; btn.type = 'button'; btn.textContent = s === 'approved' ? 'Approve' : 'Reject';
-          btn.onclick = async () => {
-            try { await api('PATCH', '/api/change-requests/' + r.id + '/resolve', { status: s }); draw(); }
-            catch (err) { alert(err.message || 'Could not update the request.'); }
-          };
-          row.append(btn);
-        });
-      }
-      panel.append(row);
-    });
-  }
-  const later = () => setTimeout(draw, 50);
-  window.addEventListener('click', e => { if (e.target.closest('[data-page],[data-goto],.sr,[data-manage-student]')) later(); }, true);
-  document.addEventListener('DOMContentLoaded', later);
-})();
-
-;
-(() => {
-  const $ = s => document.querySelector(s);
-  const api = window.__api;
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-  const box = document.createElement('div');
-  box.className = 'card';
-  box.id = 'certs';
-  document.querySelector('.main').append(box);
-
-  async function draw() {
-    const admin = document.body.classList.contains('is-admin');
-    const page = document.querySelector('.page.active')?.id;
-    box.hidden = page !== (admin ? 'page-students' : 'page-achievements');
-    if (box.hidden) return;
-    box.textContent = '';
-    let rows = [];
-    try { rows = await api('GET', '/api/certificates'); } catch (e) { return; }
-    const h = document.createElement('h3');
-    h.textContent = admin ? 'Certificates from students' : 'My certificates';
-    box.append(h);
-    if (!admin) {
-      const f = document.createElement('form');
-      const t = document.createElement('input'); t.placeholder = 'Certificate title'; t.required = true; t.maxLength = 100;
-      const x = document.createElement('input'); x.type = 'file'; x.required = true; x.accept = '.pdf,.jpg,.jpeg,.png';
-      const btn = document.createElement('button'); btn.textContent = 'Upload'; btn.className = 'ab'; btn.type = 'submit';
-      const m = document.createElement('p');
-      f.append(t, x, btn, m);
-      box.append(f);
-      f.onsubmit = async (e) => {
-        e.preventDefault();
-        const file = x.files[0];
-        if (!file || !t.value.trim()) return;
-        if (file.size > 2 * 1024 * 1024) { m.textContent = 'File must be 2 MB or smaller.'; return; }
-        const fd = new FormData();
-        fd.append('file', file);
-        fd.append('title', t.value.trim());
-        btn.disabled = true; btn.textContent = 'Uploading…';
-        try {
-          await api('POST', '/api/certificates/upload', fd);
-          t.value = ''; x.value = ''; m.textContent = '';
-          draw();
-        } catch (err) { m.textContent = err.message || 'Upload failed.'; }
-        finally { btn.disabled = false; btn.textContent = 'Upload'; }
-      };
-    }
-    rows.forEach(c => {
-      const row = document.createElement('div');
-      row.className = 'rq';
-      const span = document.createElement('span');
-      span.textContent = (admin ? (c.reg_no || '') + ' · ' : '') + c.title;
-      const statusEl = document.createElement('b');
-      statusEl.className = 'st-' + c.status;
-      statusEl.textContent = c.status === 'Verified' ? '✔ Verified' : c.status;
-      row.append(span, statusEl);
-      if (c.url) {
-        const a = document.createElement('a');
-        a.href = c.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'View file';
-        row.append(a);
-      }
-      if (admin && c.status === 'Pending') {
-        ['Verified', 'Rejected'].forEach(s => {
-          const b = document.createElement('button');
-          b.className = 'ab'; b.type = 'button'; b.textContent = s === 'Verified' ? 'Approve' : 'Reject';
-          b.onclick = async () => {
-            try { await api('PATCH', '/api/certificates/' + c.id + '/status', { status: s }); draw(); }
-            catch (err) { alert(err.message || 'Could not update status.'); }
-          };
-          row.append(b);
-        });
-      }
-      box.append(row);
-    });
-  }
-  const later = () => setTimeout(draw, 50);
-  window.addEventListener('click', e => { if (e.target.closest('[data-page],[data-goto],.sr,[data-manage-student]')) later(); }, true);
-  document.addEventListener('DOMContentLoaded', later);
-})();
-
-;
-/* ---------- Ultra animation pass: top-load bar, sidebar glow, ring/number
-   count-up, and confetti on success toasts. Pure add-on, observes the DOM
-   instead of touching the functions above, so it can't break them. ---------- */
-(() => {
-  const $ = s => document.querySelector(s);
-  const $$ = s => [...document.querySelectorAll(s)];
-
-  /* ----- Top route-change progress bar ----- */
-  const bar = document.createElement('div');
-  bar.id = 'topload';
-  document.body.append(bar);
-  let barTimer;
-  function playBar() {
-    clearTimeout(barTimer);
-    bar.classList.add('go');
-    bar.style.width = '0%';
-    requestAnimationFrame(() => { bar.style.width = '72%'; });
-    barTimer = setTimeout(() => {
-      bar.style.width = '100%';
-      setTimeout(() => { bar.classList.remove('go'); bar.style.width = '0%'; }, 260);
-    }, 220);
-  }
-  document.addEventListener('click', e => {
-    if (e.target.closest('[data-page],[data-goto]')) playBar();
-  }, true);
-  document.addEventListener('submit', e => {
-    if (e.target.id === 'login-form') playBar();
-  }, true);
-
-  /* ----- Sidebar sliding active-item glow ----- */
-  const sidebar = $('#sidebar');
-  let glow;
-  if (sidebar) {
-    glow = document.createElement('div');
-    glow.id = 'navglow';
-    sidebar.appendChild(glow);
-  }
-  function placeGlow() {
-    if (!sidebar || !glow) return;
-    const active = sidebar.querySelector('.nav-item.active');
-    if (!active) { glow.style.opacity = '0'; return; }
-    glow.style.top = active.offsetTop + 'px';
-    glow.style.height = active.offsetHeight + 'px';
-    glow.style.opacity = '1';
-  }
-  new MutationObserver(placeGlow).observe(sidebar || document.body, {
-    attributes: true, attributeFilter: ['class'], subtree: true,
-  });
-  window.addEventListener('resize', placeGlow);
-  setTimeout(placeGlow, 300);
-
-  /* ----- Animated ring + number count-up on the Attendance / Results pages ----- */
-  function animateRing(ring) {
-    if (ring.dataset.animated) return;
-    ring.dataset.animated = '1';
-    const target = parseFloat(ring.style.getPropertyValue('--pct')) || 0;
-    const pctEl = ring.querySelector('.att-pct');
-    ring.style.setProperty('--pct', 0);
-    const start = performance.now(), dur = 1000;
-    (function step(now) {
-      const k = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - k, 3);
-      const val = target * eased;
-      ring.style.setProperty('--pct', val.toFixed(1));
-      if (pctEl) pctEl.textContent = Math.round(val) + '%';
-      if (k < 1) requestAnimationFrame(step);
-    })(start);
-  }
-  function animateCgpa(el) {
-    if (el.dataset.animated) return;
-    el.dataset.animated = '1';
-    const target = parseFloat(el.textContent) || 0;
-    const start = performance.now(), dur = 1100;
-    (function step(now) {
-      const k = Math.min(1, (now - start) / dur);
-      el.textContent = (target * (1 - Math.pow(1 - k, 3))).toFixed(1);
-      if (k < 1) requestAnimationFrame(step);
-    })(start);
-  }
-  function revealPage() {
-    const active = $('.page.active');
-    if (!active) return;
-    active.querySelectorAll('.att-ring').forEach(animateRing);
-    active.querySelectorAll('.cgpa-val').forEach(animateCgpa);
-  }
-  new MutationObserver(revealPage).observe(document.querySelector('.main') || document.body, {
-    attributes: true, attributeFilter: ['class'], subtree: true,
-  });
-  setTimeout(revealPage, 200);
-
-  /* ----- Confetti burst on any "success" toast ----- */
-  const COLORS = ['#dc9a34', '#5cc3d9', '#66c78f', '#e07a9b', '#f1ede3'];
-  function confetti(x, y) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let host = $('#confetti-fx');
-    if (!host) { host = document.createElement('div'); host.id = 'confetti-fx'; document.body.append(host); }
-    const n = 46;
-    for (let i = 0; i < n; i++) {
-      const b = document.createElement('div');
-      b.className = 'confetti-bit';
-      const size = 5 + Math.random() * 6;
-      b.style.width = size + 'px';
-      b.style.height = (size * (0.5 + Math.random())) + 'px';
-      b.style.left = x + 'px';
-      b.style.top = y + 'px';
-      b.style.background = COLORS[i % COLORS.length];
-      const dx = (Math.random() - 0.5) * 520;
-      const dy = 260 + Math.random() * 360;
-      const rot = (Math.random() - 0.5) * 900;
-      host.appendChild(b);
-      b.animate(
-        [
-          { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
-          { transform: `translate(${dx * 0.5}px, ${-60 - Math.random() * 60}px) rotate(${rot * 0.4}deg)`, opacity: 1, offset: 0.35 },
-          { transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg)`, opacity: 0 },
-        ],
-        { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.2,1)' }
-      ).onfinish = () => b.remove();
-    }
-  }
-  const SUCCESS_RE = /success|submitted|updated|paid|verified|approved|✔/i;
-  const toast = $('#toast');
-  if (toast) {
-    new MutationObserver(muts => {
-      for (const m of muts) {
-        if (m.attributeName === 'class' && toast.classList.contains('show') && SUCCESS_RE.test(toast.textContent)) {
-          const r = toast.getBoundingClientRect();
-          confetti(r.left + r.width / 2, r.top + r.height / 2);
-        }
-      }
-    }).observe(toast, { attributes: true, attributeFilter: ['class'] });
-  }
-})();
-
-
+const h=document.querySelector('.login-brand h1,.login-brand h2');})();
