@@ -116,3 +116,26 @@ db.exec(`CREATE TABLE IF NOT EXISTS audit_log (
 
 db.close();
 console.log('DB ready at', DB_PATH);
+
+// ---------- Seed default accounts (idempotent) ----------
+const bcrypt = require('bcryptjs');
+const seedDb = new Database(DB_PATH);
+seedDb.pragma('journal_mode = WAL');
+
+const ADMIN_PW = process.env.ADMIN_PASSWORD || 'Admin@SIET2026';
+const STUDENT_PW = process.env.STUDENT_PASSWORD || 'naren123';
+
+const ensureUser = (regNo, password, name, email, department, role, batch, semester, section) => {
+  const exists = seedDb.prepare('SELECT id FROM users WHERE reg_no = ?').get(regNo);
+  if (exists) return;
+  const hash = bcrypt.hashSync(password, 10);
+  seedDb.prepare(`INSERT INTO users (reg_no,password_hash,name,email,department,role,must_change_password,is_active,batch,semester,section) VALUES (?,?,?,?,?,?,0,1,?,?,?)`)
+    .run(regNo, hash, name, email || null, department, role, batch || null, semester || null, section || null);
+  console.log('Seeded user:', regNo, '(', role, ')');
+};
+
+ensureUser('ADMIN001', ADMIN_PW, 'SIET Admin', 'admin@siet.ac.in', 'Administration', 'admin', null, null, null);
+ensureUser('24ECE001', STUDENT_PW, 'Alice Student', 'alice@siet.ac.in', 'ECE', 'student', '2024-2028', 6, 'A');
+ensureUser('24ECE002', STUDENT_PW, 'Bob Student', 'bob@siet.ac.in', 'ECE', 'student', '2024-2028', 6, 'B');
+
+seedDb.close();
