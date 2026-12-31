@@ -1,4 +1,4 @@
-app = "siet-lms"
+app = "lms-portal720"
 primary_region = "sin"
 
 [build]
