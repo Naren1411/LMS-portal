@@ -12,7 +12,7 @@ img, svg { display: block; max-width: 100%; }
 button, input { font: inherit; color: inherit; }
 button { background: none; border: none; cursor: pointer; }
 a { color: inherit; }
-ul { list-style: none; }
+ul { list-style: none; padding: 0; }
 
 /* ---------- Design tokens ---------- */
 :root{
@@ -199,6 +199,21 @@ body{
 
 .field{ margin-bottom:16px; }
 .field label{ font-size:11.5px; font-weight:600; color: var(--text-muted); display:block; margin-bottom:6px; letter-spacing:.2px; }
+
+/* Admin/faculty quick-entry forms (Add Period, Mark Attendance, Enter Result,
+   Upload Material, Create Assignment, Post Notice, Create Fee, Add Faculty,
+   Add Subject). Responsive grid: several fields per row on a laptop, one
+   per row on a phone, so these never collapse into an unstyled list. */
+.inline-form{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(160px,1fr));
+  gap:4px 16px; align-items:end;
+}
+.inline-form .field{ margin-bottom:12px; min-width:0; }
+.inline-form .save-btn{ grid-column:1/-1; justify-self:start; margin-top:2px; }
+@media (max-width:640px){
+  .inline-form{ grid-template-columns:1fr; gap:0; }
+  .inline-form .save-btn{ width:100%; justify-self:stretch; text-align:center; }
+}
 .field-input{
   display:flex; align-items:center; gap:8px;
   border:1px solid var(--line-strong); border-radius: var(--radius-md);
@@ -616,6 +631,7 @@ body{
 .modal{
   background: var(--surface); border-radius: var(--radius-lg); padding:28px; width:440px; max-width:100%;
   position:relative; box-shadow: var(--shadow-lg); transform: translateY(10px) scale(.98); transition: transform .18s var(--ease);
+  max-height: 88vh; overflow-y: auto;
 }
 .modal-overlay.open .modal{ transform:none; }
 .modal h3{ font-family: var(--font-display); font-size:17px; font-weight:600; color: var(--text); margin-bottom:16px; padding-right:20px; }
@@ -673,11 +689,16 @@ body{
   .cgpa-grid{ grid-template-columns:1fr 1fr; }
   .welcome-banner{ flex-direction:column; align-items:flex-start; }
   .user-meta{ display:none; }
-  .top-bar{ padding:0 12px; }
+  .top-bar{ padding:0 10px; }
+  .top-bar .logo span{ display:none; }
+  .top-bar .right{ gap:2px; }
+  .subj-tabs{ flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; }
   .login-panel{ padding:24px; }
 }
 
+
 .entity-card{ background: var(--surface); border:1px solid var(--line); border-radius: var(--radius-lg); padding:18px 20px; margin-bottom:16px; }
+/* entity cards with gradient backgrounds */
 .entity-card.grad-purple{ background: linear-gradient(135deg,#87CEEB,#00BFFF); }
 .entity-card.grad-purple .entity-title,
 .entity-card.grad-purple .entity-sub,
@@ -697,13 +718,35 @@ body{
 .entity-card.grad-purple .entity-desc, .entity-card.grad-pink .entity-desc, .entity-card.grad-teal .entity-desc, .entity-card.grad-blue .entity-desc, .entity-card.grad-orange .entity-desc { color: rgba(255,255,255,.9); }
 .entity-card.grad-purple .chip, .entity-card.grad-pink .chip, .entity-card.grad-teal .chip, .entity-card.grad-blue .chip, .entity-card.grad-orange .chip { background: rgba(255,255,255,.2); color: #fff; border-color: rgba(255,255,255,.3); }
 
+/* ---------- Colour theme ---------- */
+[data-theme="dark"]{--paper:#13130f;--surface:#1c1c17;--surface-sunken:#161611;--line:#2e2d24;--line-strong:#3a3b31;--text:#f1ede3;--text-muted:#b3ab99;--text-faint:#8f8775;--ink-950:#10100c;--ink-900:#181812;--ink-800:#1c1c17;--ink-700:#945a17;--ink-600:#c4802d;--ink-500:#dc9a34;--ink-100:#2b261b;--ink-50:#22221b;--blue-100:#14303a;--blue-600:#5cc3d9;  --green-600:#5cc3d9;--green-100:#132848;--red-600:#ef7b6c;--red-100:#3b1c18;--amber-600:#f0b44c;--amber-100:#392a10}
+[data-theme="dark"] .top-bar,[data-theme="dark"] .sidebar{background:#1c1c17}
+[data-theme="dark"] .welcome-banner,[data-theme="dark"] .cgpa-banner,[data-theme="dark"] .profile-hdr{background:linear-gradient(120deg,#6b3d12,#5a2440 55%,#153f4a)}
+.stat-card,.entity-card,.att-card,.mat-card,.asgn-card,.fee-item,#projects-list details,#skills-list .chip{--c:#dc9a34}
+:is(.stat-card,.att-card,.mat-card,.entity-card,.fee-item,#projects-list details):nth-of-type(4n+2){--c:#5cc3d9}
+:is(.stat-card,.att-card,.mat-card,.entity-card,.fee-item,#projects-list details):nth-of-type(4n+3){--c:#66c78f}
+:is(.stat-card,.att-card,.mat-card,.entity-card,.fee-item,#projects-list details):nth-of-type(4n){--c:#e07a9b}
+.stat-card,.att-card,.mat-card,.fee-item{border-top:3px solid var(--c)}
+.entity-card,#projects-list details{border-left:4px solid var(--c)}
+#skills-list .sg:nth-child(4n+2) .chip{--c:#5cc3d9}#skills-list .sg:nth-child(4n+3) .chip{--c:#66c78f}#skills-list .sg:nth-child(4n) .chip{--c:#e07a9b}
+.entity-card.grad-pink, .entity-card.grad-pink * { color:#111 !important; }
+
 [data-theme="dark"]{--paper:#13130f;--surface:#1c1c17;--surface-sunken:#161611;--line:#2e2d24;--line-strong:#3a3b31;--text:#f1ede3;--text-muted:#b3ab99;--text-faint:#8f8775;--ink-950:#10100c;--ink-900:#161611;--ink-800:#1c1c17;--ink-700:#8f5a18;--ink-600:#c8842f;--ink-500:#dc9a34;--ink-100:#2b261b;--ink-50:#22221b;--blue-100:#2b261b;--blue-600:#dc9a34}
 [data-theme="dark"] .top-bar,[data-theme="dark"] .sidebar,[data-theme="dark"] .welcome-banner,[data-theme="dark"] .cgpa-banner,[data-theme="dark"] .profile-hdr{background:#1c1c17}
 .page-hdr .save-btn{display:none}#skills-list h4{color:var(--text-faint);margin:20px 0 10px}#skills-list .chip-row{display:flex;flex-wrap:wrap;gap:12px}#skills-list .chip{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:9px 18px;font-weight:600}
 
 .entity-card .chip-row,#projects-list .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.entity-card .chip,#projects-list .chip{border:1px solid currentColor;border-radius:99px;padding:3px 11px;font-size:12px}
 
+#sf{display:flex;gap:12px;max-width:650px;margin:0 auto 26px;padding:12px 20px;background:#1c1c17;border:1px solid #2e2d24;border-radius:99px}#sf input{flex:1;min-width:0;background:none;border:0;color:#f1ede3;padding:8px 12px}
+#sf button,.save-btn,.submit-btn,.pay-btn:not(.paid),.login-btn{background:linear-gradient(135deg,#c4802d,#945a17);color:#1d1405;border:0;border-radius:11px;padding:10px 22px;font-weight:700;cursor:pointer}
+#skills-list h4{text-transform:uppercase;letter-spacing:.09em;font-size:13px}#skills-list .chip{display:inline-flex;gap:14px;align-items:center;font-size:16px;color:#f1ede3}#skills-list .chip button{color:#8f8775;cursor:pointer}
+
+
 .ph{color:#8f8775;margin:26px 0 4px;font-size:14px}
+#projects-list details{border-bottom:1px solid #2e2d24}#projects-list summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:15px 8px;cursor:pointer;list-style:none}
+#projects-list summary b{font:600 18px Fraunces,Georgia,serif}#projects-list summary span{color:#8f8775;margin-left:auto}#projects-list summary::after{content:"+";color:#c4802d;font-size:20px}#projects-list [open] summary::after{content:"−"}
+#projects-list summary:hover,#projects-list [open]{background:#1c1c17}.pb{padding:0 8px 18px;max-width:70ch}.pb p,.pb ul{margin-bottom:12px}.pb ul{padding-left:18px;list-style:disc;color:#b3ab99}.pb a{color:#c4802d}
+
 
 body:not(.is-admin) [data-page="students"],body:not(.is-admin) #page-students,body:not(.is-admin) #abar,#nav-admin-side{display:none!important}
 #abar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;padding:10px 14px;border:1px solid #c4802d;border-radius:12px}#abar span{margin-right:auto}
@@ -715,10 +758,12 @@ body:not(.is-admin) [data-page="students"],body:not(.is-admin) #page-students,bo
 #skills-list .chip button{display:none!important}#bx{margin:auto;width:min(460px,92vw);background:#1c1c17;color:#f1ede3;border:1px solid #c4802d;border-radius:14px;padding:20px}#bx::backdrop{background:#000a}
 #bx label{display:grid;gap:4px;margin-top:10px;color:#b3ab99}#bx input,#bx textarea{padding:9px;background:#13130f;color:#f1ede3;border:1px solid #3a3b31;border-radius:8px;font:inherit}#bx div{display:flex;gap:8px;margin-top:16px}
 
+/* no background lines */
 .login-brand::before,.welcome-banner::before{display:none}
 
 #reqs textarea{width:100%;min-height:60px;margin:8px 0;padding:9px;background:var(--surface-sunken);color:var(--text);border:1px solid var(--line-strong);border-radius:8px;font:inherit}#reqs{margin-bottom:16px}.rq{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 
+/* ---------- Animations ---------- */
 @media (prefers-reduced-motion:no-preference){
 @keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @keyframes glow{to{background-position:100% 50%}}
@@ -739,20 +784,41 @@ body:not(.is-admin) [data-page="students"],body:not(.is-admin) #page-students,bo
 :is(.subj-item,.nav-item):hover{transform:translateX(6px)}
 }
 
+/* ---------- Premium project and achievement cards ---------- */
 #projects-list,#achievements-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;align-items:stretch}
 #projects-list .ph{grid-column:1/-1}
+html body :is(#page-projects,#page-achievements) .entity-card,html body #projects-list details{--a:#e8b15a;margin:0;padding:20px 22px;border:1px solid transparent;border-radius:18px;color:#f1ede3;
+ background:linear-gradient(160deg,#23231c,#17170f) padding-box,linear-gradient(140deg,var(--a),#3a3a2e 40%,#2a2a22 70%,var(--a)) border-box;box-shadow:0 10px 30px #0006,inset 0 1px 0 #fff1}
+html body :is(#projects-list,#achievements-list)>:nth-of-type(3n+2){--a:#5cc3d9}
+html body :is(#projects-list,#achievements-list)>:nth-of-type(3n){--a:#a993f5}
+html body :is(#page-projects,#page-achievements) .entity-card :is(h3,p,strong,small,li,.entity-sub,.entity-desc){color:#cfc8b8}
+html body :is(#page-projects,#page-achievements) .entity-card h3{color:#fff6e6;font:600 19px/1.3 Fraunces,Georgia,serif;margin-bottom:6px}
+html body :is(#page-projects,#page-achievements) .entity-card .entity-sub{color:var(--a);font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:10px}
+html body :is(#page-projects,#page-achievements) .chip{background:color-mix(in srgb,var(--a) 14%,transparent);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);color:#f6ecd8;border-radius:99px;padding:4px 11px;font-size:12px}
+html body :is(#page-projects,#page-achievements) .entity-card a{color:var(--a)}
+@media(max-width:600px){#projects-list,#achievements-list{grid-template-columns:1fr}}
+html body :is(#page-projects,#page-achievements) .entity-card :is(p,strong,small,li,.entity-desc){color:#d6cfbf!important}
+html body :is(#page-projects,#page-achievements) .entity-card h3{color:#fff6e6!important}
+html body :is(#page-projects,#page-achievements) .entity-card .entity-sub{color:var(--a)!important}
+html body :is(#page-projects,#page-achievements) .chip,html body :is(#page-projects,#page-achievements) .chip *{color:#f6ecd8!important}
+html body :is(#page-projects,#page-achievements) .entity-card a{color:var(--a)!important}
 
 #certs{margin-top:20px}#certs form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}#certs input{padding:9px;background:var(--surface-sunken);color:var(--text);border:1px solid var(--line-strong);border-radius:8px}
 #certs .rq{align-items:center;flex-wrap:wrap}#certs a{color:#dc9a34}.st-Verified{color:#66c78f}.st-Rejected{color:#ef7b6c}.st-Pending{color:#f0b44c}
 
+/* ---------- Top route-change progress bar ---------- */
 #topload{position:fixed;top:0;left:0;height:3px;width:0;z-index:10050;background:linear-gradient(90deg,var(--gold-500),#5cc3d9);box-shadow:0 0 10px var(--gold-500);transition:width .25s ease-out,opacity .3s ease-out .15s;opacity:0;pointer-events:none}
 #topload.go{opacity:1}
 
+/* ---------- Sidebar sliding active indicator ---------- */
+.sidebar{position:fixed}
 #navglow{position:absolute;left:0;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--gold-500),var(--gold-700));box-shadow:0 0 12px var(--gold-500);transition:top .3s cubic-bezier(.4,0,.2,1),height .3s cubic-bezier(.4,0,.2,1),opacity .2s;opacity:0}
 
+/* ---------- Animated ring/number count-up ---------- */
 .att-ring{transition:background .9s cubic-bezier(.3,.7,.2,1)}
 .cgpa-val,.att-pct{font-variant-numeric:tabular-nums}
 
+/* ---------- Confetti ---------- */
 #confetti-fx{position:fixed;inset:0;pointer-events:none;z-index:10060;overflow:hidden}
 .confetti-bit{position:absolute;top:-12px;border-radius:2px;will-change:transform,opacity}
 
