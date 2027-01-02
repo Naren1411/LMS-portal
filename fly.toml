@@ -1,33 +1,36 @@
-app = "lms-portal720"
-primary_region = "sin"
+# fly.toml app configuration file generated for lms-portal720 on 2027-01-02T08:00:07Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'lms-portal720'
+primary_region = 'sin'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [env]
-  PORT = "8080"
-  NODE_ENV = "production"
-  DB_PATH = "/data/siet.db"
-  UPLOAD_DIR = "/data/uploads"
+  DB_PATH = '/data/siet.db'
+  NODE_ENV = 'production'
+  PORT = '8080'
+  UPLOAD_DIR = '/data/uploads'
 
-[mounts]
-  source = "siet_data"
-  destination = "/data"
+[[mounts]]
+  source = 'siet_data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = true
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 1
 
-[[checks]]
-  type = "http"
-  name = "health"
-  [checks.http]
-    path = "/api/health"
-    method = "GET"
-  interval = "10s"
-  timeout = "2s"
-  restart_limit = 0
+[checks]
+  [checks.health]
+    type = 'http'
 
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
